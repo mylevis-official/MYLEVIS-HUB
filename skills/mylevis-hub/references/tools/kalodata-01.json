@@ -1,0 +1,2187 @@
+[
+{
+  "id": "mcp:kalodata__amazon_product_batch",
+  "title": "Kalodata · Amazon 商品批量详情",
+  "text": "提供商品标识，批量获取商品详情。\n工具名称：amazon_product_batch\n必填参数：无\n可选参数：amazon_product_urls、asins、currency、date_range、language、parent_asins、region",
+  "inputSchema": {
+    "properties": {
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "parent_asins": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "父 ASIN 列表"
+      },
+      "asins": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "ASIN 列表"
+      },
+      "amazon_product_urls": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Amazon 商品 URL 列表"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "批量查询 Amazon 商品详情。\n\n什么时候用：用户给出一批 ASIN 或 Amazon 商品 URL，要批量取详情时调用。\n三种标识至少传一种。",
+  "outputType": "Amazon 商品批量详情",
+  "granularity": "多个商品标识或链接",
+  "limitations": [
+    "商品概况不能作为逐条低星评论或指定页样本。"
+  ]
+},
+{
+  "id": "mcp:kalodata__amazon_product_history_trend_batch",
+  "title": "Kalodata · 批量查看 Amazon 商品趋势",
+  "text": "提供父 ASIN，批量获取商品历史趋势。\n工具名称：amazon_product_history_trend_batch\n必填参数：parent_asins\n可选参数：before_month_num、currency、date_range、language、region",
+  "inputSchema": {
+    "properties": {
+      "parent_asins": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "父 ASIN 列表（必填）"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "before_month_num": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "回溯月数"
+      }
+    },
+    "required": [
+      "parent_asins"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "批量查询 Amazon 商品历史趋势（按 parent_asin）。\n\n什么时候用：用户要看一批 Amazon 商品的历史销量 / 收入月度趋势时调用。"
+},
+{
+  "id": "mcp:kalodata__amazon_product_list",
+  "title": "Kalodata · 筛选 Amazon 商品",
+  "text": "按多个条件查找 Amazon 商品。\n工具名称：amazon_product_list\n必填参数：无\n可选参数：currency、date_range、filters、language、page_no、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "region": {
+        "default": "US",
+        "type": "string",
+        "description": "数据国家码，默认 US（US / GB / JP / DE / FR / IT ...）"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string",
+        "description": "语言，默认 en-US（en-US / ja-JP ...）"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string",
+        "description": "币种，默认 USD（USD / JPY / EUR ...）"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string",
+        "description": "时间范围，默认 last30Day；其他范围使用上游支持的原生值"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Kalodata 原生过滤条件。常用字段：\nkeyword(str), category_id_paths(list[str]),\nmonth_sales_range, month_sales_growth_rate_range,\nmonth_revenue_range, month_revenue_growth_rate_range,\nbsr_range, bsr_growth_rate_range, bsr_growth_num_range, leaf_bsr_range,\nprice_range, rating_range, rating_num_range, reviews_rate_range,\nweight_range, volume_inch_range, on_shelf_time_range, variation_num_range,\npositive_review_rate_range, negative_review_rate_range,\nsellers_num_range, sellers_location(list), product_markers(list),\nfba_range, gross_profit_rate_range,\nsort_field(dict: {field:str, type:str})\n字符串区间按对应字段使用 \"100-1000\"、\">=4\" 等原生语法，不使用逗号拼接。"
+      },
+      "page_no": {
+        "default": 1,
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer",
+        "description": "每页数量，默认 10"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 Amazon 商品列表（多维度过滤）。\n\n什么时候用：用户要在 Amazon 上按销量 / 收入 / BSR / 价格 / 评分 / 评论 /\nFBA / 利润率等维度筛选商品时调用。返回商品列表 + 分页。"
+},
+{
+  "id": "mcp:kalodata__shopee_category_batch_detail",
+  "title": "Kalodata · 批量查看 Shopee 类目",
+  "text": "提供类目标识，批量获取类目详情。\n工具名称：shopee_category_batch_detail\n必填参数：category_ids\n可选参数：currency、date_range、language、region",
+  "inputSchema": {
+    "properties": {
+      "category_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "Shopee 类目 ID 列表（必填）"
+      },
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      }
+    },
+    "required": [
+      "category_ids"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "批量查询 Shopee 类目详情。\n\n什么时候用：用户给出一批 Shopee 类目 ID，要批量取详情时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_category_list",
+  "title": "Kalodata · 筛选 Shopee 类目",
+  "text": "按多个条件查看 Shopee 类目。\n工具名称：shopee_category_list\n必填参数：无\n可选参数：currency、date_range、filters、language、page_no、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选过滤。常用字段：\nkeyword(str), cate_ids(list),\ncategory_filter_category_level(list),\ncategory_filter_units_sold_growth_rate,\ncategory_filter_top_10_shops_market_share,\nsort_field(dict)"
+      },
+      "page_no": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 Shopee 类目列表（多维度过滤）。\n\n什么时候用：用户要按关键词 / 层级 / 增长率 / 集中度筛选 Shopee 类目时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_category_search",
+  "title": "Kalodata · 搜索 Shopee 类目",
+  "text": "输入关键词，查找相关类目。\n工具名称：shopee_category_search\n必填参数：keyword\n可选参数：currency、date_range、language、region",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "搜索关键词（必填）"
+      },
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "按关键词搜索 Shopee 类目。\n\n什么时候用：用户想按关键词找到匹配的 Shopee 类目时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_creator_content_list",
+  "title": "Kalodata · 查看 Shopee 达人内容",
+  "text": "指定达人，浏览视频和帖子。\n工具名称：shopee_creator_content_list\n必填参数：creator_id\n可选参数：currency、date_range、filters、language、page_no、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "creator_id": {
+        "type": "string",
+        "description": "Shopee 达人 ID（必填）"
+      },
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选字段：sort_field(dict)"
+      },
+      "page_no": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "creator_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询某 Shopee 达人的内容（视频/帖子）列表。\n\n什么时候用：用户要看某个 Shopee 达人发布过的内容时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_creator_detail",
+  "title": "Kalodata · 查看 Shopee 达人资料",
+  "text": "指定达人，获取详细资料。\n工具名称：shopee_creator_detail\n必填参数：creator_id\n可选参数：currency、date_range、language、region",
+  "inputSchema": {
+    "properties": {
+      "creator_id": {
+        "type": "string",
+        "description": "Shopee 达人 ID（必填）"
+      },
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      }
+    },
+    "required": [
+      "creator_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询单个 Shopee 达人详情。\n\n什么时候用：用户给出某个 Shopee 达人 ID，要看他的详细信息时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_creator_list",
+  "title": "Kalodata · 寻找 Shopee 达人",
+  "text": "设置筛选条件，查找 Shopee 达人。\n工具名称：shopee_creator_list\n必填参数：无\n可选参数：currency、date_range、filters、language、page_no、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选过滤。常用字段：\nkeyword(str), cate_ids(list), sort_field(dict),\ncreator_filter_channel, creator_filter_followers,\ncreator_filter_followers_age, creator_filter_followers_gender,\ncreator_filter_official_certification(bool), creator_filter_performance_status(bool)"
+      },
+      "page_no": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 Shopee 达人列表（多维度过滤）。\n\n什么时候用：用户要按关键词 / 类目 / 粉丝量 / 渠道 / 认证状态筛选 Shopee 达人时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_keyword_batch_list",
+  "title": "Kalodata · 批量查看 Shopee 关键词",
+  "text": "提供关键词，批量获取详情。\n工具名称：shopee_keyword_batch_list\n必填参数：keyword_ids\n可选参数：currency、date_range、language、region",
+  "inputSchema": {
+    "properties": {
+      "keyword_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "关键词 ID 列表（必填）"
+      },
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      }
+    },
+    "required": [
+      "keyword_ids"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "批量查询 Shopee 关键词详情。\n\n什么时候用：用户给出一批关键词 ID，要批量取这些关键词的详细信息时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_keyword_batch_product",
+  "title": "Kalodata · 查找关键词关联商品",
+  "text": "提供一批关键词，查询它们关联的 Shopee 商品。\n工具名称：shopee_keyword_batch_product\n必填参数：keyword_ids\n可选参数：currency、date_range、filters、language、page_no、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "keyword_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "关键词 ID 列表（必填）"
+      },
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选字段：sort_field(dict)"
+      },
+      "page_no": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "keyword_ids"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "批量查询某批关键词关联的 Shopee 商品。\n\n什么时候用：用户给出一批关键词 ID，要看这些关键词下关联的商品时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_keyword_list",
+  "title": "Kalodata · 筛选 Shopee 关键词",
+  "text": "按多个条件查看 Shopee 关键词。\n工具名称：shopee_keyword_list\n必填参数：无\n可选参数：currency、date_range、filters、language、page_no、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选过滤。常用字段：\nkeyword(str), keyword_id, cate_ids(list),\nkeyword_filter_search_trend, keyword_filter_web_search_trend,\nsort_field(dict)"
+      },
+      "page_no": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 Shopee 关键词列表（多维度过滤）。\n\n什么时候用：用户要按关键词 / 类目 / 搜索趋势筛选 Shopee 热搜关键词时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_product_batch_detail",
+  "title": "Kalodata · 批量查看 Shopee 商品",
+  "text": "提供商品标识，批量获取 Shopee 商品详情。\n工具名称：shopee_product_batch_detail\n必填参数：product_ids\n可选参数：currency、date_range、language、region",
+  "inputSchema": {
+    "properties": {
+      "product_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "Shopee 商品 ID 列表（必填）"
+      },
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      }
+    },
+    "required": [
+      "product_ids"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "批量查询 Shopee 商品详情。\n\n什么时候用：用户给出一批 Shopee 商品 ID，要批量取详情时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_product_list",
+  "title": "Kalodata · 筛选 Shopee 商品",
+  "text": "设置筛选条件，查找 Shopee 商品。\n工具名称：shopee_product_list\n必填参数：无\n可选参数：currency、date_range、filters、language、page_no、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选过滤。常用字段：\nkeyword(str), product_id, category_ids(list),\nprice_range, month_sales_range, rating_range,\ngen_time_type, gen_time_range(list), cb_option, shop_type,\nsort_field(dict: {field:str, type:str})\n字符串区间使用 \"10-100\" 等原生语法；rating_range 还支持 \">=4.5\" 等条件。"
+      },
+      "page_no": {
+        "default": 1,
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer",
+        "description": "每页数量，默认 10"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 Shopee 商品列表（多维度过滤）。\n\n什么时候用：用户要在 Shopee 上按关键词 / 类目 / 价格 / 销量 / 评分等筛选商品时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_shop_batch_detail",
+  "title": "Kalodata · 批量查看 Shopee 店铺",
+  "text": "提供店铺标识，批量获取详细资料。\n工具名称：shopee_shop_batch_detail\n必填参数：shop_ids\n可选参数：currency、date_range、language、region",
+  "inputSchema": {
+    "properties": {
+      "shop_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "Shopee 店铺 ID 列表（必填）"
+      },
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      }
+    },
+    "required": [
+      "shop_ids"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "批量查询 Shopee 店铺详情。\n\n什么时候用：用户给出一批 Shopee 店铺 ID，要批量取详情时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_shop_batch_total",
+  "title": "Kalodata · 比较 Shopee 店铺汇总指标",
+  "text": "提供店铺标识，批量查询总量与汇总数据。\n工具名称：shopee_shop_batch_total\n必填参数：shop_ids\n可选参数：currency、date_range、language、region",
+  "inputSchema": {
+    "properties": {
+      "shop_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "Shopee 店铺 ID 列表（必填）"
+      },
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      }
+    },
+    "required": [
+      "shop_ids"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "批量查询 Shopee 店铺总量/汇总指标。\n\n什么时候用：用户给出一批 Shopee 店铺 ID，要看它们的汇总总量（如总销量/总商品数）时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_shop_list",
+  "title": "Kalodata · 寻找 Shopee 店铺",
+  "text": "按多个条件筛选 Shopee 店铺。\n工具名称：shopee_shop_list\n必填参数：无\n可选参数：currency、date_range、filters、language、page_no、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选过滤。常用字段：\nkeyword(str), shop_id, shop_ids(list), cate_ids(list),\nproduct_filter_shop_open_date, shop_filter_shop_from, shop_filter_shop_type,\nsort_field(dict)"
+      },
+      "page_no": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 Shopee 店铺列表（多维度过滤）。\n\n什么时候用：用户要按关键词 / 类目 / 开店时间 / 店铺类型筛选 Shopee 店铺时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_topic_list",
+  "title": "Kalodata · 浏览 Shopee 话题",
+  "text": "查询 Shopee 话题列表。\n工具名称：shopee_topic_list\n必填参数：无\n可选参数：currency、date_range、language、page_no、page_size、region、topic_id",
+  "inputSchema": {
+    "properties": {
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "topic_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "指定话题 ID（可选，用于取某个话题的列表）"
+      },
+      "page_no": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 Shopee 话题列表。\n\n什么时候用：用户要看 Shopee 当前有哪些热门话题时调用。"
+},
+{
+  "id": "mcp:kalodata__shopee_topic_opportunity",
+  "title": "Kalodata · 发现话题关联商品",
+  "text": "指定 Shopee 话题，查看相关的机会商品与数据。\n工具名称：shopee_topic_opportunity\n必填参数：topic_id\n可选参数：currency、date_range、language、page_no、region",
+  "inputSchema": {
+    "properties": {
+      "topic_id": {
+        "type": "string",
+        "description": "话题 ID（必填）"
+      },
+      "region": {
+        "default": "ID",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "IDR",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "page_no": {
+        "default": 1,
+        "type": "integer",
+        "description": "页码，默认 1"
+      }
+    },
+    "required": [
+      "topic_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询某 Shopee 话题的机会商品/数据。\n\n什么时候用：用户给出某个话题 ID，要看该话题下的机会点（潜力商品等）时调用。\n注意此接口分页仅 page_no（无 page_size）。"
+},
+{
+  "id": "mcp:kalodata__tiktok_brand_creator_list",
+  "title": "Kalodata · 查看品牌关联达人",
+  "text": "查询与指定品牌相关的达人及带货表现。\n工具名称：tiktok_brand_creator_list\n必填参数：brand_id\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "brand_id": {
+        "type": "string"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "brand_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 品牌合作达人。\n\nfilters 支持 category_ids、sort_field、video_count_range、avg_video_views_range。"
+},
+{
+  "id": "mcp:kalodata__tiktok_brand_detail",
+  "title": "Kalodata · 查看 TikTok 品牌详情",
+  "text": "根据品牌编号查询品牌资料及经营表现估算。\n工具名称：tiktok_brand_detail\n必填参数：brand_id\n可选参数：category_ids、currency、date_range、language、region",
+  "inputSchema": {
+    "properties": {
+      "brand_id": {
+        "type": "string"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "category_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      }
+    },
+    "required": [
+      "brand_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 品牌详情；brand_id 从品牌列表获取，category_ids 可限定商品类目。"
+},
+{
+  "id": "mcp:kalodata__tiktok_brand_list",
+  "title": "Kalodata · 查找 TikTok 品牌",
+  "text": "按条件筛选品牌，比较市场表现。\n工具名称：tiktok_brand_list\n必填参数：无\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 品牌榜单和市场规模。\n\nfilters 支持 keyword、category_ids、revenue_range、sales_range、\nrevenue_growth_rate_range、sort_field。区间使用 min-max 或 >min / <max。\ndate_range 仅支持 last7Day/last30Day/last90Day/last180Day/last365Day 及对应 7d 等别名。\n不支持自定义日期区间和自然月；sort_field.field 支持 revenue、revenue_growth_rate、\nitem_sold、avg_unit_price、engagement。"
+},
+{
+  "id": "mcp:kalodata__tiktok_brand_livestream_list",
+  "title": "Kalodata · 查看品牌关联直播",
+  "text": "查询与指定品牌相关的直播及表现。\n工具名称：tiktok_brand_livestream_list\n必填参数：brand_id\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "brand_id": {
+        "type": "string"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "brand_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 品牌带货直播。filters 支持 category_ids、sort_field。"
+},
+{
+  "id": "mcp:kalodata__tiktok_brand_product_list",
+  "title": "Kalodata · 查看品牌商品",
+  "text": "查询指定品牌的商品及销售表现。\n工具名称：tiktok_brand_product_list\n必填参数：brand_id\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "brand_id": {
+        "type": "string"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "brand_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询归属于 TikTok 品牌的商品。filters 支持 category_ids、sort_field。"
+},
+{
+  "id": "mcp:kalodata__tiktok_brand_video_list",
+  "title": "Kalodata · 查看品牌关联视频",
+  "text": "查询与指定品牌相关的视频及表现。\n工具名称：tiktok_brand_video_list\n必填参数：brand_id\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "brand_id": {
+        "type": "string"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "brand_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 品牌带货短视频。filters 支持 category_ids、sort_field。"
+},
+{
+  "id": "mcp:kalodata__tiktok_category_detail",
+  "title": "Kalodata · 查看 TikTok 类目详情",
+  "text": "指定类目，获取详细信息。\n工具名称：tiktok_category_detail\n必填参数：category_id\n可选参数：currency、date_range、language、region",
+  "inputSchema": {
+    "properties": {
+      "category_id": {
+        "type": "string",
+        "description": "类目 ID（必填）"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      }
+    },
+    "required": [
+      "category_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询单个 TikTok 类目详情。\n\n什么时候用：用户给出某个类目 ID，要看它的详细信息时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_category_rank",
+  "title": "Kalodata · 浏览 TikTok 类目榜单",
+  "text": "查看 TikTok 类目排名。\n工具名称：tiktok_category_rank\n必填参数：sort_field\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "sort_field": {
+        "additionalProperties": true,
+        "type": "object",
+        "description": "排序对象，必填"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选字段：\ncategory_ids(list), category_level(int), revenue_range, rank_field, asc(bool)"
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "sort_field"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 类目榜单。\n\n什么时候用：用户要看哪些类目最热/增长最快时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_category_search",
+  "title": "Kalodata · 搜索 TikTok 类目",
+  "text": "输入关键词，查找相关类目。\n工具名称：tiktok_category_search\n必填参数：keyword、sort_field\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "搜索关键词（必填）"
+      },
+      "sort_field": {
+        "additionalProperties": true,
+        "type": "object",
+        "description": "排序对象，必填"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选字段：rank_field, asc(bool)"
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "keyword",
+      "sort_field"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "按关键词搜索 TikTok 类目（searchByKeyword）。\n\n什么时候用：用户想按关键词找到匹配的 TikTok 类目时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_creator_avatar_images",
+  "title": "Kalodata · 获取达人头像",
+  "text": "根据达人编号批量获取公开头像图片。\n工具名称：tiktok_creator_avatar_images\n必填参数：creator_ids\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "creator_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "creator_ids"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "批量获取 TikTok 达人头像地址，使用达人查询返回的 ID。"
+},
+{
+  "id": "mcp:kalodata__tiktok_creator_detail",
+  "title": "Kalodata · 查看 TikTok 达人资料",
+  "text": "提供达人标识，查看详细信息。\n工具名称：tiktok_creator_detail\n必填参数：creator_id\n可选参数：currency、date_range、filters、language、region",
+  "inputSchema": {
+    "properties": {
+      "creator_id": {
+        "type": "string",
+        "description": "TikTok 达人 ID（必填）"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选字段：category_ids(list[int]), shop_id, need_extra(bool)"
+      }
+    },
+    "required": [
+      "creator_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询单个 TikTok 达人详情。\n\n什么时候用：用户给出某个 TikTok 达人 ID，要看他的详细信息时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_creator_detail_by_handle",
+  "title": "Kalodata · 按用户名查达人",
+  "text": "输入 TikTok 用户名，获取达人资料。\n工具名称：tiktok_creator_detail_by_handle\n必填参数：creator_handle\n可选参数：currency、date_range、filters、language、region",
+  "inputSchema": {
+    "properties": {
+      "creator_handle": {
+        "type": "string",
+        "description": "TikTok 达人用户名（必填，如 \"@username\"）"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选字段：category_ids(list[int]), shop_id"
+      }
+    },
+    "required": [
+      "creator_handle"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "按用户名（handle）查询 TikTok 达人详情。\n\n什么时候用：用户提供的是达人用户名（@xxx）而非数字 ID 时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_creator_images",
+  "title": "Kalodata · 批量获取达人图片",
+  "text": "指定 TikTok 达人，批量获取头像或图片。\n工具名称：tiktok_creator_images\n必填参数：creator_ids\n可选参数：need_image",
+  "inputSchema": {
+    "properties": {
+      "creator_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "达人 ID 列表"
+      },
+      "need_image": {
+        "default": 1,
+        "type": "integer",
+        "description": "是否返回图片，1=是 0=否，默认 1"
+      }
+    },
+    "required": [
+      "creator_ids"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "批量获取 TikTok 达人头像/图片。\n\n什么时候用：已有一批达人 ID，要批量取头像时调用。注意此接口无公共 region 等参数。"
+},
+{
+  "id": "mcp:kalodata__tiktok_creator_rank",
+  "title": "Kalodata · 浏览 TikTok 达人榜单",
+  "text": "查看 TikTok 达人排名。\n工具名称：tiktok_creator_rank\n必填参数：sort_field\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "sort_field": {
+        "additionalProperties": true,
+        "type": "object",
+        "description": "排序对象，必填"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选过滤。常用字段：\ncategory_ids(list[int]), category_id_list, shop_id, product_id,\nrevenue_range, creator_type, followers_range, engagement_rate,\nkeyword, need_image(int), need_category(int), need_ter_category(int),\nrank_field, asc(bool)"
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "sort_field"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 达人榜单。\n\n什么时候用：用户要找某地区/类目下的优质 TikTok 达人时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_filter_group_config",
+  "title": "Kalodata · 查看可用筛选条件",
+  "text": "获取 TikTok 数据查询支持的筛选条件。\n工具名称：tiktok_filter_group_config\n必填参数：filter_type\n可选参数：currency、date_range、language、region、site_type",
+  "inputSchema": {
+    "properties": {
+      "filter_type": {
+        "type": "string",
+        "description": "过滤维度类型（必填，Kalodata 定义）"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "site_type": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "站点类型"
+      }
+    },
+    "required": [
+      "filter_type"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询过滤条件配置（queryFilterConfiguration）。\n\n什么时候用：需要获取某筛选维度的可选项（如下拉框枚举）时调用，\n常用于前端渲染过滤面板或确认字段合法取值。"
+},
+{
+  "id": "mcp:kalodata__tiktok_livestream_detail",
+  "title": "Kalodata · 查看 TikTok 直播详情",
+  "text": "指定直播，获取详细信息。\n工具名称：tiktok_livestream_detail\n必填参数：livestream_id\n可选参数：currency、date_range、language、need_extra、region",
+  "inputSchema": {
+    "properties": {
+      "livestream_id": {
+        "type": "string",
+        "description": "TikTok 直播 ID（必填）"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "need_extra": {
+        "default": false,
+        "type": "boolean",
+        "description": "是否返回额外字段，默认 False"
+      }
+    },
+    "required": [
+      "livestream_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询单个 TikTok 直播详情。\n\n什么时候用：用户给出某个 TikTok 直播 ID，要看它的详细信息时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_livestream_rank",
+  "title": "Kalodata · 浏览 TikTok 直播榜单",
+  "text": "查看 TikTok 直播排名。\n工具名称：tiktok_livestream_rank\n必填参数：sort_field\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "sort_field": {
+        "additionalProperties": true,
+        "type": "object",
+        "description": "排序对象，必填"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选过滤。常用字段：\ncategory_ids(list), shop_id, creator_id, product_id,\nfollowers_range, keyword, rank_field, asc(bool)"
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "sort_field"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 直播榜单。\n\n什么时候用：用户要看某地区/类目下最热门的 TikTok 直播（带货直播）时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_product_analysis",
+  "title": "Kalodata · 提取商品卖点",
+  "text": "分析商品卖点与属性，辅助内容策划。\n工具名称：tiktok_product_analysis\n必填参数：product_id\n可选参数：language、region",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "type": "string"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 商品卖点分析；产品 ID、国家和返回语言使用原生接口字段。"
+},
+{
+  "id": "mcp:kalodata__tiktok_product_comment_insight",
+  "title": "Kalodata · 分析商品评论",
+  "text": "从商品评论中提取关注点与反馈。\n工具名称：tiktok_product_comment_insight\n必填参数：product_id\n可选参数：country_code",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "type": "string"
+      },
+      "country_code": {
+        "default": "us",
+        "type": "string"
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "读取 TikTok 商品的缓存评论洞察；country_code 使用官方小写国家码，如 us。"
+},
+{
+  "id": "mcp:kalodata__tiktok_product_comments",
+  "title": "Kalodata · 查看商品评论",
+  "text": "查询商品评论及用户反馈。\n工具名称：tiktok_product_comments\n必填参数：product_id\n可选参数：page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "type": "string"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 商品公开评论，支持按原生页码和页大小翻页。"
+},
+{
+  "id": "mcp:kalodata__tiktok_product_detail",
+  "title": "Kalodata · 查看 TikTok 商品详情",
+  "text": "指定商品，获取详细资料。\n工具名称：tiktok_product_detail\n必填参数：product_id\n可选参数：currency、date_range、language、need_extra、need_image、region",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "type": "string",
+        "description": "TikTok 商品 ID（必填）"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "need_image": {
+        "default": 0,
+        "type": "integer",
+        "description": "是否返回图片，1=是 0=否，默认 0"
+      },
+      "need_extra": {
+        "default": false,
+        "type": "boolean",
+        "description": "是否返回额外字段，默认 False"
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询单个 TikTok 商品详情。\n\n什么时候用：用户给出某个 TikTok 商品 ID，要看它的详细信息时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_product_images",
+  "title": "Kalodata · 获取商品图片",
+  "text": "根据商品编号获取商品展示图片。\n工具名称：tiktok_product_images\n必填参数：product_id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "获取 TikTok 商品图片地址；product_id 来自商品查询结果。"
+},
+{
+  "id": "mcp:kalodata__tiktok_product_picsearch_one_step",
+  "title": "Kalodata · 按图片查找商品",
+  "text": "上传商品图片，直接查找相似的 TikTok 商品。\n工具名称：tiktok_product_picsearch_one_step\n必填参数：file_name、pic\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "pic": {
+        "type": "string"
+      },
+      "file_name": {
+        "type": "string"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "page_number": {
+        "default": 1,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "maximum": 100,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "file_name",
+      "pic"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "上传图片并一次获取 TikTok 相似商品，按图片相似度排序。\n\npic: 原始 Base64 图片内容，不带 data URI 前缀；支持 png/jpg/jpeg/bmp/gif/webp/tiff/ppm，最大4MB。\nfile_name: 图片实际文件名和扩展名，只发送名称，不发送本地路径。\nfilters: 商品榜单的原生过滤字段，如 category_ids、keyword、unit_price_range。\nsort_field 不生效，pic_path 被上传图片替代，这两个字段不接受。page_size 最大100。"
+},
+{
+  "id": "mcp:kalodata__tiktok_product_rank",
+  "title": "Kalodata · 浏览 TikTok 商品榜单",
+  "text": "按筛选与排序条件，查看商品榜单。\n工具名称：tiktok_product_rank\n必填参数：sort_field\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "sort_field": {
+        "additionalProperties": true,
+        "type": "object",
+        "description": "排序对象，必填，形如 {\"field\": \"revenue\", \"type\": \"...\"}"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选过滤。常用字段：\ncategory_ids(list), shop_id, creator_id, video_id, livestream_id,\nrevenue_range, unit_price_range, commission_rate, delivery_type,\nlaunch_date, keyword, is_affiliate(int), is_tts_product(int),\nneed_all(bool), need_image(int), need_extra(bool), rank_field, asc(bool)\n字符串区间使用 \"1-1000\" 等原生语法，部分字段支持 \"<10\" / \">1\"。"
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer",
+        "description": "每页数量，默认 10"
+      }
+    },
+    "required": [
+      "sort_field"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 商品榜单（多维度过滤 + 排序）。\n\n什么时候用：用户要看某地区/类目下最热销或高增长的 TikTok 商品时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_shop_detail",
+  "title": "Kalodata · 查看 TikTok 店铺详情",
+  "text": "指定店铺，获取详细资料。\n工具名称：tiktok_shop_detail\n必填参数：shop_id\n可选参数：currency、date_range、filters、language、region",
+  "inputSchema": {
+    "properties": {
+      "shop_id": {
+        "type": "string",
+        "description": "TikTok 店铺 ID（必填）"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选字段：category_ids(list), need_extra(bool)"
+      }
+    },
+    "required": [
+      "shop_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询单个 TikTok 店铺详情。\n\n什么时候用：用户给出某个 TikTok 店铺 ID，要看它的详细信息时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_shop_rank",
+  "title": "Kalodata · 浏览 TikTok 店铺榜单",
+  "text": "查看 TikTok 店铺排名。\n工具名称：tiktok_shop_rank\n必填参数：sort_field\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "sort_field": {
+        "additionalProperties": true,
+        "type": "object",
+        "description": "排序对象，必填"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "可选过滤。常用字段：\ncategory_ids(list), revenue_range, shop_type, keyword,\nneed_image(int), need_category(int), unit_price_range, rank_field, asc(bool)"
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "sort_field"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 店铺榜单。\n\n什么时候用：用户要看某地区/类目下最热 TikTok 店铺时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_video_detail",
+  "title": "Kalodata · 查看 TikTok 视频详情",
+  "text": "指定视频，获取详细信息。\n工具名称：tiktok_video_detail\n必填参数：video_id\n可选参数：currency、date_range、language、need_extra、region",
+  "inputSchema": {
+    "properties": {
+      "video_id": {
+        "type": "string",
+        "description": "TikTok 视频 ID（必填）"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "need_extra": {
+        "default": false,
+        "type": "boolean",
+        "description": "是否返回额外字段，默认 False"
+      }
+    },
+    "required": [
+      "video_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询单个 TikTok 视频详情。\n\n什么时候用：用户给出某个 TikTok 视频 ID，要看它的详细信息（播放/互动/带货）时调用。"
+},
+{
+  "id": "mcp:kalodata__tiktok_video_rank",
+  "title": "Kalodata · 浏览 TikTok 视频榜单",
+  "text": "按地区和类目查看热门内容，可筛选视频、图片或图文轮播。\n工具名称：tiktok_video_rank\n必填参数：sort_field\n可选参数：currency、date_range、filters、language、page_number、page_size、region",
+  "inputSchema": {
+    "properties": {
+      "sort_field": {
+        "additionalProperties": true,
+        "type": "object",
+        "description": "排序对象，必填"
+      },
+      "region": {
+        "default": "US",
+        "type": "string"
+      },
+      "language": {
+        "default": "en-US",
+        "type": "string"
+      },
+      "currency": {
+        "default": "USD",
+        "type": "string"
+      },
+      "date_range": {
+        "default": "last30Day",
+        "type": "string"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "content_type 按所选时段最后一天的内容类型筛选，省略时返回全部类型。\nmulti_photo 表示图文轮播，其他示例有 video、photo、slideshow。还可组合以下条件：\ncategory_ids(list), shop_id, creator_id, product_id,\nrevenue_range, followers_range, ads_roas, keyword, rank_field, asc(bool)"
+      },
+      "page_number": {
+        "default": 1,
+        "type": "integer"
+      },
+      "page_size": {
+        "default": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "sort_field"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 TikTok 视频榜单。\n\n按地区、类目或内容类型查看热门带货视频和图文。时间范围最长 30 天。"
+},
+{
+  "id": "mcp:kalodata__tiktok_video_url",
+  "title": "Kalodata · 获取视频播放地址",
+  "text": "根据视频编号获取可用的播放地址。\n工具名称：tiktok_video_url\n必填参数：video_id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "video_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "video_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "获取 TikTok 视频地址；video_id 来自视频查询结果，返回内容不缓存。"
+}
+]

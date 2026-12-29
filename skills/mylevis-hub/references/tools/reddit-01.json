@@ -1,0 +1,1039 @@
+[
+{
+  "id": "mcp:reddit__best_popular_posts",
+  "title": "Reddit 社区数据 · 浏览精选热门帖子",
+  "text": "获取按精选方式排序的热门讨论。\n工具名称：best_popular_posts\n必填参数：无\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "description": "Pagination cursor from previous response\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Best Popular Posts"
+},
+{
+  "id": "mcp:reddit__comments_by_subreddit",
+  "title": "Reddit 社区数据 · 查看社区评论",
+  "text": "指定社区，浏览社区内的评论。\n工具名称：comments_by_subreddit\n必填参数：subreddit\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "subreddit": {
+        "default": "memes",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "subreddit"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Comments By Subreddit"
+},
+{
+  "id": "mcp:reddit__comments_by_username",
+  "title": "Reddit 社区数据 · 查看用户评论",
+  "text": "提供用户名，查看该用户发表的评论。\n工具名称：comments_by_username\n必填参数：sort、username\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "sort": {
+        "default": "hot",
+        "description": "you can just send `new `or `hot`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "username": {
+        "default": "spez",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "sort",
+      "username"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Comments By Username"
+},
+{
+  "id": "mcp:reddit__controversial_posts_by_subreddit",
+  "title": "Reddit 社区数据 · 查看社区争议讨论",
+  "text": "指定社区，浏览争议较多的帖子。\n工具名称：controversial_posts_by_subreddit\n必填参数：subreddit、time\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "description": "Pagination cursor from previous response\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "subreddit": {
+        "default": "askreddit",
+        "description": "Name of the subreddit (e.g. askreddit)\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "time": {
+        "default": "all",
+        "description": "Time filter: hour, day, week, month, year, all\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "subreddit",
+      "time"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Controversial Posts By Subreddit"
+},
+{
+  "id": "mcp:reddit__new_subreddits",
+  "title": "Reddit 社区数据 · 发现新社区",
+  "text": "获取新创建的社区列表。\n工具名称：new_subreddits\n必填参数：无\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "getNewSubreddits"
+},
+{
+  "id": "mcp:reddit__popular_posts",
+  "title": "Reddit 社区数据 · 浏览热门帖子",
+  "text": "获取当前热门讨论。\n工具名称：popular_posts\n必填参数：sort\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "sort": {
+        "default": "new",
+        "description": "you can just send `new `or `hot`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "sort"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Popular Posts"
+},
+{
+  "id": "mcp:reddit__popular_subreddits",
+  "title": "Reddit 社区数据 · 浏览热门社区",
+  "text": "获取热门社区列表。\n工具名称：popular_subreddits\n必填参数：无\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "getPopularSubreddits"
+},
+{
+  "id": "mcp:reddit__post_comments",
+  "title": "Reddit 社区数据 · 查看帖子评论",
+  "text": "提供帖子标识，获取评论内容。\n工具名称：post_comments\n必填参数：post_url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "post_url": {
+        "default": "https://www.reddit.com/r/fut/comments/1jv41on/baby_coming_in_team_2/",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "post_url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Post Comments"
+},
+{
+  "id": "mcp:reddit__post_comments_v2",
+  "title": "Reddit 社区数据 · 查看帖子评论（版本 2）",
+  "text": "通过另一版本的接口获取帖子评论。\n工具名称：post_comments_v2\n必填参数：post_url\n可选参数：cursor、sort",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "post_url": {
+        "default": "https://www.reddit.com/r/MinecraftMemes/comments/1tih0vd/remeber_who_you_are/",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "sort": {
+        "default": "new",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "post_url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Post Comments V2"
+},
+{
+  "id": "mcp:reddit__post_comments_with_sort",
+  "title": "Reddit 社区数据 · 按顺序浏览评论",
+  "text": "指定帖子和排序方式，查看评论。\n工具名称：post_comments_with_sort\n必填参数：post_url、sort\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "post_url": {
+        "default": "https://www.reddit.com/r/AskReddit/comments/ablzuq/people_who_have_been_to_prison_what_is_it_really/",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "sort": {
+        "default": "new",
+        "description": "Valid options are: confidence, top, new, controversial, old, qa",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "post_url",
+      "sort"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Post Comments With Sort"
+},
+{
+  "id": "mcp:reddit__post_comments_with_sort_v2",
+  "title": "Reddit 社区数据 · 按顺序浏览评论（版本 2）",
+  "text": "通过另一版本的接口按指定顺序获取评论。\n工具名称：post_comments_with_sort_v2\n必填参数：post_url、sort\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "post_url": {
+        "default": "https://www.reddit.com/r/AskReddit/comments/ablzuq/people_who_have_been_to_prison_what_is_it_really/",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "sort": {
+        "default": "new",
+        "description": "Valid options are: confidence, top, new, controversial, old, qa",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "post_url",
+      "sort"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Post Comments With Sort V2"
+},
+{
+  "id": "mcp:reddit__post_details",
+  "title": "Reddit 社区数据 · 查看帖子全文",
+  "text": "提供帖子标识，获取帖子的详细内容。\n工具名称：post_details\n必填参数：post_url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "post_url": {
+        "default": "https://www.reddit.com/r/fut/comments/1jv41on/baby_coming_in_team_2/",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "post_url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Post Details"
+},
+{
+  "id": "mcp:reddit__post_duplicates",
+  "title": "Reddit 社区数据 · 查找重复发布的帖子",
+  "text": "提供帖子标识，查找相关的重复帖子。\n工具名称：post_duplicates\n必填参数：post_url\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "description": "Pagination cursor from previous response\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "post_url": {
+        "default": "https://www.reddit.com/r/technology/comments/abc123/post_title",
+        "description": "Full Reddit post URL (e.g. https://www.reddit.com/r/technology/comments/abc123/post_title/)\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "post_url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Post Duplicates"
+},
+{
+  "id": "mcp:reddit__posts_by_subreddit",
+  "title": "Reddit 社区数据 · 浏览社区帖子",
+  "text": "指定社区，查看其中发布的帖子。\n工具名称：posts_by_subreddit\n必填参数：sort、subreddit\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "sort": {
+        "default": "new",
+        "description": "you can just select one item from below:\n`new`\n`hot`\n`rising`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "subreddit": {
+        "default": "memes",
+        "description": "example: reddit.com/r/`memes`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "sort",
+      "subreddit"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Posts By Subreddit"
+},
+{
+  "id": "mcp:reddit__posts_by_username",
+  "title": "Reddit 社区数据 · 浏览用户帖子",
+  "text": "提供用户名，查看该用户发布的帖子。\n工具名称：posts_by_username\n必填参数：sort、username\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "sort": {
+        "default": "new",
+        "description": "you can just send `new `or `hot`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "username": {
+        "default": "shitty_watercolour",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "sort",
+      "username"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Posts By Username"
+},
+{
+  "id": "mcp:reddit__profile",
+  "title": "Reddit 社区数据 · 查看用户资料",
+  "text": "提供用户标识，查看个人资料。\n工具名称：profile\n必填参数：username\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "username": {
+        "default": "GoldenChrysus",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "username"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Profile"
+},
+{
+  "id": "mcp:reddit__rising_popular_posts",
+  "title": "Reddit 社区数据 · 发现热度上升的帖子",
+  "text": "查看热度正在上升的讨论。\n工具名称：rising_popular_posts\n必填参数：无\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Rising Popular Posts"
+},
+{
+  "id": "mcp:reddit__search_posts",
+  "title": "Reddit 社区数据 · 搜索讨论帖子",
+  "text": "输入搜索词，查找 Reddit 上的相关讨论。\n工具名称：search_posts\n必填参数：query\n可选参数：cursor、sort、subreddit、time",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "query": {
+        "default": "nike",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "sort": {
+        "description": "you can just select one item from below:\n`relevance`\n`hot`\n`top`\n`new`\n`comments`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "subreddit": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "time": {
+        "description": "you can just select one item from below:\n`hour`\n`day`\n`week`\n`month`\n`year`\n`all`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "getSearchPosts"
+},
+{
+  "id": "mcp:reddit__search_subreddits",
+  "title": "Reddit 社区数据 · 寻找相关社区",
+  "text": "输入关键词，查找相关的 Reddit 社区。\n工具名称：search_subreddits\n必填参数：query\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "query": {
+        "default": "nike",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "getSearchSubreddits"
+},
+{
+  "id": "mcp:reddit__search_users",
+  "title": "Reddit 社区数据 · 寻找用户",
+  "text": "输入搜索条件，查找匹配的用户。\n工具名称：search_users\n必填参数：query\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "description": "Pagination cursor from previous response\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "query": {
+        "default": "spez",
+        "description": "Search keyword (e.g. spez)\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Search Users"
+},
+{
+  "id": "mcp:reddit__similar_subreddits",
+  "title": "Reddit 社区数据 · 寻找相似社区",
+  "text": "指定一个社区，查找相似社区。\n工具名称：similar_subreddits\n必填参数：subreddit\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "description": "Pagination cursor from previous response\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "subreddit": {
+        "default": "python",
+        "description": "Name of the subreddit (e.g. python)\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "subreddit"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Similar Subreddits"
+},
+{
+  "id": "mcp:reddit__subreddit_info",
+  "title": "Reddit 社区数据 · 查看社区资料",
+  "text": "提供社区名称，查看社区信息。\n工具名称：subreddit_info\n必填参数：subreddit\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "subreddit": {
+        "default": "memes",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "subreddit"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Subreddit Info"
+},
+{
+  "id": "mcp:reddit__subreddit_rules",
+  "title": "Reddit 社区数据 · 查看社区规则",
+  "text": "指定社区，了解发帖与互动规则。\n工具名称：subreddit_rules\n必填参数：subreddit\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "subreddit": {
+        "default": "askreddit",
+        "description": "Name of the subreddit (e.g. askreddit)\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "subreddit"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Subreddit Rules"
+},
+{
+  "id": "mcp:reddit__top_comments_by_username",
+  "title": "Reddit 社区数据 · 查看用户热门评论",
+  "text": "提供用户名，查看排名靠前的评论。\n工具名称：top_comments_by_username\n必填参数：time、username\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "time": {
+        "default": "all",
+        "description": "you can just select one item from below:\n`hour`\n`day`\n`week`\n`month`\n`year`\n`all`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "username": {
+        "default": "GoldenChrysus",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "time",
+      "username"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Top Comments By Username"
+},
+{
+  "id": "mcp:reddit__top_popular_posts",
+  "title": "Reddit 社区数据 · 查看高热度帖子",
+  "text": "获取排名靠前的热门讨论。\n工具名称：top_popular_posts\n必填参数：time\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "time": {
+        "default": "day",
+        "description": "you can just select one item from below:\n`hour`\n`day`\n`week`\n`month`\n`year`\n`all`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "time"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Top Popular Posts"
+},
+{
+  "id": "mcp:reddit__top_posts_by_subreddit",
+  "title": "Reddit 社区数据 · 查看社区热门帖子",
+  "text": "指定社区，查看排名靠前的帖子。\n工具名称：top_posts_by_subreddit\n必填参数：subreddit、time\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "subreddit": {
+        "default": "funny",
+        "description": "example: reddit.com/r/`memes`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "time": {
+        "default": "week",
+        "description": "you can just select one item from below:\n`hour`\n`day`\n`week`\n`month`\n`year`\n`all`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "subreddit",
+      "time"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Top Posts By Subreddit"
+},
+{
+  "id": "mcp:reddit__top_posts_by_username",
+  "title": "Reddit 社区数据 · 查看用户热门帖子",
+  "text": "提供用户名，查看该用户的高热度帖子。\n工具名称：top_posts_by_username\n必填参数：time、username\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "time": {
+        "default": "all",
+        "description": "you can just select one item from below:\n`hour`\n`day`\n`week`\n`month`\n`year`\n`all`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "username": {
+        "default": "GoldenChrysus",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "time",
+      "username"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Top Posts By Username"
+},
+{
+  "id": "mcp:reddit__user_overview",
+  "title": "Reddit 社区数据 · 查看用户活动概况",
+  "text": "提供用户标识，获取用户活动概览。\n工具名称：user_overview\n必填参数：sort、username\n可选参数：cursor、time",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "description": "Pagination cursor from previous response\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "sort": {
+        "default": "new",
+        "description": "Sort order: hot, new, top, controversial\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "time": {
+        "description": "Required when sort is top or controversial: hour, day, week, month, year, all\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "username": {
+        "default": "spez",
+        "description": "Reddit username (e.g. spez)\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "sort",
+      "username"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "User Overview"
+},
+{
+  "id": "mcp:reddit__user_post_rank_in_subreddit",
+  "title": "Reddit 社区数据 · 查看用户帖子在社区的排名",
+  "text": "指定用户与社区，查看其帖子排名。\n工具名称：user_post_rank_in_subreddit\n必填参数：sort、subreddit、username\n可选参数：max_pages、time",
+  "inputSchema": {
+    "properties": {
+      "max_pages": {
+        "description": "Maximum pages to scan (1-10, default: 4)\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "sort": {
+        "default": "new",
+        "description": "Sort order: hot, new, rising, top\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "subreddit": {
+        "default": "reddit",
+        "description": "Name of the subreddit (e.g. reddit)\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "time": {
+        "description": "Required when sort is top: hour, day, week, month, year, all\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "username": {
+        "default": "spez",
+        "description": "Reddit username (e.g. spez)\n",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "sort",
+      "subreddit",
+      "username"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "User Post Rank In Subreddit"
+},
+{
+  "id": "mcp:reddit__user_stats",
+  "title": "Reddit 社区数据 · 查看用户统计",
+  "text": "提供用户标识，获取统计信息。\n工具名称：user_stats\n必填参数：username\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "username": {
+        "default": "GoldenChrysus",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "username"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "User Stats"
+}
+]

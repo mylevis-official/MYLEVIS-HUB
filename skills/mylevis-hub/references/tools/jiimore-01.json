@@ -1,0 +1,1806 @@
+[
+{
+  "id": "mcp:jiimore__jiimore_browse_category_selection",
+  "title": "极目数据 · 按类目筛选选品机会",
+  "text": "按类目编号或关键词查看美国站的商品数、新品数、搜索量、销量和退货比例。\n工具名称：jiimore_browse_category_selection\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "categoryIds": {
+            "description": "Optional browse category IDs to restrict results to (up to 20).",
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Optional browse category IDs to restrict results to (up to 20)."
+            }
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "keywords": {
+            "description": "Optional keywords matched against category names (up to 5).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Optional keywords matched against category names (up to 5)."
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "description": "Request containing optional categoryIds (up to 20), optional category keywords (up to 5), and pagination controls. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: asinCount, newAsinCount, nicheCount, categoryLevel, searchVolume7d, glanceViews7d, clickCount7d, searchClickRate7d, unitsSold7d, clickConversionRate7d, netShippedGms7d, searchToPurchaseRatio7d, returnRatio7d."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Browse Amazon browse categories with weekly market performance for product selection: product and new-product counts, niche count, search volume, glance views, clicks, units sold, conversion, net shipped sales, return ratio and top keywords. Filter by categoryIds (drill down using IDs from previous results) or category keywords; omit both to browse all categories. Defaults to product count descending. Only the US marketplace is supported; other countryCode values are rejected without charge."
+},
+{
+  "id": "mcp:jiimore__jiimore_estimate_fba_fees",
+  "title": "极目数据 · 估算销售佣金和 FBA 配送费",
+  "text": "输入 ASIN 或商品售价、包装尺寸和重量，估算两项费用。若商品缺少售价，请补填价格。\n工具名称：jiimore_estimate_fba_fees\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "description": "Optional 10-character ASIN whose catalog price, package dimensions/weight and product group are used."
+          },
+          "categoryCode": {
+            "type": "string",
+            "description": "Optional Amazon product-group code such as gl_kitchen; defaults to the ASIN's group, else a default rate."
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "dangerous": {
+            "type": "boolean",
+            "description": "Optional. true if the product is dangerous goods (hazmat). Defaults to false."
+          },
+          "dimensionUnit": {
+            "type": "string",
+            "description": "Optional unit for length/width/height: inches (default) or centimeters."
+          },
+          "height": {
+            "type": "number",
+            "description": "Optional package dimension (length, width, height must be given together); overrides the ASIN dimensions."
+          },
+          "length": {
+            "type": "number",
+            "description": "Optional package dimension (length, width, height must be given together); overrides the ASIN dimensions."
+          },
+          "peakSeason": {
+            "type": "boolean",
+            "description": "Optional. true to apply peak-season (Oct-Dec) fulfillment rates. Defaults to false."
+          },
+          "price": {
+            "type": "number",
+            "description": "Optional selling price in the marketplace currency; overrides the ASIN price."
+          },
+          "weight": {
+            "type": "number",
+            "description": "Optional package weight; overrides the ASIN weight."
+          },
+          "weightUnit": {
+            "type": "string",
+            "description": "Optional unit for weight: pounds (default), ounces, kilograms or grams."
+          },
+          "width": {
+            "type": "number",
+            "description": "Optional package dimension (length, width, height must be given together); overrides the ASIN dimensions."
+          }
+        },
+        "description": "Request containing either an ASIN, or price plus package length/width/height and weight, with optional units, product-group code, peak-season and dangerous-goods flags. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Estimate Amazon referral fee and FBA fulfillment fee for a product with the Jiimore FBA calculator. Pass an ASIN to auto-fill price, package dimensions/weight and product group from the catalog (also returns its actual 360-day average fees), or pass price, length, width, height and weight directly; explicit values override catalog values. The fulfillment fee follows the marketplace (US/DE/JP) rate card; the referral fee uses one category rate table for all marketplaces, so treat both as estimates. estimatedMarginAfterFees deducts only these two fees. Calls that cannot estimate any fee are not charged. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist."
+},
+{
+  "id": "mcp:jiimore__jiimore_expand_aba_keywords_by_keyword",
+  "title": "极目数据 · 拓展 ABA 关键词",
+  "text": "输入一个或多个关键词，查看相关词的需求、转化和竞争指标。\n工具名称：jiimore_expand_aba_keywords_by_keyword\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "keywords": {
+            "description": "Search keywords or phrases to query. Provide 1 to 20 non-blank values, each up to 200 characters; the MCP gateway trims values and collapses duplicates before calling the upstream API.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Search keywords or phrases to query. Provide 1 to 20 non-blank values, each up to 200 characters; the MCP gateway trims values and collapses duplicates before calling the upstream API."
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          }
+        },
+        "required": [
+          "keywords"
+        ],
+        "description": "Request containing 1 to 20 non-blank seed keywords, each up to 200 characters, optional marketplace country code, and pagination controls for ABA keyword expansion. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Expand seed keywords through interface-layer aba/abaKeywordSearchKeyword. Accepts one or more keywords and returns related ABA keyword demand, click, sales, conversion, ABA rank, relation grade, competition, top ASINs, and advertising estimate metrics. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_find_aba_asins_by_keyword",
+  "title": "极目数据 · 按关键词寻找 ABA 关联商品",
+  "text": "输入一个或多个关键词，查看关联商品、周度表现、类目及费用估算。\n工具名称：jiimore_find_aba_asins_by_keyword\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "keywords": {
+            "description": "Search keywords or phrases to query. Provide 1 to 20 non-blank values, each up to 200 characters; the MCP gateway trims values and collapses duplicates before calling the upstream API.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Search keywords or phrases to query. Provide 1 to 20 non-blank values, each up to 200 characters; the MCP gateway trims values and collapses duplicates before calling the upstream API."
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          }
+        },
+        "required": [
+          "keywords"
+        ],
+        "description": "Request containing 1 to 20 non-blank search keywords, each up to 200 characters, optional marketplace country code, and pagination controls for ABA product search. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Find ABA products through interface-layer aba/abaAsinByKeyword. Accepts one or more keywords and returns product summaries with similarity/relevance metrics and weekly marketplace signals. Items may also include category paths, launch date, niche count and main niches, Best Seller Ranks, 90-day clicks, 7-day/30-day click growth, estimated referral and FBA fulfillment fees, and an estimated gross margin that deducts only those two fees. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_find_asins_batch",
+  "title": "极目数据 · 批量查看商品概况",
+  "text": "一次输入最多 20 个 ASIN，按输入顺序查看商品概况、类目、排名和费用估算。部分商品可能缺少价格。\n工具名称：jiimore_find_asins_batch\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asins": {
+            "description": "Amazon ASINs to query. Provide 1 to 20 10-character alphanumeric values; the MCP gateway trims values, uppercases ASINs, and collapses duplicates before calling the upstream API.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Amazon ASINs to query. Provide 1 to 20 10-character alphanumeric values; the MCP gateway trims values, uppercases ASINs, and collapses duplicates before calling the upstream API."
+            }
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          }
+        },
+        "required": [
+          "asins"
+        ],
+        "description": "Request containing 1 to 20 Amazon ASINs and an optional marketplace country code. Pagination controls are accepted but ignored; one summary is returned per normalized ASIN. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Fetch the product summary of each requested ASIN (up to 20) in one batch lookup. Items are returned in request order; ASINs without marketplace data are listed in warnings. Pagination parameters are accepted by the request schema but ignored; list price fields may be incomplete. Items may also include category paths, launch date, niche count and main niches, Best Seller Ranks, 90-day clicks, 7-day/30-day click growth, estimated referral and FBA fulfillment fees, and an estimated gross margin that deducts only those two fees. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_find_asins_by_keyword",
+  "title": "极目数据 · 按关键词寻找商品",
+  "text": "输入关键词，通过相关类目发现商品，可按点击量、价格和评分等指标筛选或排序。\n工具名称：jiimore_find_asins_by_keyword\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Search keyword or phrase to query. Provide 1 to 200 non-blank characters; leading and trailing whitespace is trimmed."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "description": "Request containing a non-blank keyword up to 200 characters, optional marketplace country code, and pagination controls for product search. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: clickCount7d, clickCount30d, clickCount90d, purchasedClicks360d, clickConversionRate, compositeClickConversionRate, customerRating, totalReviews, price, nicheCount, clickCountGrowth7d, clickCountGrowth30d, grossMargin."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Find Amazon products through interface-layer asin/pageByKeyword. Results are based on keyword-driven category discovery and may include behaviorally related products, not only exact keyword matches. Returns product summary, weekly click/conversion metrics, and marketplace ranking signals; list price fields may be incomplete. Items may also include category paths, launch date, niche count and main niches, Best Seller Ranks, 90-day clicks, 7-day/30-day click growth, estimated referral and FBA fulfillment fees, and an estimated gross margin that deducts only those two fees. The upstream interface first resolves matching categories; when no category is found the tool returns an empty page. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_find_niches_by_asin",
+  "title": "极目数据 · 按商品寻找细分市场",
+  "text": "输入 ASIN，在商品所在类目中按需求、价格和竞争情况筛选细分市场。\n工具名称：jiimore_find_niches_by_asin\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "description": "Amazon ASIN to query. Provide one 10-character alphanumeric value; the MCP gateway trims and uppercases it."
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "description": "Request containing one 10-character Amazon ASIN, optional marketplace country code, and pagination controls for niche search. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: demand, avgPrice, productCount, brandCount, searchVolume7d, unitsSold7d, clickCount7d, searchConversionRate7d, clickConversionRate7d, top5ProductsClickShare, top20ProductsClickShare, top5BrandsClickShare, searchVolumeGrowth7d, searchVolumeGrowth90d, searchVolumeGrowth360d, unitsSoldGrowth7d, unitsSoldGrowth90d, returnRate360d, launchRate180d, acos, cpa."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Find marketplace niches through interface-layer niche/pageByAsin. The upstream interface resolves categories from the ASIN, then returns niche demand, conversion, product count, brand count, competition, price, and trend metrics. Items also include 7/90/180/360-day search volume and units sold growth, 90/180/360-day conversion rates, new and successful launch counts, CPC-based ACOS/CPA and profit estimates (assuming a 30% gross margin), and category paths when available. The upstream interface first resolves matching categories; when no category is found the tool returns an empty page. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_find_niches_by_keyword",
+  "title": "极目数据 · 按关键词寻找细分市场",
+  "text": "输入关键词，模糊查找相关细分市场，可按需求、转化率和商品数等指标筛选或排序。\n工具名称：jiimore_find_niches_by_keyword\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Search keyword or phrase to query. Provide 1 to 200 non-blank characters; leading and trailing whitespace is trimmed."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "description": "Request containing a non-blank keyword up to 200 characters, optional marketplace country code, and pagination controls for niche search. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: demand, avgPrice, productCount, brandCount, searchVolume7d, unitsSold7d, clickCount7d, searchConversionRate7d, clickConversionRate7d, top5ProductsClickShare, top20ProductsClickShare, top5BrandsClickShare, searchVolumeGrowth7d, searchVolumeGrowth90d, searchVolumeGrowth360d, unitsSoldGrowth7d, unitsSoldGrowth90d, returnRate360d, launchRate180d, acos, cpa."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Find marketplace niches through interface-layer niche/pageByKeyword. The upstream interface resolves categories from the keyword, then returns niche demand, conversion, product count, brand count, competition, price, and trend metrics. Items also include 7/90/180/360-day search volume and units sold growth, 90/180/360-day conversion rates, new and successful launch counts, CPC-based ACOS/CPA and profit estimates (assuming a 30% gross margin), and category paths when available. The upstream interface first resolves matching categories; when no category is found the tool returns an empty page. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_find_same_category_asins",
+  "title": "极目数据 · 寻找同类目竞品",
+  "text": "输入 ASIN，查看同一浏览类目下其他商品的点击量、转化率、价格和评价。\n工具名称：jiimore_find_same_category_asins\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "description": "Amazon ASIN to query. Provide one 10-character alphanumeric value; the MCP gateway trims and uppercases it."
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "description": "Request containing one 10-character Amazon ASIN, optional marketplace country code, and pagination controls. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: clickCount7d, clickCount30d, clickCount90d, purchasedClicks360d, clickConversionRate, compositeClickConversionRate, customerRating, totalReviews, price, nicheCount, clickCountGrowth7d, clickCountGrowth30d, grossMargin."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Find products in the same browse categories as a given ASIN (category-level competitors), with weekly clicks, conversion, price, rating, reviews and the extended product fields. Complements jiimore_find_same_niche_asins (same niche) and jiimore_find_similar_asins (ABA co-click similarity). Items may also include category paths, launch date, niche count and main niches, Best Seller Ranks, 90-day clicks, 7-day/30-day click growth, estimated referral and FBA fulfillment fees, and an estimated gross margin that deducts only those two fees. The upstream interface first resolves matching categories; when no category is found the tool returns an empty page. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_find_same_niche_asins",
+  "title": "极目数据 · 寻找同市场商品",
+  "text": "输入 ASIN，比较同一细分市场中的商品、点击增长和排名。\n工具名称：jiimore_find_same_niche_asins\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "description": "Amazon ASIN to query. Provide one 10-character alphanumeric value; the MCP gateway trims and uppercases it."
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "description": "Request containing one 10-character Amazon ASIN, optional marketplace country code, and pagination controls for same-niche products. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Find products from the same niches as one ASIN through interface-layer asin/sameNicheAsin. The upstream interface first fetches ASIN detail to discover niche IDs; if the ASIN has no detail or no niches, the tool returns an empty page. Returns similar product summaries and weekly marketplace metrics; list price fields may be incomplete. Items may also include category paths, launch date, niche count and main niches, Best Seller Ranks, 90-day clicks, 7-day/30-day click growth, estimated referral and FBA fulfillment fees, and an estimated gross margin that deducts only those two fees. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_find_similar_asins",
+  "title": "极目数据 · 寻找相似商品",
+  "text": "输入 ASIN，依据 ABA 周度相似度寻找关联商品，比较排名、点击和费用估算。\n工具名称：jiimore_find_similar_asins\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asins": {
+            "description": "Amazon ASINs to query. Provide 1 to 20 10-character alphanumeric values; the MCP gateway trims values, uppercases ASINs, and collapses duplicates before calling the upstream API.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Amazon ASINs to query. Provide 1 to 20 10-character alphanumeric values; the MCP gateway trims values, uppercases ASINs, and collapses duplicates before calling the upstream API."
+            }
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          }
+        },
+        "required": [
+          "asins"
+        ],
+        "description": "Request containing 1 to 20 Amazon ASINs, optional marketplace country code, and pagination controls for similar products. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Find similar products through interface-layer aba/abaSimilarityAsin. Accepts one or more ASINs, uses ABA weekly similarity data, and returns product summaries with similarity/relevance fields. List price fields may be incomplete. Items may also include category paths, launch date, niche count and main niches, Best Seller Ranks, 90-day clicks, 7-day/30-day click growth, estimated referral and FBA fulfillment fees, and an estimated gross margin that deducts only those two fees. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_get_asin_details",
+  "title": "极目数据 · ASIN 商品详情与部分评论主题",
+  "text": "输入 ASIN，查看商品资料、包装尺寸、点击与转化指标、评论主题和影响评分的因素。\n工具名称：jiimore_get_asin_details\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asins": {
+            "description": "Amazon ASINs to query. Provide 1 to 20 10-character alphanumeric values; the MCP gateway trims values, uppercases ASINs, and collapses duplicates before calling the upstream API.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Amazon ASINs to query. Provide 1 to 20 10-character alphanumeric values; the MCP gateway trims values, uppercases ASINs, and collapses duplicates before calling the upstream API."
+            }
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "includeTrends": {
+            "type": "boolean",
+            "description": "Optional. When true, each item also includes a weekly trend for roughly the last year (Best Seller Rank, 7-day clicks, average price, review count, rating, offer depth). Defaults to false because the trend is large; prefer enabling it for a few ASINs at a time."
+          }
+        },
+        "required": [
+          "asins"
+        ],
+        "description": "Request containing 1 to 20 Amazon ASINs, an optional marketplace country code, and an optional includeTrends flag. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Fetch normalized ASIN product details through interface-layer asinInfo. Returns weekly click and conversion metrics, product detail fields, brand, rating, review count, launch date, main niche, Best Seller Rank data, and Amazon bullet-point highlights. Also returns seller country, item and package dimensions/weight, truncated customer review topic insights and star rating impacts. Set includeTrends=true to also get a weekly trend for roughly the last year (Best Seller Rank, clicks, average price, review count, rating, offer depth). Use jiimore_get_asin_niches for every niche an ASIN belongs to; unresolved ASINs are reported in response completeness and warnings.",
+  "outputType": "ASIN 商品详情与部分评论主题",
+  "granularity": "商品属性、评分、评论量及截取的评论主题",
+  "limitations": [
+    "不能按星级和页码核实原文，主题摘要不适合统计独立评论数。"
+  ],
+  "outputFields": [
+    "items",
+    "dataCompleteness",
+    "unresolvedAsins",
+    "warnings"
+  ],
+  "emptyResultMeaning": "dataCompleteness=EMPTY 或列入 unresolvedAsins 时，检查具体商品的缺失字段。仅有商品标识不足以证实商品表现。"
+},
+{
+  "id": "mcp:jiimore__jiimore_get_asin_niches",
+  "title": "极目数据 · 查看商品所属细分市场",
+  "text": "输入 ASIN，查看该商品实际参与的各个细分市场及其近 90 天点击量和点击份额。\n工具名称：jiimore_get_asin_niches\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "description": "Amazon ASIN to query. Provide one 10-character alphanumeric value; the MCP gateway trims and uppercases it."
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "description": "Request containing one 10-character Amazon ASIN, optional marketplace country code, and pagination controls. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: demand, avgPrice, productCount, brandCount, searchVolume7d, unitsSold7d, clickCount7d, searchConversionRate7d, clickConversionRate7d, top5ProductsClickShare, top20ProductsClickShare, top5BrandsClickShare, searchVolumeGrowth7d, searchVolumeGrowth90d, searchVolumeGrowth360d, unitsSoldGrowth7d, unitsSoldGrowth90d, returnRate360d, launchRate180d, acos, cpa, clickShare90d."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "List every Amazon Opportunity Explorer niche a product (ASIN) actually belongs to, with full niche metrics plus the ASIN's share of each niche's 90-day clicks (clickShare90d) and its own 90-day clicks there. Unlike jiimore_find_niches_by_asin, which lists niches in the ASIN's categories, this returns the niches the ASIN itself competes in. Defaults to the upstream order; use sortBy=clickShare90d to see where the ASIN is strongest. Items also include 7/90/180/360-day search volume and units sold growth, 90/180/360-day conversion rates, new and successful launch counts, CPC-based ACOS/CPA and profit estimates (assuming a 30% gross margin), and category paths when available. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_get_asin_trends",
+  "title": "极目数据 · 查看商品周度趋势",
+  "text": "输入最多 10 个 ASIN，按周比较点击量、点击转化率和综合点击转化率。\n工具名称：jiimore_get_asin_trends\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asins": {
+            "description": "Amazon ASINs to query. Provide 1 to 10 10-character alphanumeric values; the MCP gateway trims values, uppercases ASINs, and collapses duplicates before calling the upstream API.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Amazon ASINs to query. Provide 1 to 10 10-character alphanumeric values; the MCP gateway trims values, uppercases ASINs, and collapses duplicates before calling the upstream API."
+            }
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Optional end date in yyyy-MM-dd. Defaults to today."
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Optional start date in yyyy-MM-dd. Defaults to 12 months before endDate."
+          }
+        },
+        "required": [
+          "asins"
+        ],
+        "description": "Request containing 1 to 10 Amazon ASINs, optional startDate and endDate (yyyy-MM-dd), and an optional marketplace country code. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Get weekly historical trends for up to 10 ASINs: 7-day click count, click conversion rate, and composite click conversion rate per week from Amazon Opportunity Explorer history. Defaults to the last 12 months; the range may span at most 24 months. Each ASIN reports its own status so one failed ASIN does not hide the others; missing weekly values are omitted. Calls that return no data are not charged. Upstream Opportunity Explorer calls use week-grade marketplace data. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist."
+},
+{
+  "id": "mcp:jiimore__jiimore_get_festival_keywords",
+  "title": "极目数据 · 查找节日备货关键词",
+  "text": "查询美国站未来 180 天的节日，参考去年同期搜索排名的上升和峰值时间安排备货。\n工具名称：jiimore_get_festival_keywords\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Optional category name to restrict the keywords to."
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "festival": {
+            "type": "string",
+            "description": "Optional festival name exactly as listed in upcomingFestivals (case-insensitive). Defaults to the nearest upcoming festival."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Optional text the returned keywords must contain."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "description": "Request containing an optional festival name, optional keyword and category filters, and pagination controls. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: heatScore, risingWeeks, peakAbaRank, searchVolume7d, unitsSold7d, clickCount7d, searchConversionRate7d, clickConversionRate7d, cpr, latestAbaRank, latestSearchVolume7d, latestUnitsSold7d."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Get festival stock-up keywords for an upcoming festival within the next 180 days: keywords whose ABA rank surged around the same festival last year, with heat score, when the rise started and peaked, last year's festival-period metrics and the latest metrics. Also lists the upcoming festivals. Omit festival to use the nearest one. Festivals whose keyword data is not generated yet return no items and are not charged. Only the US marketplace is supported; other countryCode values are rejected without charge."
+},
+{
+  "id": "mcp:jiimore__jiimore_get_keyword_asin_rankings",
+  "title": "极目数据 · 按关键词查看商品排名",
+  "text": "查看美国站近 30 天从指定搜索词获得流量的商品及其自然排名和流量评分。\n工具名称：jiimore_get_keyword_asin_rankings\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Search keyword or phrase to query. Provide 1 to 200 non-blank characters; leading and trailing whitespace is trimmed."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "description": "Request containing one non-blank search keyword up to 200 characters and pagination controls. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: trafficScore, organicRank, overallOrganicRank, clickCount7d, clickCount30d, clickCount90d, purchasedClicks360d, clickConversionRate, compositeClickConversionRate, customerRating, totalReviews, price, nicheCount, clickCountGrowth7d, clickCountGrowth30d, grossMargin."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "List the products that get traffic from a search keyword over the last 30 days, with each product's organic rank, overall organic rank and traffic score for the keyword plus the standard product metrics. This is the reverse of jiimore_get_keyword_rankings (ASIN to keywords). Defaults to traffic score descending. Only the US marketplace is supported; other countryCode values are rejected without charge."
+},
+{
+  "id": "mcp:jiimore__jiimore_get_keyword_bids",
+  "title": "极目数据 · 查询关键词建议竞价",
+  "text": "查看亚马逊美国站的关键词广告建议出价，可按商品和匹配方式细分。\n工具名称：jiimore_get_keyword_bids\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "description": "Optional 10-character ASIN. When provided, Sponsored Products bids for this ASIN are returned in addition to Sponsored Brands bids."
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "keywords": {
+            "description": "Keywords to price. Provide 1 to 20 non-blank values, each up to 200 characters; keywords are trimmed, lowercased and de-duplicated.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Keywords to price. Provide 1 to 20 non-blank values, each up to 200 characters; keywords are trimmed, lowercased and de-duplicated."
+            }
+          },
+          "matchTypes": {
+            "description": "Optional match types: any of BROAD, PHRASE, EXACT (case-insensitive). Defaults to all three.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Optional match types: any of BROAD, PHRASE, EXACT (case-insensitive). Defaults to all three."
+            }
+          }
+        },
+        "required": [
+          "keywords"
+        ],
+        "description": "Request containing 1 to 20 keywords, an optional ASIN for Sponsored Products bids, optional match types, and an optional countryCode (US only). Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Get Amazon suggested advertising bids for keywords in the US marketplace. Always returns Sponsored Brands bids; also returns Sponsored Products bids for the given asin when one is provided. Each keyword is looked up for the requested match types (BROAD, PHRASE, EXACT; all three by default). Bids are served from a 24-hour cache when available; uncached bids are fetched live under a shared rate limit, so a section may report RATE_LIMITED or FAILED with the affected pairs listed in missing - retry those later. Pairs for which Amazon returns no bid are listed in noBid. Calls that return no bid at all are not charged. Only the US marketplace is supported."
+},
+{
+  "id": "mcp:jiimore__jiimore_get_keyword_niches",
+  "title": "极目数据 · 查看搜索词所属细分市场",
+  "text": "输入完整搜索词，精确匹配其所属细分市场，比较近 90 天的点击份额。\n工具名称：jiimore_get_keyword_niches\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Search keyword or phrase to query. Provide 1 to 200 non-blank characters; leading and trailing whitespace is trimmed."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "description": "Request containing one non-blank search keyword up to 200 characters, optional marketplace country code, and pagination controls. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: demand, avgPrice, productCount, brandCount, searchVolume7d, unitsSold7d, clickCount7d, searchConversionRate7d, clickConversionRate7d, top5ProductsClickShare, top20ProductsClickShare, top5BrandsClickShare, searchVolumeGrowth7d, searchVolumeGrowth90d, searchVolumeGrowth360d, unitsSoldGrowth7d, unitsSoldGrowth90d, returnRate360d, launchRate180d, acos, cpa, clickShare90d."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "List every Amazon Opportunity Explorer niche a search keyword belongs to, with full niche metrics plus the keyword's share of each niche's 90-day clicks (clickShare90d) and its own 90-day clicks there. The keyword must match an Opportunity Explorer search term exactly (case-insensitive); use jiimore_find_niches_by_keyword for fuzzy niche search. Items also include 7/90/180/360-day search volume and units sold growth, 90/180/360-day conversion rates, new and successful launch counts, CPC-based ACOS/CPA and profit estimates (assuming a 30% gross margin), and category paths when available. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_get_keyword_rankings",
+  "title": "极目数据 · 美国站商品关键词排名与流量得分",
+  "text": "输入一个 ASIN，查看美国站近 7 天或 30 天的关键词排名与流量指标。\n工具名称：jiimore_get_keyword_rankings\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "description": "Amazon ASIN to query. Provide one 10-character alphanumeric value; the MCP gateway trims and uppercases it."
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Lookback window in days. Supported values are 7 and 30, matching the upstream SearchKeywordReq.Days enum; defaults to 7 when omitted."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "description": "Request containing one 10-character Amazon ASIN, a 7-day or 30-day lookback window, optional marketplace country code, and pagination controls. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Retrieve ASIN reverse keyword ranking through interface-layer keyword/pageSearchKeyword. Returns ABA Flow keyword metrics, organic rank fields, first-page/top-16 ASIN counts, and flow scores for a selected 7-day or 30-day window. The upstream endpoint can parse comma-separated ASINs, but this MCP tool intentionally accepts only one ASIN per request. Only the US marketplace is supported; other countryCode values are rejected without being charged. Upstream Opportunity Explorer calls use week-grade marketplace data.",
+  "outputType": "美国站商品关键词排名与流量得分",
+  "granularity": "单个美国站 ASIN",
+  "limitations": [
+    "先核实得分和分母，不能把流量得分直接当作份额。"
+  ],
+  "timeScope": "近 7 天或 30 天"
+},
+{
+  "id": "mcp:jiimore__jiimore_get_keyword_trends",
+  "title": "极目数据 · 查看关键词历史趋势",
+  "text": "按周查看搜索量、点击量、销量、转化率和 ABA 排名。单次点击费用趋势仅支持美国站。\n工具名称：jiimore_get_keyword_trends\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Optional end date in yyyy-MM-dd. Defaults to today."
+          },
+          "keywords": {
+            "description": "Keywords to query. Provide 1 to 5 non-blank values, each up to 200 characters; keywords are trimmed, lowercased and de-duplicated.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Keywords to query. Provide 1 to 5 non-blank values, each up to 200 characters; keywords are trimmed, lowercased and de-duplicated."
+            }
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Optional start date in yyyy-MM-dd. Defaults to 12 months before endDate."
+          }
+        },
+        "required": [
+          "keywords"
+        ],
+        "description": "Request containing 1 to 5 keywords, optional startDate and endDate (yyyy-MM-dd), and an optional marketplace country code. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Get historical trends for up to 5 keywords: weekly search volume, clicks, units sold, conversion rates, ABA rank and top-3 ASIN shares, plus the CPC estimate trend (US marketplace only). Defaults to the last 12 months; the range may span at most 24 months. Each series reports its own status so one failed series does not hide the others. Calls that return no data are not charged. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist."
+},
+{
+  "id": "mcp:jiimore__jiimore_get_niche_asins",
+  "title": "极目数据 · 查看细分市场商品",
+  "text": "按点击、价格和评分筛选或排序市场内的商品，比较近 90 天点击份额。\n工具名称：jiimore_get_niche_asins\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "nicheId": {
+            "type": "string",
+            "description": "Marketplace niche identifier to query. Provide a non-blank value up to 128 characters."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "required": [
+          "nicheId"
+        ],
+        "description": "Request containing a non-blank niche identifier up to 128 characters, optional marketplace country code, and pagination controls for niche products. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: clickCount7d, clickCount30d, clickCount90d, purchasedClicks360d, clickConversionRate, compositeClickConversionRate, customerRating, totalReviews, price, nicheCount, clickCountGrowth7d, clickCountGrowth30d, grossMargin, clickShare90d."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Retrieve products in a niche through interface-layer niche/asinInNiche. MCP requests the asinInNiche property with per-property pagination and returns product summaries plus 90-day niche click share/count metrics. Items may also include category paths, launch date, niche count and main niches, Best Seller Ranks, 90-day clicks, 7-day/30-day click growth, estimated referral and FBA fulfillment fees, and an estimated gross margin that deducts only those two fees. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_get_niche_details",
+  "title": "极目数据 · 分析细分市场机会",
+  "text": "指定细分市场，查看多个周期的搜索量与销量、评论主题和市场潜力。\n工具名称：jiimore_get_niche_details\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "nicheId": {
+            "type": "string",
+            "description": "Marketplace niche identifier to query. Provide a non-blank value up to 128 characters."
+          }
+        },
+        "required": [
+          "nicheId"
+        ],
+        "description": "Request containing a non-blank niche identifier up to 128 characters and an optional marketplace country code. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Retrieve niche details through interface-layer niche/nicheInfo. MCP requests baseInfo, PDR review insights with star rating impacts, and nichePotential only; niche products and niche keywords are exposed by separate tools. Potential signals include demand, competition, launch, brand and seller concentration, out-of-stock rate, Prime share, and listing quality metrics with quarter-over-quarter and year-over-year values. Items also include 7/90/180/360-day search volume and units sold growth, 90/180/360-day conversion rates, new and successful launch counts, CPC-based ACOS/CPA and profit estimates (assuming a 30% gross margin), and category paths when available. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_get_niche_keywords",
+  "title": "极目数据 · 查看细分市场关键词",
+  "text": "按搜索量、销量和转化率筛选或排序市场内的关键词，查看近期搜索和点击表现。\n工具名称：jiimore_get_niche_keywords\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "nicheId": {
+            "type": "string",
+            "description": "Marketplace niche identifier to query. Provide a non-blank value up to 128 characters."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "required": [
+          "nicheId"
+        ],
+        "description": "Request containing a non-blank niche identifier up to 128 characters, optional marketplace country code, and pagination controls for niche keywords. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: searchVolume7d, clickCount7d, unitsSold7d, searchConversionRate7d, clickConversionRate7d, searchClickRate7d, searchVolumeGrowth7d, abaRank, cpr, productCount, avgPrice, cpa, advertisingCost, clickShare90d."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Retrieve keywords in a niche through interface-layer niche/keywordInNiche. MCP requests the keywordInNiche property with per-property pagination and returns keyword metrics plus 90-day niche click/share/search metrics. Items may also include top clicked ASINs, product counts, top-product average price, CPC-based CPA and advertising budget estimates, an estimated ad click conversion rate, and a new-keyword flag. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_get_niche_trends",
+  "title": "极目数据 · 查看细分市场周度趋势",
+  "text": "输入最多 10 个细分市场编号，按周比较搜索量、销量、点击量和转化率。\n工具名称：jiimore_get_niche_trends\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Optional end date in yyyy-MM-dd. Defaults to today."
+          },
+          "nicheIds": {
+            "description": "Niche IDs to query (1 to 10), as returned by the niche tools; duplicates are collapsed.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Niche IDs to query (1 to 10), as returned by the niche tools; duplicates are collapsed."
+            }
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Optional start date in yyyy-MM-dd. Defaults to 12 months before endDate."
+          }
+        },
+        "required": [
+          "nicheIds"
+        ],
+        "description": "Request containing 1 to 10 niche IDs, optional startDate and endDate (yyyy-MM-dd), and an optional marketplace country code. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Get weekly historical trends for up to 10 niches: 7-day search volume, units sold, clicks, search conversion rate and click conversion rate per week from Amazon Opportunity Explorer history. Defaults to the last 12 months; the range may span at most 24 months. Use it to judge seasonality and growth before entering a niche. Each niche reports its own status; missing weekly values are omitted. Calls that return no data are not charged. Upstream Opportunity Explorer calls use week-grade marketplace data. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist."
+},
+{
+  "id": "mcp:jiimore__jiimore_search_aba_keywords",
+  "title": "极目数据 · 反查 ABA 关键词",
+  "text": "输入一个或多个 ASIN，查看关联词的需求、点击、转化和广告估算指标。\n工具名称：jiimore_search_aba_keywords\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asins": {
+            "description": "Amazon ASINs to query. Provide 1 to 20 10-character alphanumeric values; the MCP gateway trims values, uppercases ASINs, and collapses duplicates before calling the upstream API.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Amazon ASINs to query. Provide 1 to 20 10-character alphanumeric values; the MCP gateway trims values, uppercases ASINs, and collapses duplicates before calling the upstream API."
+            }
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          }
+        },
+        "required": [
+          "asins"
+        ],
+        "description": "Request containing 1 to 20 Amazon ASINs, optional marketplace country code, and pagination controls for ABA keyword search. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Find ABA keywords through interface-layer aba/abaKeywordSearch. Accepts one or more ASINs and returns keyword demand, click, sales, conversion, ABA rank, relation grade, competition, top ASINs, and advertising estimate metrics. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_search_keywords_batch",
+  "title": "极目数据 · 批量查询关键词指标",
+  "text": "输入多个搜索词，批量查看搜索量、点击、转化、ABA 排名及高点击商品。\n工具名称：jiimore_search_keywords_batch\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "keywords": {
+            "description": "Search keywords or phrases to query. Provide 1 to 20 non-blank values, each up to 200 characters; the MCP gateway trims values and collapses duplicates before calling the upstream API.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Search keywords or phrases to query. Provide 1 to 20 non-blank values, each up to 200 characters; the MCP gateway trims values and collapses duplicates before calling the upstream API."
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          }
+        },
+        "required": [
+          "keywords"
+        ],
+        "description": "Request containing 1 to 20 non-blank search keywords, each up to 200 characters, optional marketplace country code, and pagination controls. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Find keyword metrics for multiple marketplace search terms through interface-layer keyword/pageByBatchKeyword. This is a batch keyword lookup using the upstream batch flag, not a comma-separated single keyword search. Returns related keyword demand, click, sales, conversion, ABA rank, and niche context metrics. Items may also include top clicked ASINs, product counts, top-product average price, CPC-based CPA and advertising budget estimates, an estimated ad click conversion rate, and a new-keyword flag. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_search_keywords_by_asin",
+  "title": "极目数据 · 按商品寻找相关词",
+  "text": "输入 ASIN，在相关类目中按搜索量、点击和转化指标筛选或排序关键词。\n工具名称：jiimore_search_keywords_by_asin\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "description": "Amazon ASIN to query. Provide one 10-character alphanumeric value; the MCP gateway trims and uppercases it."
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "description": "Request containing one 10-character Amazon ASIN, optional marketplace country code, and pagination controls for keyword lookup. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: searchVolume7d, clickCount7d, unitsSold7d, searchConversionRate7d, clickConversionRate7d, searchClickRate7d, searchVolumeGrowth7d, abaRank, cpr, productCount, avgPrice, cpa, advertisingCost."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Find search terms through interface-layer keyword/pageByAsin. The upstream interface resolves categories from the ASIN, then returns related keyword demand, click, sales, conversion, ABA rank, and niche context metrics. Items may also include top clicked ASINs, product counts, top-product average price, CPC-based CPA and advertising budget estimates, an estimated ad click conversion rate, and a new-keyword flag. The upstream interface first resolves matching categories; when no category is found the tool returns an empty page. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_search_keywords_by_keyword",
+  "title": "极目数据 · 拓展类目相关词",
+  "text": "输入种子词，发现相关类目的搜索词，可按搜索量、销量和转化率筛选或排序。\n工具名称：jiimore_search_keywords_by_keyword\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Search keyword or phrase to query. Provide 1 to 200 non-blank characters; leading and trailing whitespace is trimmed."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "description": "Request containing a non-blank seed keyword up to 200 characters, optional marketplace country code, and pagination controls for keyword expansion. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: searchVolume7d, clickCount7d, unitsSold7d, searchConversionRate7d, clickConversionRate7d, searchClickRate7d, searchVolumeGrowth7d, abaRank, cpr, productCount, avgPrice, cpa, advertisingCost."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Expand a seed keyword through interface-layer keyword/pageByKeyword. The upstream interface resolves categories from the seed keyword, then returns related search terms with demand, click, sales, conversion, ABA rank, and niche context metrics. Items may also include top clicked ASINs, product counts, top-product average price, CPC-based CPA and advertising budget estimates, an estimated ad click conversion rate, and a new-keyword flag. The upstream interface first resolves matching categories; when no category is found the tool returns an empty page. Upstream Opportunity Explorer calls use week-grade marketplace data."
+},
+{
+  "id": "mcp:jiimore__jiimore_split_keyword_roots",
+  "title": "极目数据 · 拆解商品流量词根",
+  "text": "输入最多 20 个 ASIN，拆解美国站近 30 天的流量词，可按使用场景汇总。\n工具名称：jiimore_split_keyword_roots\n必填参数：request\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "asins": {
+            "description": "Amazon ASINs whose traffic keywords are split (1 to 20); trimmed, uppercased and de-duplicated.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Amazon ASINs whose traffic keywords are split (1 to 20); trimmed, uppercased and de-duplicated."
+            }
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Optional two-letter marketplace country code such as US, JP, or DE. When omitted, the server uses jiimore.interface-layer.default-country-code. Configured supported-country-codes may reject otherwise valid two-letter codes."
+          },
+          "filters": {
+            "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field to filter on; must be one of the filterable fields listed in the tool description."
+                },
+                "max": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive upper bound. Rates and shares are decimal values (0.1 = 10%)."
+                },
+                "min": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Inclusive lower bound. Rates and shares are decimal values (0.1 = 10%)."
+                }
+              },
+              "required": [
+                "field",
+                "max",
+                "min"
+              ],
+              "description": "Optional numeric range filters (at most 10), each {field, min, max} with inclusive bounds; field must be one of the filterable fields listed in the tool parameter description. Rates and shares are decimal values."
+            }
+          },
+          "groupByScene": {
+            "type": "boolean",
+            "description": "Optional. true to aggregate roots by usage scene; false (default) returns one item per root."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional one-based page number for paged tools. Defaults to 1 when omitted; ignored by tools that explicitly return one summary per requested input."
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional page size from 1 to 50. Defaults to 20 when omitted; MCP may truncate oversized upstream pages and set response.truncated/warnings."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Optional field to sort by. Must be one of the sortable fields listed in the tool parameter description; when omitted the upstream default order is used."
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "Optional sort direction: asc or desc. Defaults to desc."
+          }
+        },
+        "required": [
+          "asins"
+        ],
+        "description": "Request containing 1 to 20 Amazon ASINs, an optional groupByScene flag, and pagination controls. countryCode is optional, must be a two-letter marketplace code, defaults to the server configured country when omitted, and must pass the server supported-country-codes whitelist. Pagination is one-based: page defaults to 1, pageSize defaults to 20, and pageSize accepts 1 to 50. Oversized upstream result pages may be truncated by MCP with response warnings. Unknown request fields are rejected. Supports optional sortBy/sortOrder and numeric range filters on these fields: keywordCount, searchVolume, firstPageKeywordCount, firstPageKeywordRate, firstPageSearchVolume, firstPageSearchVolumeRate, top16KeywordCount, top16KeywordRate, top16SearchVolume, top16SearchVolumeRate."
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Break the last-30-day traffic keywords of up to 20 ASINs into word roots, with keyword count, total search volume and how many of those keywords the ASINs rank on page one / top 16 for. Set groupByScene=true to aggregate roots into usage scenes instead. Useful for listing copy and ad keyword planning. Defaults to keyword count descending. Only the US marketplace is supported; other countryCode values are rejected without charge."
+}
+]

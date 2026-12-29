@@ -1,0 +1,2966 @@
+[
+{
+  "id": "mcp:signa__list_deadline_rules",
+  "title": "商标查询 · 查询商标维护期限规则",
+  "text": "查阅各地区关于续展、使用声明和权利恢复的时限规定及依据。\n工具名称：list_deadline_rules\n必填参数：无\n可选参数：filing_route、jurisdiction",
+  "inputSchema": {
+    "properties": {
+      "jurisdiction": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by jurisdiction code (ISO 3166-1 alpha-2, `EU`, and `WO` for the Madrid rules), case-insensitive. Office spellings are read as the jurisdiction they cover: `EM` as `EU`, `UK` as `GB`, `WIPO` as `WO`. `madrid_designation_renewal`, listed once under `WO`, is also returned for every jurisdiction whose Madrid designations it serves (a WIPO Madrid designation code without its own rules, and `EU`). A country with no modeled rules returns an empty list; a value that is not a country or jurisdiction code returns 400. Multiple values comma-separated."
+      },
+      "filing_route": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "direct_national",
+            "direct_regional",
+            "madrid",
+            "madrid_designation",
+            "madrid_ir",
+            "national",
+            "regional"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by filing route: `national`, `regional` or `madrid`. Four trademark `filing_route` values are accepted as aliases: `direct_national` (read as `national`), `direct_regional` (as `regional`), and `madrid_ir` and `madrid_designation` (as `madrid`). The other trademark values (`transformation`, `divisional`, `unknown`) return 400 with the accepted list. Most rules apply to all routes (appliesTo=null) and are returned for any value."
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List all deadline rules across modeled jurisdictions (renewal cycles, declarations of use, restoration, etc.). Rules are self-contained with statutory citations.\n\nCredits: 10 per request."
+},
+{
+  "id": "mcp:signa__list_design_codes",
+  "title": "商标查询 · 查询图形分类码",
+  "text": "检索维也纳图形分类码，辅助图形商标搜索。\n工具名称：list_design_codes\n必填参数：无\n可选参数：category、cursor、depth、limit、q",
+  "inputSchema": {
+    "properties": {
+      "q": {
+        "type": "string",
+        "maxLength": 200,
+        "description": "Search descriptions (case-insensitive contains)"
+      },
+      "depth": {
+        "type": "integer",
+        "maximum": 3,
+        "minimum": 1,
+        "description": "Filter by depth level (1=category, 2=division, 3=section)"
+      },
+      "category": {
+        "type": "string",
+        "maxLength": 10,
+        "description": "Filter by 2-digit category code (e.g. \"03\")"
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 500,
+        "minimum": 1,
+        "description": "Max results (default: 100, max: 500)",
+        "default": 100
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor (code of last item)"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List Vienna classification design codes. Optional search by description, filter by depth (1-3) or category.\n\nCredits: 1 per request."
+},
+{
+  "id": "mcp:signa__list_event_types",
+  "title": "商标查询 · 查询商标事件类型",
+  "text": "查看商标主管机构的事件代码及其对应的标准事件类型。\n工具名称：list_event_types\n必填参数：无\n可选参数：cursor、limit、office_code",
+  "inputSchema": {
+    "properties": {
+      "office_code": {
+        "type": "string",
+        "description": "Filter by office code (the rows' `office_code`). WIPO ST.3 uppercase (e.g. US, EM); legacy acronym slugs (uspto, euipo) and EU are also accepted. Unknown query parameters are rejected with 400."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 500,
+        "minimum": 1,
+        "description": "Max results per page (default: 100, max: 500)",
+        "default": 100
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor — opaque value returned in `pagination.cursor` of the previous page"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List the office event codes Signa has catalogued and the canonical `event_type` each maps to. The catalogue covers the USPTO (`US`), IP Australia (`AU`) and WIPO (`WO`) today; any other office returns an empty list, and its trademark events still carry their own `raw` code and label. `raw` is the office's verbatim code and label, as on a trademark event's `raw` (label null when we hold no verbatim office label for the code; every WIPO label is null because the catalogue's WIPO wording is Signa's)."
+},
+{
+  "id": "mcp:signa__list_fees",
+  "title": "商标查询 · 查询商标收费项目",
+  "text": "按主管机构和办理事项查看收费项目、原币金额及来源。\n工具名称：list_fees\n必填参数：无\n可选参数：action、office",
+  "inputSchema": {
+    "properties": {
+      "office": {
+        "type": "string",
+        "maxLength": 64,
+        "minLength": 1,
+        "description": "Office code (WO, US, EM, GB). The platform office codes WIPO, USPTO, EUIPO (also EU), and UKIPO (also UK) are accepted as aliases for WO, US, EM, and GB. Other office or country codes return an empty list; a value that is not an office or country code returns 400."
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "amendment_to_allege_use",
+          "continuation",
+          "declaration_of_incontestability",
+          "declaration_of_use",
+          "division",
+          "expungement_oa_extension",
+          "filing",
+          "licence",
+          "limitation",
+          "name_address_change",
+          "oa_extension",
+          "opposition",
+          "petition_to_revive",
+          "renewal",
+          "restitutio",
+          "restoration",
+          "sou_extension",
+          "statement_of_use",
+          "subsequent_designation",
+          "transfer"
+        ]
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List the bounded fee catalog with native currency amounts and verified source snapshots. Optional office and action filters; no pagination.\n\nCredits: 10 per request."
+},
+{
+  "id": "mcp:signa__list_goods_services",
+  "title": "商标查询 · 查询可接受的商品服务用语",
+  "text": "检索官方接受的用语，辅助撰写商标指定项目。\n工具名称：list_goods_services\n必填参数：无\n可选参数：class、cursor、harmonised_only、language、limit、q",
+  "inputSchema": {
+    "properties": {
+      "q": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 2,
+        "description": "Substring search across term text (2-200 characters). Optional if `class` is provided."
+      },
+      "class": {
+        "type": "integer",
+        "maximum": 45,
+        "minimum": 1,
+        "description": "Nice class number (1-45). Optional if `q` is provided."
+      },
+      "language": {
+        "type": "string",
+        "maxLength": 10,
+        "description": "Language code (default: en)",
+        "default": "en"
+      },
+      "harmonised_only": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Only return terms on a harmonised list (the EUIPO Harmonised Database, or a USPTO ID Manual entry marked TM5-harmonised). Not a per-office acceptance statement: check accepted_offices.",
+        "default": false
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Max results (default: 20, max: 100)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor — opaque value returned in `pagination.cursor` of the previous page"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "Browse/search the aggregated goods & services term catalog (Harmonised Database + USPTO ID Manual). At least one of `q` or `class` is required. Pass `class` to scope to one Nice class, or `q` to substring-search across all classes — or both.\n\nCredits: 1 per request."
+},
+{
+  "id": "mcp:signa__list_jurisdictions",
+  "title": "商标查询 · 查看支持的管辖区",
+  "text": "获取可查询的国家、地区和可用状态。\n工具名称：list_jurisdictions\n必填参数：无\n可选参数：cursor、include_total、limit",
+  "inputSchema": {
+    "properties": {
+      "include_total": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, returns total_count in the pagination object."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 500,
+        "minimum": 1,
+        "description": "Max results per page (default: 100, max: 500)",
+        "default": 100
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor — opaque value returned in `pagination.cursor` of the previous page"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List all supported jurisdictions."
+},
+{
+  "id": "mcp:signa__list_offices",
+  "title": "商标查询 · 查看支持的商标局",
+  "text": "获取支持的商标局及其覆盖地区。\n工具名称：list_offices\n必填参数：无\n可选参数：cursor、limit",
+  "inputSchema": {
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "maximum": 500,
+        "minimum": 1,
+        "description": "Max results per page (default: 100, max: 500)",
+        "default": 100
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor — opaque value returned in `pagination.cursor` of the previous page"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List all supported trademark offices with sync metadata."
+},
+{
+  "id": "mcp:signa__list_opposition_rules",
+  "title": "商标查询 · 查询异议期规则",
+  "text": "查看各主管机构规定的异议期限、适用时区和相关依据。\n工具名称：list_opposition_rules\n必填参数：无\n可选参数：filing_route、jurisdiction、office、trigger_event",
+  "inputSchema": {
+    "properties": {
+      "jurisdiction": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by jurisdiction code (ISO 3166-1 alpha-2 or `EU`), case-insensitive. Office spellings are read as the jurisdiction they cover: `EM` as `EU`, `UK` as `GB`. A value that is not a country or jurisdiction code returns 400. Multiple values comma-separated."
+      },
+      "office": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by office code. WIPO ST.3 uppercase (e.g. US, EM); legacy acronym slugs (uspto, euipo) and EU are also accepted. Multiple values comma-separated."
+      },
+      "filing_route": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "direct_national",
+            "direct_regional",
+            "domestic",
+            "madrid_designation"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by filing route discriminator on the rule: `domestic` or `madrid_designation`. Two trademark `filing_route` values are accepted as aliases of `domestic`: `direct_national` and `direct_regional`. The other trademark values (`madrid_ir`, `transformation`, `divisional`, `unknown`) return 400 with the accepted list."
+      },
+      "trigger_event": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "application_publication",
+            "international_designation_publication",
+            "registration_publication"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by trigger event."
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List all opposition window rules across modeled offices. Each rule includes statutory citations, window duration, and the office time zone.\n\nCredits: 10 per request."
+},
+{
+  "id": "mcp:signa__list_proceedings",
+  "title": "商标查询 · 检索商标案件",
+  "text": "按条件查找商标异议、撤销等相关案件。\n工具名称：list_proceedings\n必填参数：无\n可选参数：aggregations、contested_class、cursor、decision_date_gte、decision_date_lt、entity_id、filed_date_gte、filed_date_lt、limit、office_code、party_entity_id、party_owner_id、party_role、proceeding_type、q、sort、status、trademark_id、trademark_role",
+  "inputSchema": {
+    "properties": {
+      "contested_class": {
+        "type": "integer",
+        "maximum": 45,
+        "minimum": 1,
+        "description": "Filter by Nice class involved in the dispute (1-45)"
+      },
+      "trademark_id": {
+        "type": "string",
+        "description": "Filter by trademark ID (tm_...)"
+      },
+      "proceeding_type": {
+        "type": "string",
+        "enum": [
+          "appeal",
+          "cancellation",
+          "court_action",
+          "invalidity",
+          "non_use_removal",
+          "opposition",
+          "other",
+          "revocation"
+        ],
+        "description": "Filter by proceeding type (opposition, cancellation, revocation, invalidity, appeal, non_use_removal, court_action, other). A type that no office with `capabilities.proceedings = \"available\"` records (or that the requested `office_code` does not record) returns an empty page without running a query."
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "decided_granted",
+          "decided_rejected",
+          "other",
+          "partial",
+          "pending",
+          "settled",
+          "suspended",
+          "withdrawn"
+        ],
+        "description": "Filter by status (pending, decided_granted, decided_rejected, withdrawn, settled, suspended, partial, other)"
+      },
+      "q": {
+        "type": "string",
+        "description": "Search party name: a case-insensitive substring of a party name as the office recorded it (`%` and `_` match literally). It matches names only; it does not resolve related companies or subsidiaries. Combined with `party_role`, `party_owner_id` or `party_entity_id`, every party filter must match the same party: `q=Acme&party_role=opponent` returns proceedings where a party named Acme is the opponent."
+      },
+      "party_owner_id": {
+        "type": "string",
+        "description": "Filter by party owner ID (own_...): proceedings where a party is linked to this owner. A party is linked only when the marks in the dispute show which owner it is and the names match with the same company suffix. Parties without a link are not returned, for example most Canadian and Australian opponents (they are matched only against the owner of the mark under challenge), a name that matches only without its company suffix, or a recorded name that lists several parties. Use `q` to match by name or for complete coverage."
+      },
+      "party_entity_id": {
+        "type": "string",
+        "description": "Filter by resolved or derived entity ID (ent_...): proceedings where a party is linked to any member owner of the entity. Linking works as for `party_owner_id`, and parties without a link are not returned; use `q` to match by name or for complete coverage. A malformed id returns 400 and an entity with more member owners than the cap returns 422 `entity_too_large`."
+      },
+      "entity_id": {
+        "type": "string",
+        "description": "Alias for party_entity_id (ent_...), with the same matching and validation (400 / 422 `entity_too_large`)."
+      },
+      "party_role": {
+        "type": "string",
+        "enum": [
+          "intervener",
+          "opponent",
+          "other",
+          "petitioner",
+          "respondent"
+        ],
+        "description": "Filter by party role. Combined with `q`, the party whose name matches must hold this role. The `party_role` aggregation still counts every role on the matching proceedings."
+      },
+      "trademark_role": {
+        "type": "string",
+        "enum": [
+          "asserted",
+          "contested"
+        ],
+        "description": "Filter by the linked mark's side: `contested` (the opposed / appealed mark) or `asserted` (a mark the opposer or petitioner pleaded). Distinct from `party_role`, which is about the named parties."
+      },
+      "office_code": {
+        "type": "string",
+        "description": "Filter by trademark office code. WIPO ST.3 uppercase (e.g. US, EM); legacy acronym slugs (uspto, euipo) and EU are also accepted. A live office whose `capabilities.proceedings` on GET /v1/offices is not `available` returns 422 `capability_not_available`; an unknown or planned office code returns 400."
+      },
+      "filed_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filed date >= (YYYY-MM-DD)"
+      },
+      "filed_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filed date < (YYYY-MM-DD)"
+      },
+      "decision_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Decision date >= (YYYY-MM-DD)"
+      },
+      "decision_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Decision date < (YYYY-MM-DD)"
+      },
+      "aggregations": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "filed_year",
+            "nice_class",
+            "office_code",
+            "outcome",
+            "party_role",
+            "trademark_role"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Optional faceted bucket maps (outcome, party_role, nice_class, office_code, filed_year, trademark_role). Buckets count the matching items, one per proceeding and linked mark, like the list; add trademark_role=contested to leave out the asserted marks (about one item per case)."
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "-decided_date",
+          "-filed_date",
+          "decided_date",
+          "filed_date"
+        ],
+        "description": "Sort field with optional - prefix for descending. Default: -filed_date"
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor from previous response"
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List proceedings across all trademarks. At least one filter is required. Proceedings are served only for offices whose `capabilities.proceedings` on `GET /v1/offices` is `available`; an `office_code` naming any other live office returns 422 `capability_not_available` without running a query or charging credits.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__list_prosecution_rules",
+  "title": "商标查询 · 查询商标审查期限规则",
+  "text": "查看答复审查意见、提交使用声明等事项的期限规定。\n工具名称：list_prosecution_rules\n必填参数：无\n可选参数：deadline_type、filing_route、jurisdiction、office",
+  "inputSchema": {
+    "properties": {
+      "jurisdiction": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by jurisdiction code (ISO 3166-1 alpha-2 or `EU`), case-insensitive. Office spellings are read as the jurisdiction they cover: `EM` as `EU`, `UK` as `GB`. A country with no modeled rules returns an empty list; a value that is not a country or jurisdiction code returns 400. Multiple values comma-separated."
+      },
+      "office": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by office code. WIPO ST.3 uppercase (e.g. US, EM); legacy acronym slugs (uspto, euipo) and EU are also accepted. An unknown office code returns 400. Multiple values comma-separated."
+      },
+      "filing_route": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "direct_national",
+            "direct_regional",
+            "madrid",
+            "madrid_designation",
+            "madrid_ir",
+            "national",
+            "regional"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by filing route, in the `POST /v1/deadlines/compute` vocabulary: `national` and `regional` select `direct_national` rules, `madrid` selects `madrid_designation` rules. As on `GET /v1/deadline-rules`, four trademark `filing_route` values are accepted as aliases: `direct_national` (read as `national`), `direct_regional` (as `regional`), and `madrid_ir` and `madrid_designation` (as `madrid`). Rules with `route: any` apply to every route and are returned for any value."
+      },
+      "deadline_type": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "oa_response",
+            "post_registration_oa_response",
+            "sou",
+            "suspension_inquiry_response"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by prosecution deadline type, in the `support[].type` vocabulary of `POST /v1/deadlines/compute`."
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List all prosecution deadline rules (office-action responses, suspension inquiries, statements of use) across modeled offices. Rules are self-contained with statutory citations, verbatim quoted text, extension ladders, era boundaries and remedies. Every `rule.rule_id` cited by a computed prosecution deadline on `POST /v1/deadlines/compute` resolves to exactly one row of this catalog.\n\nCredits: 10 per request."
+},
+{
+  "id": "mcp:signa__list_status_codes",
+  "title": "商标查询 · 查询商标状态代码",
+  "text": "查看各主管机构的原始状态代码及其对应的标准状态和阶段。\n工具名称：list_status_codes\n必填参数：无\n可选参数：cursor、limit、office_code",
+  "inputSchema": {
+    "properties": {
+      "office_code": {
+        "type": "string",
+        "description": "Filter by office code (the rows' `office_code`). WIPO ST.3 uppercase (e.g. US, EM); legacy acronym slugs (uspto, euipo) and EU are also accepted. Unknown query parameters are rejected with 400."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 500,
+        "minimum": 1,
+        "description": "Max results per page (default: 100, max: 500)",
+        "default": 100
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor — opaque value returned in `pagination.cursor` of the previous page"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List office status codes: the office's verbatim code and label (`raw`, as on a trademark's `status.raw`) and the canonical `primary`/`stage`/`reason` Signa maps it to. `raw.label` is null when we hold no verbatim office label for the code (for example USPTO codes today)."
+},
+{
+  "id": "mcp:signa__list_trademarks",
+  "title": "商标查询 · 检索商标",
+  "text": "按名称和登记信息分页检索商标。申请号或注册号也会匹配其他登记编号。\n工具名称：list_trademarks\n必填参数：无\n可选参数：aggregation_mode、aggregations、aggregations_only、allow_partial、application_number、attorney_firm_name、attorney_id、challenge_states、cursor、designation_date_gt、designation_date_gte、designation_date_lt、designation_date_lte、entity_group、entity_group_not、entity_id、entity_id_not、expiry_date_gt、expiry_date_gte、expiry_date_lt、expiry_date_lte、fields、filing_basis、filing_date_gt、filing_date_gte、filing_date_lt、filing_date_lte、filing_route、firm_id、first_use_anywhere_date_gt、first_use_anywhere_date_gte、first_use_anywhere_date_lt、first_use_anywhere_date_lte、first_use_in_commerce_date_gt、first_use_in_commerce_date_gte、first_use_in_commerce_date_lt、first_use_in_commerce_date_lte、goods_services_text、has_media、has_proceedings、highlights、include、include_timing、include_total、international_registrations、ir_number、is_madrid、is_retracted、is_series_mark、jurisdictions、limit、mark_feature_type、mark_legal_category、mark_text_contains、mark_text_ends_with、mark_text_is、mark_text_not_contains、mark_text_not_ends_with、mark_text_not_is、mark_text_not_pattern、mark_text_not_starts_with、mark_text_not_word、mark_text_pattern、mark_text_starts_with、mark_text_word、nice_classes、office、offices、opposition_closes_gte、opposition_closes_lte、opposition_status、origin_office_code、owner_country、owner_has_lei、owner_id、owner_id_not、owner_lei、owner_name、owner_name_match、owner_publicly_traded、owner_ticker、owner_ticker_not、priority_date_gt、priority_date_gte、priority_date_lt、priority_date_lte、publication_date_gt、publication_date_gte、publication_date_lt、publication_date_lte、q、register_type、registration_date_gt、registration_date_gte、registration_date_lt、registration_date_lte、registration_number、renewal_due_date_gt、renewal_due_date_gte、renewal_due_date_lt、renewal_due_date_lte、right_kind、scope_kind、seniority_claims、similarity、sort、status_effective_date_gt、status_effective_date_gte、status_effective_date_lt、status_effective_date_lte、status_primary、status_reason、status_stage、termination_date_gt、termination_date_gte、termination_date_lt、termination_date_lte、territory_match、trademark_ids_not、updated_at_gt、updated_at_gte、updated_at_lt、updated_at_lte、us_design_codes、vienna_codes",
+  "inputSchema": {
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Search text, ranked through the similarity channels: 1-500 characters, at least 2 after case and accent folding (one CJK character is enough). Always literal; filter on the mark text with the mark_text operators. A trademark number in q (1939139, US 5123456, tm_...) is also looked up and its records lead the page. Optional for a filtered listing. A list of 1-100 terms (each up to 200 characters, e.g. spelling variants) runs every term through the same similarity channels in one search: a hit ranks by its best term and match.terms names the terms that reached it. A list over 10 terms needs similarity limited to identical and lookalike; with fuzzy, embedded or phonetic a list takes 10 terms and 30 words in total. A list is never read as a trademark number. On GET send a list as a JSON array (q=[\"limber\",\"bimber\"]). The whole query string must stay under 2 KB (longer ones are rejected with 403 before reaching the API); send long lists with POST."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Sort field(s), comma-separated, - prefix for desc. Default: relevance with q, mark text order with a mark_text filter and no q, otherwise -filing_date. relevance_score stays on every hit under any sort when q is present. sort=office_code orders by the ST.3 code shown in office_code."
+      },
+      "similarity": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "embedded",
+            "fuzzy",
+            "identical",
+            "lookalike",
+            "phonetic"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Similarity channels for q, comma-separated: identical, fuzzy, embedded, phonetic, lookalike. Default identical,fuzzy,embedded,lookalike; identical is always on. Requires q."
+      },
+      "mark_text_is": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the whole mark equals the value (case, accents, punctuation, spacing and trademark notices ignored). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_word": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the value appears as a whole word (or consecutive words) of the mark. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_starts_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the mark begins with the value (case, accents, punctuation and spacing folded). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_ends_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the mark ends with the value (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_contains": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the value appears anywhere in the mark (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_pattern": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where `*` matches any run, `?` one character, `\\` escapes the next character; everything else is literal. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_is": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the whole mark equals the value (case, accents, punctuation, spacing and trademark notices ignored). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_word": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the value appears as a whole word (or consecutive words) of the mark. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_starts_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the mark begins with the value (case, accents, punctuation and spacing folded). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_ends_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the mark ends with the value (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_contains": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the value appears anywhere in the mark (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_pattern": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where `*` matches any run, `?` one character, `\\` escapes the next character; everything else is literal. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "entity_id_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks whose owners are linked to these entities (ent_...). Repeat the key for several ids."
+      },
+      "entity_group_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks linked to any entity in these entities' corporate families (ent_...). Repeat the key for several ids."
+      },
+      "owner_id_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks held by these owners (own_...). Repeat the key for several ids."
+      },
+      "trademark_ids_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude these trademarks (tm_...); on the grouped view, the family row containing them. Up to 1000. Repeat the key for several ids."
+      },
+      "allow_partial": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Return 200 with search_meta.complete=false when the engine times out or a shard fails, instead of 503. Default false."
+      },
+      "status_primary": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "mixed",
+            "pending",
+            "unknown"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by primary status. \"mixed\" matches grouped IR rows whose designations disagree; it applies to the grouped view only, and a request served one row per record (international_registrations=expanded, or a grouped fallback) that filters on it is a 400."
+      },
+      "status_stage": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "abandoned",
+            "allowed",
+            "cancelled",
+            "examining",
+            "expired",
+            "filed",
+            "invalidated",
+            "mixed",
+            "opposition_period",
+            "pending_cancellation",
+            "pending_issuance",
+            "pending_opposition",
+            "pending_publication",
+            "published",
+            "refused",
+            "registered",
+            "surrendered",
+            "unknown",
+            "withdrawn"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by status stage(s). \"mixed\" matches grouped IR rows whose designations disagree; it applies to the grouped view only, and a request served one row per record (international_registrations=expanded, or a grouped fallback) that filters on it is a 400."
+      },
+      "status_reason": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "abandoned",
+            "cancelled",
+            "expired",
+            "invalidated",
+            "other",
+            "refused",
+            "revoked",
+            "surrendered",
+            "withdrawn"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by status reason(s)."
+      },
+      "challenge_states": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "appeal_pending",
+            "cancellation_pending",
+            "court_pending",
+            "invalidation_pending",
+            "opposition_pending",
+            "other_pending"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by challenge state(s)."
+      },
+      "mark_feature_type": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "color",
+            "combined",
+            "figurative",
+            "hologram",
+            "motion",
+            "multimedia",
+            "other",
+            "pattern",
+            "position",
+            "scent",
+            "sound",
+            "taste",
+            "texture",
+            "three_d",
+            "unknown",
+            "word"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by mark feature type(s)."
+      },
+      "mark_legal_category": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "certification",
+            "collective",
+            "collective_membership",
+            "defensive",
+            "geographical_indication",
+            "guarantee",
+            "other",
+            "standard",
+            "unknown"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by mark legal category(s)."
+      },
+      "right_kind": {
+        "type": "string",
+        "enum": [
+          "commercial_notice",
+          "geographical_indication",
+          "other",
+          "trade_name",
+          "trademark"
+        ]
+      },
+      "filing_route": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "direct_national",
+            "direct_regional",
+            "divisional",
+            "madrid_designation",
+            "madrid_ir",
+            "transformation",
+            "unknown"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by filing route(s)."
+      },
+      "scope_kind": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "international_registration",
+            "national",
+            "regional"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by scope kind(s)."
+      },
+      "jurisdictions": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by jurisdiction code(s) (UK is read as GB, WIPO as WO). Protection-scope by default: rights that protect, or seek protection, in these territories (a EUTM matches a jurisdictions=FR request). Use territory_match=direct for literal-leg matching."
+      },
+      "territory_match": {
+        "type": "string",
+        "enum": [
+          "direct",
+          "protection"
+        ],
+        "description": "How jurisdictions filters match: protection (default — includes regional rights whose membership covers the requested territory, e.g. a EUTM for jurisdictions=FR) or direct (literal territory legs only)."
+      },
+      "offices": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by office code(s)."
+      },
+      "owner_country": {
+        "type": "string",
+        "description": "Filter by owner country code. Two-letter country code, case-insensitive. Office spellings match too: `EU` and `EM` both match records stored under either, as do `GB` and `UK` (`WIPO` is read as `WO`). Historical codes such as `DD` or `SU` are accepted; an empty value is no filter; a value that is not a two-letter code returns 400 `unknown_country_code`."
+      },
+      "nice_classes": {
+        "items": {
+          "type": "integer"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by Nice class number(s) (1-45)."
+      },
+      "vienna_codes": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by Vienna figurative-element code(s): 01.01.01 and its undotted spelling 010101 match each other, and a category (01) or division (01.01) also matches every code below it. A section never matches a record coded only to its division. Decode codes with GET /v1/design-codes."
+      },
+      "us_design_codes": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by six-digit US design search code(s), dotted or not (26.01.21 = 260121). Exact match: no category or division matching."
+      },
+      "filing_basis": {
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}:[A-Z0-9]+$"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by namespaced filing basis code(s), e.g. US:1A,US:44E."
+      },
+      "register_type": {
+        "type": "string",
+        "maxLength": 64,
+        "minLength": 1,
+        "description": "Filter by the office register (`register.type`), e.g. principal or supplemental (US) or the CIPO register category (CA). Case-insensitive."
+      },
+      "opposition_status": {
+        "type": "string",
+        "description": "Filter by derived opposition window status: open, not_started, closed, or unknown."
+      },
+      "opposition_closes_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Opposition window closes on or after this date (YYYY-MM-DD)."
+      },
+      "opposition_closes_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Opposition window closes on or before this date (YYYY-MM-DD)."
+      },
+      "seniority_claims": {
+        "type": "string",
+        "description": "Filter by seniority claim state: claimed, none, or unknown."
+      },
+      "goods_services_text": {
+        "type": "string"
+      },
+      "filing_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "filing_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "filing_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "filing_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "registration_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "registration_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "registration_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "registration_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "expiry_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "expiry_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "expiry_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "expiry_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "renewal_due_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "renewal_due_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "renewal_due_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "renewal_due_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "publication_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "publication_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "publication_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "publication_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "designation_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date on or after (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "designation_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date after (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "designation_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date on or before (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "designation_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date before (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "status_effective_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "status_effective_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "status_effective_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "status_effective_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "priority_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "priority_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "priority_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "priority_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "first_use_anywhere_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "first_use_anywhere_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "first_use_anywhere_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "first_use_anywhere_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "first_use_in_commerce_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "first_use_in_commerce_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "first_use_in_commerce_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "first_use_in_commerce_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "termination_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "termination_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "termination_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "termination_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "updated_at_gte": {
+        "type": "string"
+      },
+      "updated_at_gt": {
+        "type": "string"
+      },
+      "updated_at_lte": {
+        "type": "string"
+      },
+      "updated_at_lt": {
+        "type": "string"
+      },
+      "owner_id": {
+        "items": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by owner (own_...). Takes one ID or a comma-separated list of up to 100; a mark matches when any listed owner holds it. Unlike owner_name this is an exact match on the owner record. A GET URL is limited to 2 KB, which holds about 45 IDs; send a longer list with POST /v1/trademarks."
+      },
+      "owner_name": {
+        "type": "string",
+        "description": "Filter by owner name. Case and accents are ignored. By default every word must match, in any order, with other words allowed between them, so `KG Mobility` also matches `e-mobility ... Co. KG`. Set owner_name_match=phrase to require the words next to each other and in order. For one exact owner use owner_id."
+      },
+      "owner_name_match": {
+        "type": "string",
+        "enum": [
+          "all_words",
+          "phrase"
+        ],
+        "description": "How owner_name matches. all_words (default): every word, in any order. phrase: the words next to each other and in order within one owner name, so `KG Mobility` matches `KG Mobility Corp.` but not `e-mobility ... Co. KG`. Punctuation, case and accents are ignored. Requires owner_name."
+      },
+      "attorney_id": {
+        "type": "string"
+      },
+      "firm_id": {
+        "type": "string"
+      },
+      "attorney_firm_name": {
+        "type": "string"
+      },
+      "entity_id": {
+        "items": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by resolved entity (ent_...): marks whose owners are linked to the entity, the global cross-office portfolio. An owner id written with the entity prefix (ent_<owner-uuid>) is not an entity and matches nothing; use owner_id. Mutually exclusive with entity_group. Takes one ID or a comma-separated list of up to 100; a mark matches when it is linked to any listed entity. An ID that names no entity matches nothing. A GET URL is limited to 2 KB, which holds about 45 IDs; send a longer list with POST /v1/trademarks."
+      },
+      "entity_group": {
+        "type": "string",
+        "description": "Filter by an entity's whole GLEIF corporate family (ent_...): marks linked to any entity in the family (group-level, never identity). Mutually exclusive with entity_id."
+      },
+      "application_number": {
+        "type": "string",
+        "description": "Filter by application number. Also matches a trademark's other numbers (`alternate_identifiers` on the trademark), so a number filter may return both the trademark that holds the number as its own and one that holds it as another number; that hit's own `application_number` differs from the value sent. Batch lookup returns only the own-number holder, and its `lookup_results[].matched_via` says which number matched."
+      },
+      "registration_number": {
+        "type": "string",
+        "description": "Filter by registration number. Also matches a trademark's other numbers (`alternate_identifiers` on the trademark), so a number filter may return both the trademark that holds the number as its own and one that holds it as another number; that hit's own `registration_number` differs from the value sent. Batch lookup returns only the own-number holder, and its `lookup_results[].matched_via` says which number matched."
+      },
+      "ir_number": {
+        "type": "string"
+      },
+      "office": {
+        "type": "string"
+      },
+      "origin_office_code": {
+        "type": "string"
+      },
+      "has_media": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by media presence."
+      },
+      "has_proceedings": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by proceedings presence."
+      },
+      "is_madrid": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter Madrid marks."
+      },
+      "is_retracted": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter retracted marks."
+      },
+      "is_series_mark": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter series marks."
+      },
+      "international_registrations": {
+        "type": "string",
+        "enum": [
+          "expanded",
+          "grouped"
+        ],
+        "description": "International registration presentation. Default grouped → one row per mark/IR, with coverage on IR rows; a trademark number in q returns one row per record it names. Use expanded for one row per Madrid designation."
+      },
+      "include": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "full_goods_services",
+            "match_details"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Comma-separated optional row projections. `full_goods_services` returns full classifications[].goods_services_text; default rows truncate long G&S text to about 280 characters. `match_details` adds match.details (the matched lanes and the ranking factors applied) to each hit."
+      },
+      "fields": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Sparse top-level field projection. Comma-separated field names; id and object are always retained. Fields you do not request are omitted, although the response schema lists every field."
+      },
+      "owner_publicly_traded": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by public trading status. A false/absent value means no confirmed match, NOT confirmed private — owner→company matching covers ~6% of marks."
+      },
+      "owner_has_lei": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by LEI presence. A false/absent value means no confirmed match — owner→company matching covers ~6% of marks."
+      },
+      "owner_ticker": {
+        "type": "string",
+        "description": "Filter by exact ticker symbol (uppercased server-side, e.g. NKE). Also matches subsidiaries that inherit a listed parent's ticker, e.g. NIKE Innovate C.V. for NKE."
+      },
+      "owner_ticker_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Exclude marks whose owners carry any of these ticker symbols (uppercased server-side, up to 100); subsidiaries that inherit a listed parent's ticker go too. In a clearance search, this drops a listed client's own marks. It does not count as a filter on its own."
+      },
+      "owner_lei": {
+        "type": "string",
+        "description": "Filter by exact LEI (uppercased server-side)."
+      },
+      "include_total": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, returns total_count in the pagination object (exact up to 10,000, then total_count_approximate=true)."
+      },
+      "aggregations": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "attorney_id",
+            "entity_count",
+            "entity_id",
+            "filing_route",
+            "filing_year",
+            "firm_id",
+            "jurisdiction_code",
+            "mark_feature_type",
+            "mark_legal_category",
+            "nice_classes",
+            "office_code",
+            "owner_count",
+            "owner_country",
+            "owner_id",
+            "right_kind",
+            "scope_kind",
+            "status_stage"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Faceted bucket counts (TMview \"Statistics view\"). Comma-separated field names. Buckets respect every filter by default; see `aggregation_mode`. Values: status_stage, office_code, jurisdiction_code, nice_classes, filing_year, mark_feature_type, mark_legal_category, filing_route, right_kind, scope_kind, firm_id, attorney_id, owner_country, owner_id, entity_id, owner_count, entity_count. Bucket lists are top-N (owner_id, attorney_id, firm_id, entity_id: top 50). owner_count and entity_count return { value }: distinct owner records (per office) and distinct linked companies across offices (owners not yet linked to an entity are not counted) in the result set, close to exact up to 40,000."
+      },
+      "aggregation_mode": {
+        "type": "string",
+        "enum": [
+          "exclude_own_filter",
+          "filtered"
+        ],
+        "description": "How aggregation counts relate to filters. `filtered` (default): every bucket counts the same filtered set as the results, so buckets add up to `total_count` for single-valued fields. `exclude_own_filter`: each aggregation applies every filter except its own (the `office_code` buckets ignore `offices`, the `nice_classes` buckets ignore `nice_classes`, …), for drill-down sidebars that show the alternatives."
+      },
+      "aggregations_only": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "When true, return only aggregation counts (size:0) — no result documents."
+      },
+      "highlights": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, includes highlight snippets for a ranked q."
+      },
+      "include_timing": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, includes timing breakdown."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "GET variant of trademark search/list. Same search as POST, with flat query params.\n\nCredits: 10 per page."
+},
+{
+  "id": "mcp:signa__reconcile",
+  "title": "商标查询 · 核对商标登记信息",
+  "text": "逐项比较商标资料和登记信息，开启核对详情后可查看匹配所用的编号。\n工具名称：reconcile\n必填参数：items\n可选参数：verdict_detail",
+  "inputSchema": {
+    "properties": {
+      "items": {
+        "items": {
+          "properties": {
+            "office": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Trademark office — WIPO ST.3 code (e.g. US, EM, WO), any case. Legacy codes (uspto, euipo, …) and the EU alias are also accepted.",
+              "example": "US"
+            },
+            "application_number": {
+              "type": "string",
+              "minLength": 1,
+              "example": "88123456"
+            },
+            "registration_number": {
+              "type": "string",
+              "minLength": 1,
+              "example": "6012345"
+            },
+            "your_fields": {
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Caller status value. Primary statuses compare against status_primary; stage statuses compare against status_stage; unknown values are reported as mismatches.",
+                  "example": "active"
+                },
+                "owner_name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "example": "NIKE, Inc."
+                },
+                "mark_text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "example": "AIR JORDAN"
+                },
+                "filing_date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "example": "2019-01-15"
+                },
+                "registration_date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "example": "2020-03-10"
+                },
+                "expiry_date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "example": "2030-03-10"
+                },
+                "renewal_due_date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "example": "2030-03-10"
+                },
+                "registration_number": {
+                  "type": "string",
+                  "minLength": 1,
+                  "example": "6012345"
+                },
+                "nice_classes": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array",
+                  "example": [
+                    18,
+                    25
+                  ]
+                },
+                "docketed_deadlines": {
+                  "items": {
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "combined_renewal_and_use",
+                          "declaration_of_incontestability",
+                          "declaration_of_use",
+                          "international_renewal",
+                          "renewal",
+                          "restoration"
+                        ],
+                        "description": "Deadline type in the rulebook vocabulary (same values as the deadlines API).",
+                        "example": "renewal"
+                      },
+                      "date": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                        "example": "2030-03-10"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "date",
+                      "type"
+                    ]
+                  },
+                  "type": "array",
+                  "maxItems": 10,
+                  "minItems": 1,
+                  "description": "Your docketed maintenance deadlines for this mark. Requires `verdict_detail: true`. Each entry is matched independently against the computed schedule (nearest due date within the same type) and produces its own `field_verdicts[]` row.",
+                  "example": [
+                    {
+                      "type": "renewal",
+                      "date": "2030-03-10"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "office",
+            "your_fields"
+          ]
+        },
+        "type": "array",
+        "minItems": 1
+      },
+      "verdict_detail": {
+        "type": "boolean",
+        "description": "Opt in to the three-source per-field verdict (`field_verdicts[]`, `computed`, `lookup`). Defaults to false. Additive: `fields[]`, `result`, `mismatch_count` and every other v1 field are unchanged. Required to send `your_fields.docketed_deadlines`.",
+        "example": true
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Compare caller-held trademark fields against the normalized register copy without persisting data. With `verdict_detail: true`, each result additionally carries a three-source per-field verdict (`field_verdicts[]` — your value vs the register vs the rulebook-computed schedule), a `computed` context block and a `lookup` echo. The flag changes neither `fields[]`, `result`, `mismatch_count` nor billing.\n\nCredits: 1 per item."
+},
+{
+  "id": "mcp:signa__search_attorneys",
+  "title": "商标查询 · 查找商标代理人",
+  "text": "输入姓名，按律所和国家等条件查找代理人。\n工具名称：search_attorneys\n必填参数：无\n可选参数：country_code、cursor、firm_id、include_total、limit、q、sort",
+  "inputSchema": {
+    "properties": {
+      "q": {
+        "type": "string",
+        "maxLength": 200,
+        "description": "Fuzzy, typo-tolerant attorney name search. Without `sort`, exact names and larger portfolios rank first. Once the attorney search index has been rebuilt it also matches the names of the firms on the attorney's filings."
+      },
+      "firm_id": {
+        "type": "string",
+        "description": "Filter by firm ID (firm_...): attorneys with at least one current filing that names the firm."
+      },
+      "country_code": {
+        "type": "string",
+        "description": "Filter by country code. Two-letter country code, case-insensitive. Office spellings match too: `EU` and `EM` both match records stored under either, as do `GB` and `UK` (`WIPO` is read as `WO`). Historical codes such as `DD` or `SU` are accepted; an empty value is no filter; a value that is not a two-letter code returns 400 `unknown_country_code`."
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "-avg_prosecution_days",
+          "-grant_rate",
+          "-latest_filing",
+          "-name",
+          "-registration_rate",
+          "-trademark_count",
+          "avg_prosecution_days",
+          "grant_rate",
+          "latest_filing",
+          "name",
+          "registration_rate",
+          "trademark_count"
+        ],
+        "description": "Sort field with optional - prefix for descending. Options: trademark_count, grant_rate, avg_prosecution_days, latest_filing, name. `registration_rate` is a deprecated alias of `grant_rate` (same value). Default: -trademark_count"
+      },
+      "include_total": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, returns total_count in the pagination object."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List attorneys with optional search and filters.\n\nCredits: 10 per page."
+},
+{
+  "id": "mcp:signa__search_entities",
+  "title": "商标查询 · 查找企业实体",
+  "text": "输入名称，查找跨归属局汇总的法人实体。\n工具名称：search_entities\n必填参数：无\n可选参数：country_code、cursor、has_lei、include_total、legal_form、lei、limit、publicly_traded、q、sort、ticker",
+  "inputSchema": {
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Fuzzy name search across the survivorship name and member name variants."
+      },
+      "country_code": {
+        "type": "string",
+        "description": "Filter by survivorship country code. Two-letter country code, case-insensitive. Office spellings match too: `EU` and `EM` both match records stored under either, as do `GB` and `UK` (`WIPO` is read as `WO`). Historical codes such as `DD` or `SU` are accepted; an empty value is no filter; a value that is not a two-letter code returns 400 `unknown_country_code`."
+      },
+      "legal_form": {
+        "type": "string",
+        "enum": [
+          "association",
+          "cooperative",
+          "corporation",
+          "foundation",
+          "government",
+          "individual",
+          "other",
+          "partnership",
+          "sole_proprietorship",
+          "trust"
+        ],
+        "description": "Filter by the entity's `legal_form` (the kind of legal person). Valid values: individual, corporation, partnership, government, association, trust, sole_proprietorship, cooperative, foundation, other. Replaces the retired `entity_type` parameter."
+      },
+      "publicly_traded": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter to publicly-listed entities: either a member owner is matched to an active SEC company with a ticker, OR the entity itself is listed / a subsidiary of a listed company (entities.listing_status). false/absent = no confirmed listing, NOT confirmed-private."
+      },
+      "ticker": {
+        "type": "string",
+        "description": "Exact ticker symbol (uppercased server-side). Matches DIRECT tickers AND inherited/subsidiary tickers (entities.listing_ticker): an entity inherits the ticker of the nearest listed company up its GLEIF direct-parent chain, else of its listed GLEIF ultimate parent. Subsidiaries without a GLEIF-reported parent are not matched. Ultimate-parent inheritance takes effect after the weekly GLEIF refresh. Also covers member-owner SEC company tickers."
+      },
+      "has_lei": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter to entities with a GLEIF LEI (the entity survivorship LEI or a member owner GLEIF link, skipping a member LEI that Signa assigns to another entity)."
+      },
+      "lei": {
+        "type": "string",
+        "description": "Exact LEI (uppercased server-side). Matches the entity survivorship LEI or a member owner GLEIF LEI, skipping a member LEI that Signa assigns to another entity."
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "-member_count",
+          "-name",
+          "-trademark_count",
+          "member_count",
+          "name",
+          "trademark_count"
+        ],
+        "description": "Sort field with optional - prefix for descending. Options: trademark_count, name, member_count. Default: -trademark_count (or -relevance with q)."
+      },
+      "include_total": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, returns total_count in the pagination object (exact up to 10,000, then total_count_approximate=true)."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List resolved entities with optional search and filters. q searches the survivorship name and member name variants. An owner not linked to any entity is not listed (see /v1/owners). Served from the search index: when it is unavailable the endpoint returns 503.\n\nCredits: 10 per page."
+},
+{
+  "id": "mcp:signa__search_firms",
+  "title": "商标查询 · 查找商标律所",
+  "text": "输入名称，按国家、代理人数和案件量等条件查找律所。\n工具名称：search_firms\n必填参数：无\n可选参数：country_code、cursor、include_total、limit、min_attorneys、min_filings、q、sort",
+  "inputSchema": {
+    "properties": {
+      "country_code": {
+        "type": "string",
+        "description": "Filter by the country the office reported for the firm. Many firms have none (at the USPTO, all of them, because that office states no country for representatives), and the filter leaves them out, so a country-filtered ranking is partial; `country_unknown` counts the firms it left out. To rank firms by filings at an office, use `GET /v1/trademarks` with `offices` and `aggregations=firm_id`: it counts records (each Madrid designation separately), returns the top 50 and includes firms without a country.. Two-letter country code, case-insensitive. Office spellings match too: `EU` and `EM` both match records stored under either, as do `GB` and `UK` (`WIPO` is read as `WO`). Historical codes such as `DD` or `SU` are accepted; an empty value is no filter; a value that is not a two-letter code returns 400 `unknown_country_code`."
+      },
+      "q": {
+        "type": "string",
+        "maxLength": 200,
+        "description": "Fuzzy, typo-tolerant name match. Without `sort`, exact names and larger portfolios rank first."
+      },
+      "min_attorneys": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Minimum attorney count"
+      },
+      "min_filings": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Minimum trademark count"
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "-attorney_count",
+          "-grant_rate",
+          "-name",
+          "-registration_rate",
+          "-trademark_count",
+          "attorney_count",
+          "grant_rate",
+          "name",
+          "registration_rate",
+          "trademark_count"
+        ],
+        "description": "Sort field with optional - prefix for descending. Options: trademark_count, attorney_count, grant_rate, name. `registration_rate` is a deprecated alias of `grant_rate` (same value). Default: -trademark_count"
+      },
+      "include_total": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, returns total_count in the pagination object."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List firms with optional search and filters.\n\nCredits: 10 per page."
+},
+{
+  "id": "mcp:signa__search_owners",
+  "title": "商标查询 · 寻找商标申请人",
+  "text": "输入名称，按国家、实体类型等条件查找申请人。\n工具名称：search_owners\n必填参数：无\n可选参数：country_code、cursor、has_lei、include_total、legal_form、lei、limit、publicly_traded、q、sort、ticker",
+  "inputSchema": {
+    "properties": {
+      "q": {
+        "type": "string",
+        "maxLength": 200,
+        "description": "Fuzzy, typo-tolerant name match. Without `sort`, exact names and larger portfolios rank first; with `ticker`, `lei`, `publicly_traded` or `has_lei`, matches are ordered by trademark count instead."
+      },
+      "country_code": {
+        "type": "string",
+        "description": "Filter by the owner's country code, case-insensitive. Office spellings match too: `EU` and `EM` both return owners stored under either, as do `GB` and `UK`. Historical codes such as `DD` or `SU` are accepted. A value that is not a two-letter code returns 400.",
+        "example": "US"
+      },
+      "legal_form": {
+        "type": "string",
+        "enum": [
+          "association",
+          "cooperative",
+          "corporation",
+          "foundation",
+          "government",
+          "individual",
+          "other",
+          "partnership",
+          "sole_proprietorship",
+          "trust"
+        ],
+        "description": "Filter by the owner's `legal_form` (the kind of legal person). Valid values: individual, corporation, partnership, government, association, trust, sole_proprietorship, cooperative, foundation, other. Replaces the retired `entity_type` parameter."
+      },
+      "ticker": {
+        "type": "string",
+        "description": "Owners with this value (case-insensitive) among their tickers: the owner's own SEC tickers or, when it has none and is linked to an entity, the entity's `tickers` (members' SEC tickers and its listing ticker, which can be inherited from a listed ancestor). The `ticker` GET /v1/owners/{id} serves is always one of them. Tickers on GLEIF records do not match.",
+        "example": "AAPL"
+      },
+      "lei": {
+        "type": "string",
+        "description": "Owners with this value (case-insensitive) among their LEIs: the owner's own GLEIF LEIs or, when it has none and is linked to an entity, the entity's LEIs (its own LEI and its members' GLEIF LEIs). The `lei` GET /v1/owners/{id} serves is always one of them.",
+        "example": "HWUPKR0MPOU8FGXBT394"
+      },
+      "publicly_traded": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "true: owners with an active SEC company with a ticker among their own matches. Reads the owner's own matches only, not its entity's, so it can differ from the `publicly_traded` GET /v1/owners/{id} serves for an owner linked to an entity. false = no confirmed match of its own, NOT confirmed-private."
+      },
+      "has_lei": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "true: owners with a GLEIF LEI among their own matches. Reads the owner's own matches only, not its entity's, so it can differ from the `has_lei` GET /v1/owners/{id} serves for an owner linked to an entity. false = no confirmed match of its own."
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "-grant_rate",
+          "-latest_filing",
+          "-name",
+          "-registration_rate",
+          "-trademark_count",
+          "grant_rate",
+          "latest_filing",
+          "name",
+          "registration_rate",
+          "trademark_count"
+        ],
+        "description": "Sort field with optional - prefix for descending. Options: trademark_count, grant_rate, latest_filing, name. `registration_rate` is a deprecated alias of `grant_rate` (same value). Default: -trademark_count"
+      },
+      "include_total": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, returns total_count in the pagination object."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List owners with optional search and filters. Suppressed owners are always excluded.\n\nCredits: 10 per page."
+},
+{
+  "id": "mcp:signa__search_trademarks",
+  "title": "商标查询 · 搜索商标",
+  "text": "按名称、归属局、地区、分类和状态筛选商标。申请号或注册号也可匹配商标的其他编号。\n工具名称：search_trademarks\n必填参数：无\n可选参数：cursor、exclude、fields、filters、include、international_registrations、limit、options、q、similarity、sort、territory_match",
+  "inputSchema": {
+    "properties": {
+      "q": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1
+          }
+        ],
+        "description": "Search text, ranked through the similarity channels: 1-500 characters, at least 2 after case and accent folding (one CJK character is enough). Always literal; filter on the mark text with the mark_text operators. A trademark number in q (1939139, US 5123456, tm_...) is also looked up and its records lead the page. Optional for a filtered listing. A list of 1-100 terms (each up to 200 characters, e.g. spelling variants) runs every term through the same similarity channels in one search: a hit ranks by its best term and match.terms names the terms that reached it. A list over 10 terms needs similarity limited to identical and lookalike; with fuzzy, embedded or phonetic a list takes 10 terms and 30 words in total. A list is never read as a trademark number.",
+        "example": "SIGNA"
+      },
+      "similarity": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "embedded",
+            "fuzzy",
+            "identical",
+            "lookalike",
+            "phonetic"
+          ]
+        },
+        "type": "array",
+        "description": "Similarity channels for q: identical, fuzzy, embedded, phonetic, lookalike. Default identical, fuzzy, embedded, lookalike; identical is always on. Requires q."
+      },
+      "exclude": {
+        "properties": {
+          "mark_text": {
+            "properties": {
+              "is": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "Whole-mark equality (case, accents, punctuation, spacing and trademark notices ignored)."
+              },
+              "word": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "The value appears as a whole word, or consecutive words, of the mark."
+              },
+              "starts_with": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "The folded mark begins with the value."
+              },
+              "ends_with": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "The folded mark ends with the value. At least 3 characters."
+              },
+              "contains": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "The value appears anywhere in the folded mark. At least 3 characters."
+              },
+              "pattern": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "`*` any run, `?` one character, `\\` escapes the next character; everything else literal."
+              }
+            },
+            "additionalProperties": false,
+            "type": "object",
+            "description": "Mark text operators. Values within one operator are OR; operators are AND. Up to 100 values of 200 characters each."
+          },
+          "entity_id": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Exclude marks whose owners are linked to these entities (ent_...)."
+          },
+          "entity_group": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Exclude marks linked to any entity in these entities' corporate families (ent_...)."
+          },
+          "owner_id": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Exclude marks held by these owners (own_...)."
+          },
+          "trademark_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "description": "Exclude these trademarks (tm_...); on the grouped view, the family row containing them."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "Exclusions: rows matching any value are removed. Never affects ranking."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Sort field(s), comma-separated, - prefix for desc. Default: relevance with q, mark text order with a mark_text filter and no q, otherwise -filing_date. relevance_score stays on every hit under any sort when q is present. sort=office_code orders by the ST.3 code shown in office_code. Valid: filing_date, registration_date, expiry_date, renewal_due_date, updated_at, publication_date, termination_date, office_code, jurisdiction_code, mark_text, owner_name. Max 3."
+      },
+      "territory_match": {
+        "type": "string",
+        "enum": [
+          "direct",
+          "protection"
+        ],
+        "description": "How filters.jurisdictions matches: protection (default — includes regional rights whose membership covers the requested territory, e.g. a EUTM for jurisdictions=[FR]) or direct (literal territory legs only)."
+      },
+      "filters": {
+        "properties": {
+          "status_primary": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "inactive",
+                  "mixed",
+                  "pending",
+                  "unknown"
+                ]
+              },
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "inactive",
+                    "mixed",
+                    "pending",
+                    "unknown"
+                  ]
+                },
+                "type": "array",
+                "maxItems": 100
+              }
+            ],
+            "description": "Primary status, one value or a list. \"mixed\" matches grouped IR rows whose designations disagree; it applies to the grouped view only, and a request served one row per record (international_registrations=expanded, or a grouped fallback) that filters on it is a 400."
+          },
+          "status_stage": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "abandoned",
+                "allowed",
+                "cancelled",
+                "examining",
+                "expired",
+                "filed",
+                "invalidated",
+                "mixed",
+                "opposition_period",
+                "pending_cancellation",
+                "pending_issuance",
+                "pending_opposition",
+                "pending_publication",
+                "published",
+                "refused",
+                "registered",
+                "surrendered",
+                "unknown",
+                "withdrawn"
+              ]
+            },
+            "type": "array",
+            "description": "Status stage(s). \"mixed\" matches grouped IR rows whose designations disagree; it applies to the grouped view only, and a request served one row per record (international_registrations=expanded, or a grouped fallback) that filters on it is a 400."
+          },
+          "status_reason": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "abandoned",
+                "cancelled",
+                "expired",
+                "invalidated",
+                "other",
+                "refused",
+                "revoked",
+                "surrendered",
+                "withdrawn"
+              ]
+            },
+            "type": "array"
+          },
+          "challenge_states": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "appeal_pending",
+                "cancellation_pending",
+                "court_pending",
+                "invalidation_pending",
+                "opposition_pending",
+                "other_pending"
+              ]
+            },
+            "type": "array"
+          },
+          "mark_feature_type": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "color",
+                "combined",
+                "figurative",
+                "hologram",
+                "motion",
+                "multimedia",
+                "other",
+                "pattern",
+                "position",
+                "scent",
+                "sound",
+                "taste",
+                "texture",
+                "three_d",
+                "unknown",
+                "word"
+              ]
+            },
+            "type": "array"
+          },
+          "mark_legal_category": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "certification",
+                "collective",
+                "collective_membership",
+                "defensive",
+                "geographical_indication",
+                "guarantee",
+                "other",
+                "standard",
+                "unknown"
+              ]
+            },
+            "type": "array"
+          },
+          "right_kind": {
+            "type": "string",
+            "enum": [
+              "commercial_notice",
+              "geographical_indication",
+              "other",
+              "trade_name",
+              "trademark"
+            ]
+          },
+          "filing_route": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "direct_national",
+                "direct_regional",
+                "divisional",
+                "madrid_designation",
+                "madrid_ir",
+                "transformation",
+                "unknown"
+              ]
+            },
+            "type": "array"
+          },
+          "scope_kind": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "international_registration",
+                "national",
+                "regional"
+              ]
+            },
+            "type": "array"
+          },
+          "jurisdictions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "offices": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "owner_country": {
+            "type": "string"
+          },
+          "nice_classes": {
+            "items": {
+              "type": "integer",
+              "maximum": 45,
+              "minimum": 1
+            },
+            "type": "array"
+          },
+          "vienna_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Filter by Vienna figurative-element code(s): 01.01.01 and its undotted spelling 010101 match each other, and a category (01) or division (01.01) also matches every code below it. A section never matches a record coded only to its division. Decode codes with GET /v1/design-codes."
+          },
+          "us_design_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Filter by six-digit US design search code(s), dotted or not (26.01.21 = 260121). Exact match: no category or division matching."
+          },
+          "filing_basis": {
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}:[A-Z0-9]+$"
+            },
+            "type": "array",
+            "maxItems": 100
+          },
+          "register_type": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "description": "Filter by the office register (`register.type`), e.g. principal or supplemental (US) or the CIPO register category (CA). Case-insensitive."
+          },
+          "opposition_status": {
+            "type": "string",
+            "enum": [
+              "closed",
+              "not_started",
+              "open",
+              "unknown"
+            ]
+          },
+          "opposition_closes_gte": {
+            "type": "string",
+            "description": "Opposition window closes on or after this date."
+          },
+          "opposition_closes_lte": {
+            "type": "string",
+            "description": "Opposition window closes on or before this date."
+          },
+          "seniority_claims": {
+            "type": "string",
+            "enum": [
+              "claimed",
+              "none",
+              "unknown"
+            ]
+          },
+          "goods_services_text": {
+            "type": "string"
+          },
+          "filing_date": {
+            "properties": {
+              "gte": {
+                "type": "string"
+              },
+              "gt": {
+                "type": "string"
+              },
+              "lte": {
+                "type": "string"
+              },
+              "lt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object"
+          },
+          "registration_date": {
+            "properties": {
+              "gte": {
+                "type": "string"
+              },
+              "gt": {
+                "type": "string"
+              },
+              "lte": {
+                "type": "string"
+              },
+              "lt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object"
+          },
+          "expiry_date": {
+            "properties": {
+              "gte": {
+                "type": "string"
+              },
+              "gt": {
+                "type": "string"
+              },
+              "lte": {
+                "type": "string"
+              },
+              "lt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object"
+          },
+          "renewal_due_date": {
+            "properties": {
+              "gte": {
+                "type": "string"
+              },
+              "gt": {
+                "type": "string"
+              },
+              "lte": {
+                "type": "string"
+              },
+              "lt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object"
+          },
+          "publication_date": {
+            "properties": {
+              "gte": {
+                "type": "string"
+              },
+              "gt": {
+                "type": "string"
+              },
+              "lte": {
+                "type": "string"
+              },
+              "lt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object"
+          },
+          "termination_date": {
+            "properties": {
+              "gte": {
+                "type": "string"
+              },
+              "gt": {
+                "type": "string"
+              },
+              "lte": {
+                "type": "string"
+              },
+              "lt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object"
+          },
+          "status_effective_date": {
+            "properties": {
+              "gte": {
+                "type": "string"
+              },
+              "gt": {
+                "type": "string"
+              },
+              "lte": {
+                "type": "string"
+              },
+              "lt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object"
+          },
+          "priority_date": {
+            "properties": {
+              "gte": {
+                "type": "string"
+              },
+              "gt": {
+                "type": "string"
+              },
+              "lte": {
+                "type": "string"
+              },
+              "lt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object"
+          },
+          "designation_date": {
+            "properties": {
+              "gte": {
+                "type": "string"
+              },
+              "gt": {
+                "type": "string"
+              },
+              "lte": {
+                "type": "string"
+              },
+              "lt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object",
+            "description": "Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+          },
+          "first_use_anywhere_date": {
+            "properties": {
+              "gte": {
+                "type": "string"
+              },
+              "gt": {
+                "type": "string"
+              },
+              "lte": {
+                "type": "string"
+              },
+              "lt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object"
+          },
+          "first_use_in_commerce_date": {
+            "properties": {
+              "gte": {
+                "type": "string"
+              },
+              "gt": {
+                "type": "string"
+              },
+              "lte": {
+                "type": "string"
+              },
+              "lt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object"
+          },
+          "updated_at": {
+            "properties": {
+              "gte": {
+                "type": "string"
+              },
+              "gt": {
+                "type": "string"
+              },
+              "lte": {
+                "type": "string"
+              },
+              "lt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object"
+          },
+          "owner_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "type": "array",
+                "maxItems": 100
+              }
+            ],
+            "description": "Filter by owner (own_...). Takes one ID as a string or an array of up to 100; a mark matches when any listed owner holds it. Unlike owner_name this is an exact match on the owner record."
+          },
+          "owner_name": {
+            "type": "string",
+            "description": "Filter by owner name. Case and accents are ignored. By default every word must match, in any order, with other words allowed between them, so `KG Mobility` also matches `e-mobility ... Co. KG`. Set owner_name_match=phrase to require the words next to each other and in order. For one exact owner use owner_id."
+          },
+          "owner_name_match": {
+            "type": "string",
+            "enum": [
+              "all_words",
+              "phrase"
+            ],
+            "description": "How owner_name matches. all_words (default): every word, in any order. phrase: the words next to each other and in order within one owner name, so `KG Mobility` matches `KG Mobility Corp.` but not `e-mobility ... Co. KG`. Punctuation, case and accents are ignored. Requires owner_name."
+          },
+          "attorney_id": {
+            "type": "string"
+          },
+          "firm_id": {
+            "type": "string"
+          },
+          "attorney_firm_name": {
+            "type": "string"
+          },
+          "entity_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "type": "array",
+                "maxItems": 100
+              }
+            ],
+            "description": "Filter by resolved entity (ent_...): marks whose owners are linked to the entity. An owner id written with the entity prefix (ent_<owner-uuid>) is not an entity and matches nothing; use owner_id. Mutually exclusive with entity_group. Takes one ID as a string or an array of up to 100; a mark matches when it is linked to any listed entity. An ID that names no entity matches nothing."
+          },
+          "entity_group": {
+            "type": "string",
+            "description": "Filter by an entity's whole GLEIF corporate family (ent_...). Mutually exclusive with entity_id."
+          },
+          "application_number": {
+            "type": "string",
+            "description": "Filter by application number. Also matches a trademark's other numbers (`alternate_identifiers` on the trademark), so a number filter may return both the trademark that holds the number as its own and one that holds it as another number; that hit's own `application_number` differs from the value sent. Batch lookup returns only the own-number holder, and its `lookup_results[].matched_via` says which number matched."
+          },
+          "registration_number": {
+            "type": "string",
+            "description": "Filter by registration number. Also matches a trademark's other numbers (`alternate_identifiers` on the trademark), so a number filter may return both the trademark that holds the number as its own and one that holds it as another number; that hit's own `registration_number` differs from the value sent. Batch lookup returns only the own-number holder, and its `lookup_results[].matched_via` says which number matched."
+          },
+          "ir_number": {
+            "type": "string"
+          },
+          "office": {
+            "type": "string"
+          },
+          "origin_office_code": {
+            "type": "string"
+          },
+          "has_media": {
+            "type": "boolean"
+          },
+          "has_proceedings": {
+            "type": "boolean"
+          },
+          "is_madrid": {
+            "type": "boolean"
+          },
+          "is_retracted": {
+            "type": "boolean"
+          },
+          "is_series_mark": {
+            "type": "boolean"
+          },
+          "owner_publicly_traded": {
+            "type": "boolean",
+            "description": "Filter by public trading status. A false/absent value means no confirmed match, NOT confirmed private — owner→company matching covers ~6% of marks."
+          },
+          "owner_has_lei": {
+            "type": "boolean",
+            "description": "Filter by LEI presence. A false/absent value means no confirmed match — owner→company matching covers ~6% of marks."
+          },
+          "owner_ticker": {
+            "type": "string",
+            "description": "Filter by exact ticker symbol (uppercased server-side, e.g. NKE). Also matches subsidiaries that inherit a listed parent's ticker, e.g. NIKE Innovate C.V. for NKE."
+          },
+          "owner_ticker_not": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Exclude marks whose owners carry any of these ticker symbols (uppercased server-side, up to 100); subsidiaries that inherit a listed parent's ticker go too. In a clearance search, this drops a listed client's own marks. It does not count as a filter on its own."
+          },
+          "owner_lei": {
+            "type": "string",
+            "description": "Filter by exact LEI (uppercased server-side)."
+          },
+          "trademark_ids": {
+            "items": {
+              "type": "string",
+              "pattern": "^tm_"
+            },
+            "type": "array",
+            "maxItems": 1000
+          },
+          "mark_text": {
+            "properties": {
+              "is": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "Whole-mark equality (case, accents, punctuation, spacing and trademark notices ignored)."
+              },
+              "word": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "The value appears as a whole word, or consecutive words, of the mark."
+              },
+              "starts_with": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "The folded mark begins with the value."
+              },
+              "ends_with": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "The folded mark ends with the value. At least 3 characters."
+              },
+              "contains": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "The value appears anywhere in the folded mark. At least 3 characters."
+              },
+              "pattern": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "`*` any run, `?` one character, `\\` escapes the next character; everything else literal."
+              }
+            },
+            "additionalProperties": false,
+            "type": "object",
+            "description": "Mark text operators. Values within one operator are OR; operators are AND. Up to 100 values of 200 characters each."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "options": {
+        "properties": {
+          "aggregations": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "attorney_id",
+                "entity_count",
+                "entity_id",
+                "filing_route",
+                "filing_year",
+                "firm_id",
+                "jurisdiction_code",
+                "mark_feature_type",
+                "mark_legal_category",
+                "nice_classes",
+                "office_code",
+                "owner_count",
+                "owner_country",
+                "owner_id",
+                "right_kind",
+                "scope_kind",
+                "status_stage"
+              ]
+            },
+            "type": "array"
+          },
+          "aggregation_mode": {
+            "type": "string",
+            "enum": [
+              "exclude_own_filter",
+              "filtered"
+            ],
+            "description": "How aggregation counts relate to filters. `filtered` (default): every bucket counts the same filtered set as the results, so buckets add up to `total_count` for single-valued fields. `exclude_own_filter`: each aggregation applies every filter except its own (the `office_code` buckets ignore `offices`, the `nice_classes` buckets ignore `nice_classes`, …), for drill-down sidebars that show the alternatives."
+          },
+          "aggregations_only": {
+            "type": "boolean"
+          },
+          "include_total": {
+            "type": "boolean"
+          },
+          "highlights": {
+            "type": "boolean",
+            "description": "If true, includes highlight snippets for a ranked q."
+          },
+          "include_timing": {
+            "type": "boolean"
+          },
+          "allow_partial": {
+            "type": "boolean",
+            "description": "Return 200 with search_meta.complete=false when the engine times out or a shard fails, instead of 503. Default false."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "default": 20
+      },
+      "cursor": {
+        "type": "string"
+      },
+      "international_registrations": {
+        "type": "string",
+        "enum": [
+          "expanded",
+          "grouped"
+        ],
+        "description": "International registration presentation. Default grouped → one row per mark/IR, with coverage on IR rows; a trademark number in q returns one row per record it names. Use expanded for one row per Madrid designation.",
+        "example": "grouped"
+      },
+      "include": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "full_goods_services",
+            "match_details"
+          ]
+        },
+        "type": "array",
+        "description": "Optional row projections. `full_goods_services` returns full classifications[].goods_services_text; default rows truncate long G&S text to about 280 characters. `match_details` adds match.details (the matched lanes and the ranking factors applied) to each hit.",
+        "example": [
+          "full_goods_services"
+        ]
+      },
+      "fields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "Sparse top-level field projection. id and object are always retained. Fields you do not request are omitted, although the response schema lists every field.",
+        "example": [
+          "mark_text",
+          "status",
+          "nice_classes",
+          "owners"
+        ]
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "Trademark search: q ranks marks through the similarity channels, filters (filters.mark_text included) decide which marks qualify, exclude removes marks, with faceted aggregations. Without q, acts as a filtered list (requires a filter or a mark_text operator). relevance_score is present on every hit whenever there is a q, whatever the sort.\n\nCredits: 10 per page."
+},
+{
+  "id": "mcp:signa__suggest_classifications",
+  "title": "商标查询 · 获取商标选类建议",
+  "text": "描述业务、商品或服务，获取 AI 给出的 NICE 分类参考。\n工具名称：suggest_classifications\n必填参数：description\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "description": {
+        "type": "string",
+        "maxLength": 500,
+        "minLength": 3,
+        "description": "Natural-language description of goods, services, or business (3-500 chars).",
+        "example": "e-commerce company selling sneakers"
+      }
+    },
+    "required": [
+      "description"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Suggest Nice classification classes for a natural-language description. Returns ranked classes with confidence and rationale. For filing-ready goods/services wording per class, use POST /v1/goods-services/suggest.\n\nCredits: 10 per request."
+},
+{
+  "id": "mcp:signa__suggest_goods_services",
+  "title": "商标查询 · 获取指定项目用语建议",
+  "text": "描述业务，获取 AI 建议的商品与服务用语。\n工具名称：suggest_goods_services\n必填参数：description\n可选参数：class_number、jurisdiction_code",
+  "inputSchema": {
+    "properties": {
+      "description": {
+        "type": "string",
+        "maxLength": 500,
+        "minLength": 3,
+        "description": "Natural-language description of goods, services, or business (3-500 chars).",
+        "example": "e-commerce company selling sneakers"
+      },
+      "jurisdiction_code": {
+        "type": "string",
+        "maxLength": 2,
+        "minLength": 2,
+        "description": "Optional jurisdiction code (ISO 3166-1 alpha-2, e.g. US, EU, JP). Wording accepted by that office's catalogue (USPTO, EUIPO, JPO, KIPO, CNIPA) is preferred; other codes have no effect. Does not change the classes.",
+        "example": "US"
+      },
+      "class_number": {
+        "type": "integer",
+        "maximum": 45,
+        "minimum": 1,
+        "description": "Optional Nice class (1-45). When set, only goods/services wording for this class is returned — useful for refining wording when the class has already been chosen.",
+        "example": 25
+      }
+    },
+    "required": [
+      "description"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Draft a goods/services specification for a natural-language description. Returns ranked Nice classes with filing-ready goods/services wording per class, grounded in the pre-approved term catalog (Harmonised Database + USPTO ID Manual). Pass `class_number` to restrict the response to a single, already-chosen class.\n\nCredits: 100 per request."
+},
+{
+  "id": "mcp:signa__validate_goods_services",
+  "title": "商标查询 · 核对商品和服务用语",
+  "text": "按主管机构和尼斯分类，检查申报用语是否收录在相应的认可词表中。\n工具名称：validate_goods_services\n必填参数：items、offices\n可选参数：language",
+  "inputSchema": {
+    "properties": {
+      "offices": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "maxItems": 10,
+        "minItems": 1,
+        "description": "Offices to report on, as ST.3 codes (legacy internal codes and the `EU` alias also resolve). At most 10 distinct offices are allowed after normalization. Duplicates and aliases of the same office collapse, and every code is echoed back as ST.3. An office we hold no catalog for is answered `unsupported_office` rather than rejected.",
+        "example": [
+          "US",
+          "EM",
+          "JP",
+          "GB"
+        ]
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "en"
+        ],
+        "description": "Catalog language. Only `en` is available today; other languages are not yet available.",
+        "default": "en",
+        "example": "en"
+      },
+      "items": {
+        "items": {
+          "properties": {
+            "term": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1,
+              "example": "Clothing, namely, t-shirts, sweatshirts and hooded pullovers"
+            },
+            "class_number": {
+              "type": "integer",
+              "maximum": 45,
+              "minimum": 1,
+              "description": "Nice class (1-45). Omit it to let the catalog resolve the class — a wording catalogued in exactly one class comes back `listed` with `class_source: \"matched\"`, one catalogued in several comes back `ambiguous_class`.",
+              "example": 25
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "term"
+          ]
+        },
+        "type": "array",
+        "maxItems": 100,
+        "minItems": 1
+      }
+    },
+    "required": [
+      "items",
+      "offices"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Check goods & services wording against the pre-approved catalogs we hold (EUIPO Harmonised Database + USPTO ID Manual), per office and per Nice class. Returns one row per submitted item, in request order, with a per-office verdict and — when the wording is not listed and a class is known — nearby catalogued wording to draft from.\n\n`listed` means the wording appears in that office’s pre-approved catalog, exactly or after punctuation normalization (see `match.type`). `not_listed` means we cannot show it there: those catalogs are pre-approval shortcuts, not exhaustive lists of acceptable wording, so a `not_listed` term is NOT a refusal and not a prediction of one. `unsupported_office` means we hold no catalog for that office at all.\n\nCredits: 50 per request."
+}
+]

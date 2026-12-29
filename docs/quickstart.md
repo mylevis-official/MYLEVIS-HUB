@@ -1,8 +1,14 @@
 # 接入与使用 MyLevis Hub
 
-本指南与 Skill 1.2.0 配套。Skill 的查询流程要求 Hub 提供免费的 `get_account` 和 `search_tools`；提供 `mylevis-hub-doc` 的版本还会返回本指南、GitHub 和 ZIP 下载入口。支持费用回执的新版 Hub 另提供免费的 `get_usage`。文档与 Skill 已公开不代表你连接的服务器已更新；缺少工具时先刷新客户端工具列表，仍未出现则核对服务端版本，不通过业务调用试探。
+本指南与 Skill 1.2.5 配套。Skill 的查询流程要求 Hub 提供免费的 `get_account` 和 `search_tools`；提供 `mylevis-hub-doc` 的版本还会返回本指南、GitHub 和 ZIP 下载入口。支持费用回执的新版 Hub 另提供免费的 `get_usage`。文档与 Skill 已公开不代表你连接的服务器已更新；缺少工具时先刷新客户端工具列表，仍未出现则核对服务端版本，不通过业务调用试探。
 
 [GitHub 仓库](https://github.com/mylevis-official/MYLEVIS-HUB) · [Skill 源码](https://github.com/mylevis-official/MYLEVIS-HUB/tree/main/skills/mylevis-hub) · [官网接入说明](https://mylevis.com/docs/mcp-hub/) · [套餐与积分](https://mylevis.com/pricing/)
+
+查公开工具无需提供密钥。通用 Skill 和 WorkBuddy 连接器均内置轻量目录 `references/agent-help.json` 和参数文件 `references/tools/`。Agent 搜索工具名或用途后，按目录给出的文件名和行号读取对应参数。请保留整个技能文件夹。索引缺失、查不到目标或需要更新资料时，可以在允许联网的情况下查阅[官网工具索引](https://mylevis.com/agent-help.json)。官网不可用时，已安装的目录仍可离线查阅，已连接的 Hub 也能独立检索。
+
+安装后可在新对话中验证 “使用 mylevis-hub，只查内置索引，不联网、不调用 Hub。请给出 FastMoss 的 product_review_list 单页上限和卖家精灵的 asin_list 批量上限，列出来源文件和字段。” 若能识别 Skill 却读不到索引，检查是否保留了整个 `references` 子目录，并确认客户端有本地文件读取权限。默认值、示例和单页实际返回量都不能证明上限。实际报价和执行时，以当前 Hub 免费检索返回的工具范围、参数和单价为准。
+
+付费前先明确对象、市场、时间、所需字段和预算。筛选达人时，先用列表排除不符合条件的人选，仅为可能入选且缺少必要证据的人补查。可按相同口径补齐缺项时，在授权和预算内继续。没有新依据就停止该项，说明限制并处理其余任务。保留有效零值，不从覆盖不足的空列表推断没有记录。遇到超时，先用原调用编号核对回执。已结算积分、待结算笔数和预占金额分开看。
 
 ## 连接 MCP
 
@@ -40,13 +46,13 @@ bearer_token_env_var = "MYLEVIS_MCP_KEY"
 安装 mylevis-hub Skill 到当前项目，保留已有本地修改。暂不调用业务工具。
 ```
 
-也可下载 [Skill 1.2.0 ZIP](https://oss-ai-market.oss-cn-shenzhen.aliyuncs.com/mylevis-prod/mcp-hub/skills/1.2.0/mylevis-hub.zip)，核对 SHA-256 后解压：
+对应版本发布后，也可下载 [Skill 1.2.5 ZIP](https://oss-ai-market.oss-cn-shenzhen.aliyuncs.com/mylevis-prod/mcp-hub/skills/1.2.5/mylevis-hub.zip)，核对 SHA-256 后解压：
 
 ```text
-e3a9a5019bea787e5bf456f6f6ab81cb08afd1984a9ac5a5255a502b22cefa79
+7e166be980fce5df6248a43a9ce0e7564ffee7d2ddcb93bf61e14af02f9fda5e
 ```
 
-ZIP 中只有 `mylevis-hub/SKILL.md` 和 `mylevis-hub/agents/openai.yaml`，与本仓库对应版本一致，不含连接凭据。Codex 单项目安装时，将整个 `mylevis-hub` 文件夹放到目标项目的 `.agents/skills/`；当前用户安装可用 `~/.agents/skills/`。其他客户端使用其自己的 Skill 目录，`agents/openai.yaml` 是可选的 Codex 展示信息。
+通用 ZIP 中的 `mylevis-hub/` 包含 `SKILL.md`、`references/agent-help.json`、`references/tools/` 和 `agents/openai.yaml`，与本仓库对应版本一致，不含连接凭据。Codex 单项目安装时，将整个 `mylevis-hub` 文件夹放到目标项目的 `.agents/skills/`。当前用户安装可用 `~/.agents/skills/`。其他客户端使用其自己的 Skill 目录，`agents/openai.yaml` 是可选的 Codex 展示信息。
 
 在 Skill 列表查找 `mylevis-hub`，或新建对话显式输入 `$mylevis-hub`。客户端通常会检测文件变化；未出现时重启客户端。不要在多个扫描目录重复安装同名 Skill。
 
@@ -57,7 +63,7 @@ ZIP 中只有 `mylevis-hub/SKILL.md` 和 `mylevis-hub/agents/openai.yaml`，与�
 保留已有 MCP 连接和密钥，无需重新创建密钥。把下面这段不含密钥的指令发给 WorkBuddy：
 
 ```text
-我已经连接 MYLEVIS HUB。请调用已连接服务的 mylevis-hub-doc，读取官方指南并下载官方 mylevis-hub Skill ZIP，核对指南中的 SHA-256 后安装到 WorkBuddy 可识别的 Skill 目录。保留现有 MCP 配置、密钥及 Skill 本地修改，不创建第二份同名 Skill，不让我重新提供密钥。安装后确认 WorkBuddy 已识别 mylevis-hub，只调用免费的 get_account 验证，不执行业务工具。如当前权限或工具不能完成安装，请说明具体缺口和已完成内容。
+我已经连接 MYLEVIS HUB。请调用已连接服务的 mylevis-hub-doc，读取官方指南并下载官方 mylevis-hub Skill ZIP，核对指南中的 SHA-256 后将完整技能目录安装到 WorkBuddy 可识别的位置。保留现有 MCP 配置、密钥及 Skill 本地修改，不创建第二份同名 Skill，不让我重新提供密钥。安装后确认 WorkBuddy 已识别 mylevis-hub，能搜索 references/agent-help.json 并从 references/tools/ 读取对应参数。连接验证只调用免费的 get_account，不执行业务工具。如当前权限或工具不能完成安装，请说明具体缺口和已完成内容。
 ```
 
 也可下载上方固定版本 ZIP，在 WorkBuddy 的技能页面选择「添加技能 → 上传技能」导入原 ZIP，无需先解压。新版客户端可能将入口统一放在「发现 → 插件」中，以实际页面为准。导入后在「已安装」查找 `mylevis-hub`，再新建任务验证。已有同名 Skill 时先核对本地修改，再使用客户端的更新入口，避免重复安装。
@@ -68,13 +74,15 @@ Agent 代装依赖 WorkBuddy 当前提供的文件权限和 Skill 识别能力�
 
 ### 首次接入
 
-在 WorkBuddy 插件市场找到官方 MYLEVIS HUB，按客户端提示登录 MyLevis 并授权。旧版 1.0.1 只提供 MCP；包含配套 Skill 的 1.2.0 连接器包仍须经过平台更新和审核，不能仅凭找到官方条目就认为已安装 Skill。
+在 WorkBuddy 插件市场找到官方 MYLEVIS HUB，按客户端提示登录 MyLevis 并授权。旧版 1.0.1 只提供 MCP。连接器包需经过平台更新和审核，请在本机核对已安装的 Skill 及其版本。
 
 安装后确认技能列表中实际出现 `mylevis-hub`。市场仍为旧版或未提供 Skill 时，保留已有授权，按上方「只补装 Skill」完成安装。
 
 市场入口尚不可用时，按本指南「连接 MCP」使用账号中心提供的远程配置，再导入 Skill ZIP。手动配置类型为 `streamableHttp`，个人密钥保存在连接器的私密凭据配置中，通过 `Authorization: Bearer <个人密钥>` 发送，不必把密钥粘贴到对话。
 
 ### 验证与迁移
+
+先按本指南开头的离线示例验证内置目录。WorkBuddy 无交互运行时若提示无法读取文件，请在客户端允许对该 Skill 的 `references` 目录进行只读搜索和读取。无需授予命令执行权限。只下载或识别了 Skill 仍可能缺少文件读取权限。
 
 新任务中请求「使用 mylevis-hub，查询当前账号范围与可用积分，再比较工具和实时单价，暂不执行业务」。确认 Skill 已加载，且只出现免费查询；不能仅凭模型声称“已安装”验收。
 

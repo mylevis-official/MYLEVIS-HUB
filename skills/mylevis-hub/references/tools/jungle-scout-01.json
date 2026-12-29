@@ -1,0 +1,1071 @@
+[
+{
+  "id": "mcp:jungle-scout__keyword_search_volume",
+  "title": "Jungle Scout 亚马逊数据 · 查看关键词搜索趋势",
+  "text": "输入关键词和日期范围，查看历史搜索量变化。\n工具名称：keyword_search_volume\n必填参数：end_date、keyword、start_date\n可选参数：marketplace",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "目标关键词。"
+      },
+      "start_date": {
+        "type": "string",
+        "description": "起始日期，格式 YYYY-MM-DD。"
+      },
+      "end_date": {
+        "type": "string",
+        "description": "结束日期，格式 YYYY-MM-DD（须晚于 start_date）。"
+      },
+      "marketplace": {
+        "default": "us",
+        "enum": [
+          "ca",
+          "de",
+          "es",
+          "fr",
+          "in",
+          "it",
+          "jp",
+          "mx",
+          "uk",
+          "us"
+        ],
+        "type": "string",
+        "description": "亚马逊站点国家码（us/uk/de/in/ca/fr/it/es/mx/jp），默认 us。"
+      }
+    },
+    "required": [
+      "end_date",
+      "keyword",
+      "start_date"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询精确关键词的历史搜索量，按 7 天间隔返回数据。\n\n适用场景：评估关键词的长期热度与季节性，辅助选词决策。"
+},
+{
+  "id": "mcp:jungle-scout__keywords_by_asin",
+  "title": "Jungle Scout 亚马逊数据 · 商品关键词排名、搜索量与竞争度",
+  "text": "输入 ASIN，查看关联关键词及排名、搜索量和竞争度。\n工具名称：keywords_by_asin\n必填参数：asin\n可选参数：filters、include_variants、marketplace、page_cursor、page_size、sort",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          }
+        ],
+        "description": "单个亚马逊商品 ASIN，或最多 10 个 ASIN 的数组；多商品对比以第一个为基准。"
+      },
+      "marketplace": {
+        "default": "us",
+        "enum": [
+          "ca",
+          "de",
+          "es",
+          "fr",
+          "in",
+          "it",
+          "jp",
+          "mx",
+          "uk",
+          "us"
+        ],
+        "type": "string",
+        "description": "站点国家码，默认 us。"
+      },
+      "include_variants": {
+        "default": true,
+        "type": "boolean",
+        "description": "是否包含变体数据，默认 True。"
+      },
+      "sort": {
+        "anyOf": [
+          {
+            "enum": [
+              "-dominant_category",
+              "-ease_of_ranking_score",
+              "-monthly_search_volume_broad",
+              "-monthly_search_volume_exact",
+              "-monthly_trend",
+              "-name",
+              "-organic_product_count",
+              "-ppc_bid_broad",
+              "-ppc_bid_exact",
+              "-quarterly_trend",
+              "-recommended_promotions",
+              "-relevancy_score",
+              "-sp_brand_ad_bid",
+              "dominant_category",
+              "ease_of_ranking_score",
+              "monthly_search_volume_broad",
+              "monthly_search_volume_exact",
+              "monthly_trend",
+              "name",
+              "organic_product_count",
+              "ppc_bid_broad",
+              "ppc_bid_exact",
+              "quarterly_trend",
+              "recommended_promotions",
+              "relevancy_score",
+              "sp_brand_ad_bid"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "排序字段，前缀 `-` 表示降序；不传时按精准月搜索量降序。"
+      },
+      "page_size": {
+        "anyOf": [
+          {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "分页大小，1-100，不传时由上游默认返回 50 条。"
+      },
+      "page_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "从 links.next URL 提取的 page[cursor] 值；翻页须保持原查询筛选。"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "description": "Jungle Scout 两个关键词查询共用的原生 attributes 筛选字段。",
+            "properties": {
+              "min_monthly_search_volume_exact": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最小精准匹配月搜索量"
+              },
+              "max_monthly_search_volume_exact": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最大精准匹配月搜索量"
+              },
+              "min_monthly_search_volume_broad": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最小广泛匹配月搜索量"
+              },
+              "max_monthly_search_volume_broad": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最大广泛匹配月搜索量"
+              },
+              "min_word_count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "关键词最少单词数"
+              },
+              "max_word_count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "关键词最多单词数"
+              },
+              "min_organic_product_count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最少自然搜索商品数"
+              },
+              "max_organic_product_count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最多自然搜索商品数"
+              }
+            },
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "精准/广泛月搜索量、单词数和自然搜索商品数的上下限筛选。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "根据 ASIN 反查该商品关联的关键词及其排名、搜索量、竞争度等。\n\n适用场景：分析竞品/自有商品被哪些关键词触达，挖掘广告与listing优化词。",
+  "outputType": "商品关键词排名、搜索量与竞争度",
+  "granularity": "默认包含变体。只查指定 ASIN 时传 include_variants=false。",
+  "limitations": [
+    "未承诺返回单个子体滚动窗口内的流量占比。"
+  ]
+},
+{
+  "id": "mcp:jungle-scout__keywords_by_keyword",
+  "title": "Jungle Scout 亚马逊数据 · 拓展相关关键词",
+  "text": "输入一个关键词，寻找相关词并比较搜索量、竞争度和建议出价。\n工具名称：keywords_by_keyword\n必填参数：search_terms\n可选参数：categories、filters、marketplace、page_cursor、page_size、sort",
+  "inputSchema": {
+    "properties": {
+      "search_terms": {
+        "type": "string",
+        "description": "种子搜索词。"
+      },
+      "marketplace": {
+        "default": "us",
+        "enum": [
+          "ca",
+          "de",
+          "es",
+          "fr",
+          "in",
+          "it",
+          "jp",
+          "mx",
+          "uk",
+          "us"
+        ],
+        "type": "string",
+        "description": "站点国家码，默认 us。"
+      },
+      "categories": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "类目过滤，须为该 marketplace 合法类目名。"
+      },
+      "sort": {
+        "anyOf": [
+          {
+            "enum": [
+              "-dominant_category",
+              "-ease_of_ranking_score",
+              "-monthly_search_volume_broad",
+              "-monthly_search_volume_exact",
+              "-monthly_trend",
+              "-name",
+              "-organic_product_count",
+              "-ppc_bid_broad",
+              "-ppc_bid_exact",
+              "-quarterly_trend",
+              "-recommended_promotions",
+              "-relevancy_score",
+              "-sp_brand_ad_bid",
+              "dominant_category",
+              "ease_of_ranking_score",
+              "monthly_search_volume_broad",
+              "monthly_search_volume_exact",
+              "monthly_trend",
+              "name",
+              "organic_product_count",
+              "ppc_bid_broad",
+              "ppc_bid_exact",
+              "quarterly_trend",
+              "recommended_promotions",
+              "relevancy_score",
+              "sp_brand_ad_bid"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "排序字段，前缀 `-` 表示降序；不传时按精准月搜索量降序。"
+      },
+      "page_size": {
+        "anyOf": [
+          {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "分页大小，1-100，不传时由上游默认返回 50 条。"
+      },
+      "page_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "从 links.next URL 提取的 page[cursor] 值；翻页须保持原查询筛选。"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "description": "Jungle Scout 两个关键词查询共用的原生 attributes 筛选字段。",
+            "properties": {
+              "min_monthly_search_volume_exact": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最小精准匹配月搜索量"
+              },
+              "max_monthly_search_volume_exact": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最大精准匹配月搜索量"
+              },
+              "min_monthly_search_volume_broad": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最小广泛匹配月搜索量"
+              },
+              "max_monthly_search_volume_broad": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最大广泛匹配月搜索量"
+              },
+              "min_word_count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "关键词最少单词数"
+              },
+              "max_word_count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "关键词最多单词数"
+              },
+              "min_organic_product_count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最少自然搜索商品数"
+              },
+              "max_organic_product_count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最多自然搜索商品数"
+              }
+            },
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "精准/广泛月搜索量、单词数和自然搜索商品数的上下限筛选。"
+      }
+    },
+    "required": [
+      "search_terms"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "以词找词：根据一个搜索词扩展出相关关键词，含搜索量、竞争度、推荐出价等。\n\n适用场景：关键词扩展与拓词，发现长尾词与关联搜索机会。"
+},
+{
+  "id": "mcp:jungle-scout__product_database_query",
+  "title": "Jungle Scout 亚马逊数据 · 筛选潜力商品",
+  "text": "按关键词或类目筛选商品，比较价格、销量、评论和评分。\n工具名称：product_database_query\n必填参数：无\n可选参数：categories、exclude_keywords、exclude_unavailable_products、filters、include_keywords、marketplace、page_cursor、page_size、sort",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "default": "us",
+        "enum": [
+          "ca",
+          "de",
+          "es",
+          "fr",
+          "in",
+          "it",
+          "jp",
+          "mx",
+          "uk",
+          "us"
+        ],
+        "type": "string",
+        "description": "站点国家码，默认 us。"
+      },
+      "include_keywords": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "命中关键词（或 ASIN）列表，任一命中即纳入。"
+      },
+      "exclude_keywords": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "排除关键词列表。"
+      },
+      "categories": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "类目过滤，须为该 marketplace 合法类目名。"
+      },
+      "exclude_unavailable_products": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "是否排除不可售商品。"
+      },
+      "sort": {
+        "default": "name",
+        "enum": [
+          "-category",
+          "-lqs",
+          "-name",
+          "-price",
+          "-rank",
+          "-revenue",
+          "-reviews",
+          "-sales",
+          "-sellers",
+          "category",
+          "lqs",
+          "name",
+          "price",
+          "rank",
+          "revenue",
+          "reviews",
+          "sales",
+          "sellers"
+        ],
+        "type": "string",
+        "description": "排序字段，默认 `name`；前缀 `-` 表示降序。"
+      },
+      "page_size": {
+        "anyOf": [
+          {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "分页大小，1-100，不传时由上游默认返回 50 条。"
+      },
+      "page_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "从 links.next URL 提取的 page[cursor] 值；翻页须保持原查询筛选。"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "description": "商品库的其余原生 attributes；关键词、类目和不可售筛选沿用顶层参数。",
+            "properties": {
+              "product_tiers": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "enum": [
+                        "oversize",
+                        "standard"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "商品尺寸分级"
+              },
+              "seller_types": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "enum": [
+                        "amz",
+                        "fba",
+                        "fbm"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "卖家配送类型"
+              },
+              "exclude_top_brands": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "是否排除头部品牌"
+              },
+              "min_price": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最低售价"
+              },
+              "max_price": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最高售价"
+              },
+              "min_net": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最低扣除 FBA 费用后的售价"
+              },
+              "max_net": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最高扣除 FBA 费用后的售价"
+              },
+              "min_rank": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最低 BSR 排名数值"
+              },
+              "max_rank": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最高 BSR 排名数值"
+              },
+              "min_sales": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最低月估算销量"
+              },
+              "max_sales": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最高月估算销量"
+              },
+              "min_revenue": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最低月估算收入"
+              },
+              "max_revenue": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最高月估算收入"
+              },
+              "min_reviews": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最少评论数"
+              },
+              "max_reviews": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最多评论数"
+              },
+              "min_rating": {
+                "anyOf": [
+                  {
+                    "maximum": 5,
+                    "minimum": 1,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最低星级"
+              },
+              "max_rating": {
+                "anyOf": [
+                  {
+                    "maximum": 5,
+                    "minimum": 1,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最高星级"
+              },
+              "min_weight": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最低重量，单位磅（lbs）"
+              },
+              "max_weight": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最高重量，单位磅（lbs）"
+              },
+              "min_sellers": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最少卖家数，包含 AMZ/FBA/FBM"
+              },
+              "max_sellers": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最多卖家数，包含 AMZ/FBA/FBM"
+              },
+              "min_lqs": {
+                "anyOf": [
+                  {
+                    "maximum": 10,
+                    "minimum": 1,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最低 Listing 质量评分"
+              },
+              "max_lqs": {
+                "anyOf": [
+                  {
+                    "maximum": 10,
+                    "minimum": 1,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最高 Listing 质量评分"
+              },
+              "min_updated_at": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最早商品更新日，YYYY-MM-DD"
+              },
+              "max_updated_at": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "最晚商品更新日，YYYY-MM-DD"
+              }
+            },
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "售价、净价、销量、收入、BSR、评论、星级、重量、卖家、LQS 和更新日等筛选。"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "在 Jungle Scout 产品数据库中按关键词/类目筛选商品，返回价格、销量、评论、评级等指标。\n\n适用场景：选品调研，按类目或关键词批量发现商品并对比核心指标。"
+},
+{
+  "id": "mcp:jungle-scout__sales_estimates",
+  "title": "Jungle Scout 亚马逊数据 · 估算商品销量",
+  "text": "输入 ASIN 和日期范围，查看销量与收入的估算趋势。\n工具名称：sales_estimates\n必填参数：asin、end_date、start_date\n可选参数：marketplace",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "亚马逊商品 ASIN。"
+      },
+      "start_date": {
+        "type": "string",
+        "description": "起始日期，格式 YYYY-MM-DD。"
+      },
+      "end_date": {
+        "type": "string",
+        "description": "结束日期，格式 YYYY-MM-DD，必须早于当前日期。"
+      },
+      "marketplace": {
+        "default": "us",
+        "enum": [
+          "ca",
+          "de",
+          "es",
+          "fr",
+          "in",
+          "it",
+          "jp",
+          "mx",
+          "uk",
+          "us"
+        ],
+        "type": "string",
+        "description": "站点国家码，默认 us。"
+      }
+    },
+    "required": [
+      "asin",
+      "end_date",
+      "start_date"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询 ASIN 的每日估算销量、价格和排名；变体返回父体下所有变体的合计。\n\n适用场景：评估单品的估算销售表现，辅助补货/备货/竞品分析。"
+},
+{
+  "id": "mcp:jungle-scout__share_of_voice",
+  "title": "Jungle Scout 亚马逊数据 · 比较关键词曝光份额",
+  "text": "输入关键词，查看头部品牌和商品的曝光占比。\n工具名称：share_of_voice\n必填参数：keyword\n可选参数：marketplace",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "目标关键词。"
+      },
+      "marketplace": {
+        "default": "us",
+        "enum": [
+          "ca",
+          "de",
+          "es",
+          "fr",
+          "in",
+          "it",
+          "jp",
+          "mx",
+          "uk",
+          "us"
+        ],
+        "type": "string",
+        "description": "站点国家码，默认 us。"
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询关键词搜索结果前 3 页中品牌的自然、广告和合计声量份额。\n\n同时返回 PPC 出价、30 天搜索量及前三个 ASIN 的上周转化率。\n\n适用场景：判断关键词竞争格局与品牌集中度，辅助广告投放与避战决策。"
+}
+]

@@ -1,0 +1,3418 @@
+[
+{
+  "id": "mcp:sellersprite__ads_insights_lookup",
+  "title": "卖家精灵 · 分析商品广告投放",
+  "text": "按站点和 ASIN 查看商品的广告活动、广告组及投放概况。\n工具名称：ads_insights_lookup\n必填参数：asin、marketplace\n可选参数：adId、campaignId、combination、desc、endDate、interval、months、page、startDate、type、variation",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "asin": {
+        "type": "string",
+        "description": "单个 ASIN；可传父体或任一子体，服务端会展开变体。"
+      },
+      "interval": {
+        "type": "string",
+        "description": "统计粒度，缺省 MONTH；下游当前暂不支持 DAY。",
+        "enum": [
+          "MONTH",
+          "WEEK"
+        ]
+      },
+      "months": {
+        "type": "integer",
+        "description": "回溯月数，缺省 3；仅在未传 startDate/endDate 时生效。",
+        "minimum": 1,
+        "maximum": 12
+      },
+      "campaignId": {
+        "type": "string",
+        "description": "广告活动 ID 过滤；入参是 campaignId，不是 campaign。"
+      },
+      "adId": {
+        "type": "string",
+        "description": "广告组 ID 过滤；入参是 adId，不是 adGroup 或 adGroupId。"
+      },
+      "type": {
+        "type": "string",
+        "description": "广告类型过滤。"
+      },
+      "variation": {
+        "type": "string",
+        "description": "变体过滤。"
+      },
+      "startDate": {
+        "type": "string",
+        "description": "自定义日期窗口起点（yyyy-MM-dd）；与 endDate 同时传入时日期优先生效，months 被忽略，实际窗口在响应无法回显时以本参数为准。"
+      },
+      "endDate": {
+        "type": "string",
+        "description": "自定义日期窗口终点（yyyy-MM-dd）。"
+      },
+      "combination": {
+        "type": "boolean",
+        "description": "是否合并展示同一广告活动（按 campaignId 聚合），默认 false。"
+      },
+      "desc": {
+        "type": "boolean",
+        "description": "广告组排序开关（排序键由下游内部决定），缺省 false。"
+      },
+      "page": {
+        "type": "object",
+        "description": "广告组分页窗口；每次调用只返回当前页。返回的 hasMore/nextCursor 仅表示可继续分页；仅当用户明确要求继续翻页、获取全量、导出数据，或用户明确指定的条数超过当前页时才继续调用。",
+        "properties": {
+          "cursor": {
+            "type": "integer",
+            "description": "offset 起点，默认 0。",
+            "minimum": 0,
+            "maximum": 3000
+          },
+          "size": {
+            "type": "integer",
+            "description": "每页条数，默认 100。",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询单个 ASIN（服务端展开变体）的 SP 广告洞察。支持广告活动、广告组与历史热度；过滤入参只有 campaignId / adId / type / variation，不要传 campaign、adGroup 或 adGroupId。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询单个 ASIN（服务端展开变体）的 SP 广告洞察：广告活动、广告组与历史热度。"
+},
+{
+  "id": "mcp:sellersprite__asin_content_list",
+  "title": "卖家精灵 · 查看商品页面内容",
+  "text": "按 ASIN 获取商品标题、卖点、图片等详情页内容。\n工具名称：asin_content_list\n必填参数：asin、marketplace\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "asin": {
+        "type": "string",
+        "description": "ASIN。",
+        "pattern": "^B[0-9A-Z]{9}$"
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询单个 ASIN 的内容资产：标题、listing 亮点、五点和图片。图片含 Keepa 图集，因此不支持批量；批量标题、亮点、五点和主图用 asin_detail。没有标题完整度分数；A+ 正文不在这里，只在 asin_detail 的 badges 用 EBC 表示有无。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询 ASIN 的内容资产：五点描述与商品主图，一次调用一并返回。"
+},
+{
+  "id": "mcp:sellersprite__asin_corekeyword_trend",
+  "title": "卖家精灵 · 核心词月度搜索量趋势",
+  "text": "查看指定商品的核心关键词及其随时间的变化。\n工具名称：asin_corekeyword_trend\n必填参数：asin、marketplace\n可选参数：dateRange、topN",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "asin": {
+        "type": "string",
+        "description": "ASIN。",
+        "pattern": "^B[0-9A-Z]{9}$"
+      },
+      "topN": {
+        "type": "integer",
+        "description": "核心词数量，缺省 5；1 到 10。",
+        "minimum": 1,
+        "maximum": 10
+      },
+      "dateRange": {
+        "type": "object",
+        "description": "查询日期窗口。只有用户明确要求指定历史窗口时才传；不传时由服务端承担默认窗口。",
+        "properties": {
+          "endDate": {
+            "type": "string",
+            "description": "结束日期，格式 yyyy-MM-dd。只有用户明确要求指定历史窗口时才传；不要根据当前日期主动推断，也不要传未来日期。"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "开始日期，格式 yyyy-MM-dd。只有用户明确要求指定历史窗口时才传；不要根据当前日期主动推断；最长 5 年且不早于 2022-01。"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询 ASIN 核心流量词（流量占比 TopN，默认 5）的月度搜索量趋势。词库未收录的 ASIN 返回空结果，属数据覆盖缺口；只在用户要看核心词每个月搜索量怎么变时调用。要完整流量词列表用 keyword_asin_list；要 ABA 排名或 ABA 反查用 keyword_aba_list。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询 ASIN 核心流量词（流量占比 TopN，默认 5）的月度搜索量趋势。词库未收录的 ASIN 返回空结果，属数据覆盖缺口；只在用户要看核心词每个月搜索量怎么变时调用。要完整流量词列表用 keyword_asin_list；要 ABA 排名或 ABA 反查用 keyword_aba_list。",
+  "outputType": "核心词月度搜索量趋势",
+  "granularity": "单 ASIN 核心词的月度搜索量",
+  "limitations": [
+    "按流量贡献选出的词，其月搜索量不能作为指定子体近 30 天的流量份额。"
+  ],
+  "timeScope": "按月"
+},
+{
+  "id": "mcp:sellersprite__asin_detail",
+  "title": "卖家精灵 · ASIN 商品详情、销量与变体信息",
+  "text": "按 ASIN 查看商品详情、月销量和月销售额等数据。\n工具名称：asin_detail\n必填参数：asins、marketplace\n可选参数：includeFields",
+  "inputSchema": {
+    "properties": {
+      "asins": {
+        "minItems": 1,
+        "maxItems": 20,
+        "uniqueItems": true,
+        "description": "待查询的 ASIN 列表，1～20 个。",
+        "type": "array",
+        "items": {
+          "pattern": "^B[0-9A-Z]{9}$",
+          "type": "string"
+        }
+      },
+      "marketplace": {
+        "description": "站点代码。",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "includeFields": {
+        "maxItems": 45,
+        "uniqueItems": true,
+        "description": "同成本输出字段裁剪；不传或为空时返回默认字段集。",
+        "type": "array",
+        "items": {
+          "enum": [
+            "asin",
+            "asinUrl",
+            "availableDate",
+            "badges",
+            "brand",
+            "brandUrl",
+            "bsr",
+            "bsrId",
+            "bsrLabel",
+            "bullets",
+            "categoryId",
+            "categoryPath",
+            "coupon",
+            "createdTime",
+            "currency",
+            "deliveryPrice",
+            "dimensions",
+            "firstRatingDate",
+            "fulfillment",
+            "highlight",
+            "imageUrl",
+            "lqs",
+            "marketplace",
+            "monthlyRevenue",
+            "monthlySales",
+            "monthlySalesScope",
+            "overviews",
+            "parentAsin",
+            "price",
+            "primePrice",
+            "questions",
+            "rating",
+            "recordUpdatedAt",
+            "reviewCount",
+            "seller",
+            "sellers",
+            "skuList",
+            "subcategories",
+            "title",
+            "totalReview",
+            "variantRatings",
+            "variantReviews",
+            "variationList",
+            "weight",
+            "zoomImageUrl"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "asins",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "按 ASIN 集合查询基础详情，支持批量（最多 20 个）。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "按 1～20 个 ASIN 批量查询商品基础详情，包括标题、品牌、价格、评分、月销量/月销售额（近 30 天，与 asin_list 同口径）、BSR、变体等信息。未请求的 optional 字段不会返回。",
+  "outputType": "ASIN 商品详情、销量与变体信息",
+  "granularity": "按 ASIN 获取商品属性和变体信息",
+  "limitations": [
+    "可用于核实变体关系。商品详情无法直接提供 Listing 的自然与广告流量占比。"
+  ]
+},
+{
+  "id": "mcp:sellersprite__asin_list",
+  "title": "卖家精灵 · 批量查看商品数据",
+  "text": "输入多个 ASIN，在同一站点下对比商品资料和所属类目。\n工具名称：asin_list\n必填参数：marketplace\n可选参数：amazonSales、asins、availableMonth、bestSellingVariant、brandExclude、brandInclude、bsr、categoryId、categoryIdExact、conversionRate、crt、dataMonth、deliveryPrice、desc、dimensionType、excludeAsins、excludeKeywords、fbaFee、filterSub、firstReviewDateFrom、firstReviewDateTo、fulfillment、includeFields、keyword、launchDateFrom、launchDateTo、lqs、mainImage、matchType、orderField、page、pkgDimensionType、price、productTags、profit、questions、rankingChange、rating、ratingShare、revenue、revenueGrowth、reviewCount、reviewGrowth、sales、salesGrowth、salesGrowthYoy、salesGrowthYoy3、salesGrowthYoy6、searchType、sellerExclude、sellerInclude、sellerNation、sellerType、sellers、subBsr、variations、weight、weightUnit",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "keyword": {
+        "type": "string",
+        "description": "商品标题关键词。匹配方式见 matchType。"
+      },
+      "matchType": {
+        "enum": [
+          "EXACT",
+          "FUZZY",
+          "PHRASE"
+        ],
+        "type": "string",
+        "description": "标题关键词匹配。PHRASE 词组（默认，标题须同时包含全部词）；FUZZY 模糊（命中任一词）；EXACT 精准（连续短语）。仅作用于标题搜索，searchType 为 BRAND/SELLER/ASIN 时不改字段。"
+      },
+      "dimensionType": {
+        "type": "array",
+        "description": "商品尺寸等级，传下游 dimension_type 原值。美国常见 SS 小号标准、LS 大号标准、SB 小号大件、LB 大号大件，超大尺寸为 ELO/EL5O/EL7O/EL15O。不同站点编码不同。",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true,
+        "maxItems": 20
+      },
+      "pkgDimensionType": {
+        "type": "array",
+        "description": "包装尺寸等级筛选，传结果里 pkgDimensionType 的原值，例如 STANDARD。和 dimensionType（SS/LS 等商品尺寸编码）不是同一个字段。",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true,
+        "maxItems": 20
+      },
+      "asins": {
+        "type": "array",
+        "description": "按 ASIN 集合过滤；最多 40 个。",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true,
+        "maxItems": 40
+      },
+      "categoryId": {
+        "type": "string",
+        "description": "类目节点 ID。"
+      },
+      "categoryIdExact": {
+        "type": "boolean",
+        "description": "true 表示只查当前类目；缺省包含子类目。"
+      },
+      "filterSub": {
+        "type": "boolean",
+        "description": "true 时按 categoryId 的末级节点做子类目编码过滤，对应旧版 filterSub=Y。必须同时传 categoryId。不是 categoryIdExact：那个开关控制类目路径是否包含下级。"
+      },
+      "dataMonth": {
+        "type": "string",
+        "description": "数据归档月份，格式 yyyyMM。不传时使用近 30 天数据；显式传入时必须是可用历史月份，不可用或晚于最新归档月会直接报错，不会回退近 30 天。响应中的 dataMode / dataMonth 表示实际数据口径。",
+        "pattern": "^\\d{6}$"
+      },
+      "brandInclude": {
+        "type": "array",
+        "description": "按品牌包含过滤。",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true,
+        "maxItems": 20
+      },
+      "brandExclude": {
+        "type": "array",
+        "description": "按品牌排除过滤。",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true,
+        "maxItems": 20
+      },
+      "sellerInclude": {
+        "type": "array",
+        "description": "按卖家包含过滤。",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true,
+        "maxItems": 20
+      },
+      "sellerExclude": {
+        "type": "array",
+        "description": "按卖家排除过滤。",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true,
+        "maxItems": 20
+      },
+      "excludeKeywords": {
+        "type": "array",
+        "description": "排除标题关键词过滤。",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true,
+        "maxItems": 100
+      },
+      "excludeAsins": {
+        "type": "array",
+        "description": "排除 ASIN 过滤。",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true,
+        "maxItems": 20
+      },
+      "searchType": {
+        "enum": [
+          "ASIN",
+          "BRAND",
+          "SELLER",
+          "TITLE"
+        ],
+        "type": "string",
+        "description": "关键词匹配字段，缺省 TITLE。"
+      },
+      "price": {
+        "type": "object",
+        "description": "价格区间。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "sales": {
+        "type": "object",
+        "description": "月销量区间（父体/月度表口径，非 Amazon 公布子体销量）；仅用于过滤，输出字段为 monthlySales。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "revenue": {
+        "type": "object",
+        "description": "月销售额区间；仅用于过滤，输出字段为 monthlyRevenue。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "rating": {
+        "type": "object",
+        "description": "评分区间。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "reviewCount": {
+        "type": "object",
+        "description": "评分人数区间（ratings，不是文字评论数，也不是 childReviewCount）。筛选和返回都叫 reviewCount。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "bsr": {
+        "type": "object",
+        "description": "BSR 排名区间。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "subBsr": {
+        "type": "object",
+        "description": "子类目 BSR 排名区间，仅用于过滤。排名数字越小越靠前。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "sellers": {
+        "type": "object",
+        "description": "跟卖卖家数区间；仅用于过滤，不表示输出字段。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "reviewGrowth": {
+        "type": "object",
+        "description": "评论增长量区间；仅用于过滤，不表示输出字段。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "amazonSales": {
+        "type": "object",
+        "description": "Amazon 公布的子体近 30 天销量区间，仅用于过滤。对应输出字段是 amzUnit，不是自营销量。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ratingShare": {
+        "type": "object",
+        "description": "评分商品占比区间；仅用于过滤，不表示输出字段。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "rankingChange": {
+        "type": "object",
+        "description": "BSR 变动区间；仅用于过滤，不表示输出字段。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "conversionRate": {
+        "type": "object",
+        "description": "转化率区间；仅用于过滤，不表示输出字段。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "crt": {
+        "type": "object",
+        "description": "点击转化率区间；仅用于过滤，不表示输出字段。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "revenueGrowth": {
+        "type": "object",
+        "description": "销售额环比增长区间；仅用于过滤，不表示输出字段。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "salesGrowth": {
+        "type": "object",
+        "description": "销量环比增长区间，小数。默认结果会返回 salesGrowth，也可用这个区间过滤。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "salesGrowthYoy": {
+        "type": "object",
+        "description": "销量同比增长区间；仅用于过滤，不表示输出字段。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "salesGrowthYoy3": {
+        "type": "object",
+        "description": "销量同比连续 3 月增长区间；仅用于过滤，不表示输出字段。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "salesGrowthYoy6": {
+        "type": "object",
+        "description": "销量同比连续 6 月增长区间；仅用于过滤，不表示输出字段。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "questions": {
+        "type": "object",
+        "description": "Question 数量区间。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "weight": {
+        "type": "object",
+        "description": "重量区间，单位见 weightUnit，默认克。仅用于过滤。净重量原文要在 includeFields 里显式选择 weight 才返回。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "weightUnit": {
+        "enum": [
+          "g",
+          "kg",
+          "ounces",
+          "pounds"
+        ],
+        "type": "string",
+        "description": "重量筛选单位，默认 g。可选 g、kg、ounces、pounds。"
+      },
+      "fbaFee": {
+        "type": "object",
+        "description": "FBA 费用区间；仅用于过滤，输出字段为 fba。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "variations": {
+        "type": "object",
+        "description": "变体数区间。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "profit": {
+        "type": "object",
+        "description": "毛利率百分比区间，(售价 - FBA 费 - 佣金) / 售价 × 100，不是货币金额。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "lqs": {
+        "type": "object",
+        "description": "Listing 质量分区间。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "deliveryPrice": {
+        "type": "object",
+        "description": "配送费区间；仅用于过滤，不表示输出字段。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "launchDateFrom": {
+        "type": "string",
+        "description": "上架开始日期，格式 yyyy-MM-dd，仅用于过滤。结果里的上架日期字段是 availableDate。"
+      },
+      "launchDateTo": {
+        "type": "string",
+        "description": "上架结束日期，格式 yyyy-MM-dd，仅用于过滤。结果里的上架日期字段是 availableDate。"
+      },
+      "availableMonth": {
+        "description": "上架距今不超过的月数，例如 3 表示近 3 个月上架。仅用于过滤，对应旧版 availableMonth。与 launchDateFrom/launchDateTo 可同时使用。",
+        "type": "integer",
+        "minimum": 1
+      },
+      "firstReviewDateFrom": {
+        "type": "string",
+        "description": "首评开始日期，格式 yyyy-MM-dd；仅用于过滤，不表示输出字段。"
+      },
+      "firstReviewDateTo": {
+        "type": "string",
+        "description": "首评结束日期，格式 yyyy-MM-dd；仅用于过滤，不表示输出字段。"
+      },
+      "productTags": {
+        "items": {
+          "enum": [
+            "A+",
+            "AmazonChoice",
+            "BestSeller",
+            "NewRelease",
+            "NonA+"
+          ],
+          "type": "string"
+        },
+        "maxItems": 5,
+        "description": "商品标签过滤，仅用于过滤。可选 BestSeller、AmazonChoice、NewRelease、A+、NonA+。对应旧版 badgeBS、badgeAC、badgeNR 和 A+。NewRelease 仅美国站生效。结果里的标识看 badges，不是这个参数。",
+        "type": "array",
+        "uniqueItems": true
+      },
+      "mainImage": {
+        "type": "boolean",
+        "description": "是否有主图视频/主图标记过滤；仅用于过滤，不表示输出字段。"
+      },
+      "bestSellingVariant": {
+        "type": "boolean",
+        "description": "畅销变体筛选：true 只返回每个父体下的畅销代表变体（销量最大的变体）；false 排除代表变体；不传时查询全部行（旧行为）。传入 asins 时忽略此参数，保证集合内所有 ASIN 都返回。"
+      },
+      "fulfillment": {
+        "type": "array",
+        "description": "履约方式过滤。",
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "FBA",
+            "FBM"
+          ],
+          "type": "string"
+        }
+      },
+      "sellerNation": {
+        "items": {
+          "enum": [
+            "AE",
+            "AU",
+            "BR",
+            "CA",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "HK",
+            "IN",
+            "IT",
+            "JP",
+            "MX",
+            "TR",
+            "TW",
+            "US"
+          ],
+          "type": "string"
+        },
+        "maxItems": 17,
+        "description": "卖家所属地过滤，使用国家/地区编码：CN、HK、US、JP、GB、DE、FR、IT、ES、CA、IN、TR、TW、MX、AU、AE、BR。对应旧版 sellerNation。",
+        "type": "array",
+        "uniqueItems": true
+      },
+      "sellerType": {
+        "type": "array",
+        "description": "卖家类型过滤；仅用于过滤，输出字段为 fulfillment。",
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "AMAZON",
+            "THIRD_PARTY"
+          ],
+          "type": "string"
+        }
+      },
+      "page": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "integer",
+            "description": "offset 起点，默认 0。最大 2000，与下游 startIndex 上限一致；超过表示结果被截断，不代表名单已经取完。",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "size": {
+            "type": "integer",
+            "description": "每页条数，默认 100。",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "description": "分页窗口；每次调用只返回当前页。返回的 hasMore/nextCursor 仅表示可继续分页；仅当用户明确要求继续翻页、获取全量、导出数据，或用户明确指定的条数超过当前页时才继续调用。",
+        "additionalProperties": false
+      },
+      "orderField": {
+        "enum": [
+          "available_date",
+          "bsr",
+          "bsr_rank_cr",
+          "bsr_rank_cv",
+          "conversion_rate",
+          "impression",
+          "price",
+          "profit",
+          "questions",
+          "rating",
+          "reviews",
+          "reviews_increasement",
+          "reviews_rate",
+          "total_amount",
+          "total_amount_growth",
+          "total_units",
+          "total_units_growth"
+        ],
+        "type": "string",
+        "description": "近 30 天和 dataMonth 历史月均可指定排序。total_amount=销售额（默认降序），total_units=销量，impression=曝光，conversion_rate=转化率，total_units_growth=销量增长率，total_amount_growth=销售额增长率，bsr=大类排名，bsr_rank_cv=BSR 涨跌值，bsr_rank_cr=BSR 涨跌幅，reviews_increasement=月新增评分数，available_date=上架时间，price=价格，reviews=评分数，rating=星级，reviews_rate=留评率，profit=毛利率，questions=问答数。按大类排名从前到后时传 desc=false。"
+      },
+      "desc": {
+        "type": "boolean",
+        "description": "指定 orderField 时是否降序，默认 true。"
+      },
+      "includeFields": {
+        "items": {
+          "enum": [
+            "amzSales",
+            "amzUnit",
+            "amzUnitDate",
+            "asin",
+            "availableDate",
+            "averagePrice",
+            "badges",
+            "bestSellingVariant",
+            "brand",
+            "brandUrl",
+            "bsr",
+            "bsrCr",
+            "bsrCv",
+            "bsrId",
+            "childReviewCount",
+            "coupon",
+            "currency",
+            "deliveryPrice",
+            "dimensions",
+            "dimensionsType",
+            "fba",
+            "fulfillment",
+            "highlight",
+            "imageUrl",
+            "lqs",
+            "monthlyRevenue",
+            "monthlySales",
+            "monthlySalesScope",
+            "nodeIdPath",
+            "nodeLabelPath",
+            "parent",
+            "pkgDimensionType",
+            "pkgDimensions",
+            "pkgVolumeWeights",
+            "pkgWeight",
+            "price",
+            "primePrice",
+            "profit",
+            "questions",
+            "rating",
+            "ratingDelta",
+            "ratingsCv",
+            "ratingsRate",
+            "reviewCount",
+            "salesGrowth",
+            "sellerId",
+            "sellerName",
+            "sellerNation",
+            "sellers",
+            "sku",
+            "subcategories",
+            "title",
+            "totalReview",
+            "variations",
+            "weight"
+          ],
+          "type": "string"
+        },
+        "maxItems": 55,
+        "description": "仅控制输出字段，不能传过滤字段。asin 始终返回，用于对应结果行。不传或为空时默认返回 asin/title/imageUrl/highlight/brand/price/currency/bsr/rating/reviewCount/monthlySales/salesGrowth/monthlyRevenue/fulfillment/sellerName/sellerId/sellerNation/badges/parent/bestSellingVariant/availableDate/fba/pkgDimensions/pkgDimensionType/pkgWeight/brandUrl/nodeIdPath/nodeLabelPath/bsrId/bsrCv/bsrCr/amzUnitDate/amzSales/averagePrice/primePrice/ratingsCv/ratingDelta/ratingsRate/sellers/sku/dimensionsType/deliveryPrice/subcategories；childReviewCount/totalReview 与 amzUnit/variations/lqs/profit/questions/coupon/pkgVolumeWeights/dimensions/weight 需显式传入。完整可选值以 items.enum 为准。",
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询 ASIN 商品列表，支持关键词、ASIN 集合、类目与各类筛选条件。品牌过滤仅支持 brandInclude / brandExclude；keyword/asins/categoryId/brandInclude 至少提供一个查询锚点；没有锚点时必须带上架日期、上架月数、价格、BSR、销量或评分数区间，仍受分页深度上限约束。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询 ASIN 商品列表，支持关键词、ASIN 集合、类目、品牌与各类筛选条件，返回分页窗口。"
+},
+{
+  "id": "mcp:sellersprite__asin_prediction_sales",
+  "title": "卖家精灵 · 估算商品销量",
+  "text": "按 ASIN 查看商品的日销量和月销量估算结果。\n工具名称：asin_prediction_sales\n必填参数：asin、marketplace\n可选参数：days",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "asin": {
+        "type": "string",
+        "description": "ASIN。",
+        "pattern": "^B[0-9A-Z]{9}$"
+      },
+      "days": {
+        "type": "integer",
+        "description": "可选。缺省返回近 14 个月全部逐日，起点是 13 个月前的月初，含今天。传入时下游只计算含今天在内的最近 N 天，范围 1 到 460。没有估算的日期销量为空。",
+        "minimum": 1,
+        "maximum": 460
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询 ASIN 近 14 个月的逐日与逐月销量、销售额、价格和 BSR 估算。不传 days 返回全部逐日；传入 days 时下游只计算这 N 天。没有估算的日期销量为空，不预测今天之后。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询 ASIN 近 14 个月的逐日与逐月销量、销售额、价格和 BSR 估算（含今天，不预测今天之后）。不传 days 返回全部逐日；传入 days 时下游只计算这 N 天。"
+},
+{
+  "id": "mcp:sellersprite__asin_related_list",
+  "title": "卖家精灵 · 查找关联商品",
+  "text": "查看与指定 ASIN 相关的商品，以及它们之间的关联类型。\n工具名称：asin_related_list\n必填参数：asin、marketplace\n可选参数：desc、includeFields、orderField、page、relations",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "asin": {
+        "type": "string",
+        "description": "目标 ASIN，仅单个。只查询该 ASIN 本身的关联，不展开父体或其他子体。",
+        "pattern": "^B[0-9A-Z]{9}$"
+      },
+      "relations": {
+        "type": "array",
+        "description": "关联类型白名单；只接受 enum 缩写，不要传中文关系名；不传或为空时查全部支持的关联类型。FBT 表示 Frequently Bought Together（组合购买），基于共同购买行为，经常包含跨类目、与目标商品看似无关的商品（配件、赠品、场景性搭配等），这是该数据类型的正常特征，不代表数据质量问题，也不代表语义相似。",
+        "items": {
+          "enum": [
+            "ASF",
+            "AVP",
+            "BAB",
+            "BAV",
+            "BCA",
+            "COB",
+            "CPF",
+            "CSI",
+            "FBT",
+            "FSA",
+            "MIB",
+            "MIE",
+            "SP",
+            "VAV"
+          ],
+          "type": "string"
+        },
+        "maxItems": 14,
+        "uniqueItems": true
+      },
+      "page": {
+        "type": "object",
+        "description": "分页窗口；每次调用只返回当前页。返回的 hasMore/nextCursor 仅表示可继续分页；仅当用户明确要求继续翻页、获取全量、导出数据，或用户明确指定的条数超过当前页时才继续调用。",
+        "properties": {
+          "cursor": {
+            "type": "integer",
+            "description": "offset 起点，默认 0。",
+            "minimum": 0,
+            "maximum": 3000
+          },
+          "size": {
+            "type": "integer",
+            "description": "每页条数，默认 100；累计翻页深度（cursor+size）上限 3000。",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "orderField": {
+        "type": "string",
+        "description": "排序字段：createdTime=引流时间（默认），relationCount=关联 ASIN 数。",
+        "enum": [
+          "createdTime",
+          "relationCount"
+        ]
+      },
+      "desc": {
+        "type": "boolean",
+        "description": "是否降序，默认 true。"
+      },
+      "includeFields": {
+        "type": "array",
+        "description": "同成本输出字段裁剪；不传或为空时返回默认字段集。",
+        "items": {
+          "enum": [
+            "asin",
+            "brand",
+            "currency",
+            "highlight",
+            "monthlySales",
+            "pkgDimensionType",
+            "pkgDimensions",
+            "pkgVolumeWeights",
+            "pkgWeight",
+            "price",
+            "rating",
+            "relations",
+            "reviewCount",
+            "title"
+          ],
+          "type": "string"
+        },
+        "maxItems": 14,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询 ASIN 站内关联商品。仅支持近30天数据，不支持历史月份或 dataMonth 参数。relations 只接受 enum 缩写（如 FBT），不要传中文关系名；不传或为空时查全部关联类型。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询 ASIN 站内关联流量：组合购买、看了又看、相似对比、关联广告等。仅支持近30天数据，不支持历史月份。结果是 Amazon 行为关联，不代表语义相似；FBT（组合购买）基于共同购买行为，经常包含跨类目、与目标商品看似无关的商品，这是该数据类型的正常特征，不代表数据质量问题，也不代表语义相似。relations 可选，不传时查询全部关联类型。"
+},
+{
+  "id": "mcp:sellersprite__asin_review_list",
+  "title": "卖家精灵 · ASIN 评论原文（标准版，按页）",
+  "text": "按 ASIN 查看买家评论，可按星级和是否含图片或视频筛选，支持分页。\n工具名称：asin_review_list\n必填参数：asin、marketplace\n可选参数：hasMedia、page、size、sortField、sortOrder、star",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "asin": {
+        "type": "string",
+        "description": "待查询的单个 ASIN，可以是父体或子体。"
+      },
+      "star": {
+        "type": "array",
+        "description": "精确星级过滤，可多选；不传不过滤。",
+        "items": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "integer"
+        },
+        "minItems": 1,
+        "maxItems": 5,
+        "uniqueItems": true
+      },
+      "hasMedia": {
+        "type": "boolean",
+        "description": "true=有图片或视频；false=无图片且无视频；不传不过滤。"
+      },
+      "page": {
+        "minimum": 1,
+        "type": "integer",
+        "description": "页码，从 1 开始。不传时为 1。"
+      },
+      "size": {
+        "type": "integer",
+        "description": "每页评论数，默认 100，最大 100。",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "sortField": {
+        "enum": [
+          "DATE",
+          "LIKES",
+          "STAR"
+        ],
+        "type": "string",
+        "description": "排序字段，默认 LIKES。"
+      },
+      "sortOrder": {
+        "enum": [
+          "ASC",
+          "DESC"
+        ],
+        "type": "string",
+        "description": "排序方向，默认 DESC。"
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "标准版 ASIN 评论实时查询，默认最多返回 100 条。触发异步抓取后立即返回当前库内快照。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "标准版 ASIN 评论实时查询，默认返回最多 100 条。触发异步抓取后立即返回当前库内快照；allStarsDone 为 false 时需要再次查询。按实际返回条数每 20 条计 1 单位、向上取整，空结果不计费。",
+  "outputType": "ASIN 评论原文（标准版，按页）",
+  "granularity": "单站点、单个父体或子体 ASIN 的评论列表",
+  "limitations": [
+    "每页最多 100 条，默认按点赞数降序。指定星级时用整数数组。核对返回的变体及排序，不假设与前台首页相同。"
+  ],
+  "outputFields": [
+    "reviews",
+    "allStarsDone",
+    "totalReviewCount",
+    "totalReviewsAllStars"
+  ],
+  "emptyResultMeaning": "allStarsDone=false 表示抓取中，当前快照可能不完整。完成且总数为零只说明本次没有样本，不靠取消星级、增大页长或升档重查。",
+  "billingNote": "“空结果不计费”是供应商的额度说明。Hub 成功返回空列表仍可能按次扣分，复查前看实时报价，实际费用核对 mylevis_usage。"
+},
+{
+  "id": "mcp:sellersprite__asin_review_list_extended",
+  "title": "卖家精灵 · ASIN 评论原文（扩展版，按页）",
+  "text": "需要更完整的评论样本时，按 ASIN 分页获取更多评论，可筛选星级和是否含图片或视频。\n工具名称：asin_review_list_extended\n必填参数：asin、marketplace\n可选参数：hasMedia、page、size、sortField、sortOrder、star",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "asin": {
+        "type": "string",
+        "description": "待查询的单个 ASIN，可以是父体或子体。"
+      },
+      "star": {
+        "type": "array",
+        "description": "精确星级过滤，可多选；不传不过滤。",
+        "items": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "integer"
+        },
+        "minItems": 1,
+        "maxItems": 5,
+        "uniqueItems": true
+      },
+      "hasMedia": {
+        "type": "boolean",
+        "description": "true=有图片或视频；false=无图片且无视频；不传不过滤。"
+      },
+      "page": {
+        "minimum": 1,
+        "type": "integer",
+        "description": "页码，从 1 开始。不传时为 1。"
+      },
+      "size": {
+        "type": "integer",
+        "description": "每页评论数，默认 500，最大 500。",
+        "minimum": 1,
+        "maximum": 500
+      },
+      "sortField": {
+        "enum": [
+          "DATE",
+          "LIKES",
+          "STAR"
+        ],
+        "type": "string",
+        "description": "排序字段，默认 LIKES。"
+      },
+      "sortOrder": {
+        "enum": [
+          "ASC",
+          "DESC"
+        ],
+        "type": "string",
+        "description": "排序方向，默认 DESC。"
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "扩展版 ASIN 评论实时查询，默认最多返回 500 条。触发异步抓取后立即返回当前库内快照。仅在用户明确要求扩展版或更完整评论数据时调用。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "扩展版 ASIN 评论实时查询，默认返回最多 500 条。触发异步抓取后立即返回当前库内快照；allStarsDone 为 false 时需要再次查询。仅在用户明确要求扩展版或更完整评论数据时调用。按实际返回条数每 20 条计 1 单位、向上取整，空结果不计费。",
+  "outputType": "ASIN 评论原文（扩展版，按页）",
+  "granularity": "单站点、单个父体或子体 ASIN 的评论列表",
+  "limitations": [
+    "每页最多 500 条，默认按点赞数降序。指定星级时用整数数组。核对返回的变体及排序，不假设与前台首页相同。",
+    "仅在明确需要扩展版或更完整的评论数据时使用。与标准版同源，不能当作第二个独立来源。"
+  ],
+  "outputFields": [
+    "allStarsDone"
+  ],
+  "emptyResultMeaning": "allStarsDone=false 表示抓取中，当前快照可能不完整。完成且总数为零只说明本次没有样本，不靠取消星级、增大页长或升档重查。",
+  "billingNote": "“空结果不计费”是供应商的额度说明。Hub 成功返回空列表仍可能按次扣分，复查前看实时报价，实际费用核对 mylevis_usage。"
+},
+{
+  "id": "mcp:sellersprite__asin_sales_trend",
+  "title": "卖家精灵 · 查看月度销售趋势",
+  "text": "输入 ASIN，查看月度销量变化。\n工具名称：asin_sales_trend\n必填参数：asin、marketplace、metrics\n可选参数：monthRange",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "asin": {
+        "type": "string",
+        "description": "ASIN 或父体 ASIN；传入什么就查什么，服务端不做子/父转换。",
+        "pattern": "^B[0-9A-Z]{9}$"
+      },
+      "metrics": {
+        "type": "array",
+        "description": "月度趋势指标，至少一个，不允许重复。口径：parentSales=父体月销量（该父体下所有跟卖销量之和）；childSales=子体月销量（亚马逊搜索页 'X+ bought in past month' 月度快照，搜索页显示 '-' 即无该数据）；parentSalesAmount/childSalesAmount 为对应月销售额；price/bsr/rating/reviews 为该月最后一个有效日数据点的快照值（期末值，非月均/非月合计）；月均价请用 keepa_trend metrics=[price] 取整月日数据等权平均，并注明覆盖天数。",
+        "items": {
+          "enum": [
+            "bsr",
+            "childSales",
+            "childSalesAmount",
+            "parentSales",
+            "parentSalesAmount",
+            "price",
+            "rating",
+            "reviews"
+          ],
+          "type": "string"
+        },
+        "minItems": 1,
+        "maxItems": 8,
+        "uniqueItems": true
+      },
+      "monthRange": {
+        "type": "object",
+        "description": "月度窗口；月份落在 [startDate, endDate] 闭区间内才返回。",
+        "properties": {
+          "endDate": {
+            "type": "string",
+            "description": "结束月，格式 yyyy-MM。晚于最新可用月份时截断到最新可用月份。窗口上限 60 个月。"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "起始月，格式 yyyy-MM。与 endDate 同时缺省时为最新可用月份往前 12 个自然月。"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace",
+      "metrics"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询 ASIN 月度销量趋势（父体/子体双口径）。parentSales=父体月销量（该父体下所有跟卖销量之和）；childSales=子体月销量（亚马逊搜索页 'X+ bought in past month' 月度快照，搜索页未开放时无数据）。date 原样为 yyyy-MM（如 2024-09），不转每月 1 日；当前月原样透出；只有最近一个月销量不代表以前无销量（可能系统未收录该 ASIN）。recentDailySales 为近 30 天逐日估算销量（以查询日为终点的滚动 30 天窗口、预测口径、日期跨自然月，勿当自然月合计使用；仅部分 ASIN 有）。不要使用 keepa_trend 的 monthlySoldHistory 代替月度销量。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询 ASIN 月度销量趋势（父体/子体双口径）。parentSales=父体月销量（该父体下所有跟卖销量之和）；childSales=子体月销量（亚马逊搜索页 'X+ bought in past month' 月度快照，搜索页显示 '-' 即无该数据）；parentSalesAmount/childSalesAmount 为对应月销售额；price/bsr/rating/reviews 为该月最后一个有效日数据点的快照值（期末值，非月均/非月合计）；月均价请用 keepa_trend metrics=[price] 取整月日数据等权平均，并注明覆盖天数。date 原样为 yyyy-MM（如 2024-09），不转每月 1 日；当前月原样透出；recentDailySales 为近 30 天逐日估算销量（以查询日为终点的滚动 30 天窗口、预测口径、日期跨自然月，勿当自然月合计使用；仅部分 ASIN 有）。只有最近一个月销量不代表以前无销量（可能系统未收录该 ASIN）。不要使用 keepa_trend 的 monthlySoldHistory 代替月度销量。"
+},
+{
+  "id": "mcp:sellersprite__bsr_prediction_sales",
+  "title": "卖家精灵 · 按畅销排名估算销量",
+  "text": "输入类目和畅销商品排名，估算对应的日销量和月销量。\n工具名称：bsr_prediction_sales\n必填参数：bsr、categoryId、marketplace\n可选参数：includeFields",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "categoryId": {
+        "type": "string",
+        "description": "一级类目节点 id，查产品类目返回。"
+      },
+      "bsr": {
+        "type": "integer",
+        "description": "大类 BSR 排名，1 到 10000000。",
+        "minimum": 1,
+        "maximum": 10000000
+      },
+      "includeFields": {
+        "type": "array",
+        "description": "按 includeFields 裁剪输出。不传或为空时返回默认字段：marketplace、categoryId、categoryLabel、bsr、estDailySales、estMonSales、rankItems。rankSales、curveSales、linerParams 为 BSR 区间明细，需显式选择。",
+        "items": {
+          "enum": [
+            "bsr",
+            "categoryId",
+            "categoryLabel",
+            "curveSales",
+            "estDailySales",
+            "estMonSales",
+            "linerParams",
+            "marketplace",
+            "rankItems",
+            "rankSales"
+          ],
+          "type": "string"
+        },
+        "maxItems": 10,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "bsr",
+      "categoryId",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "根据 Amazon 指定市场下的一级类目节点和大类 BSR 排名，预测该 BSR 在当前类目中的日销量和近 30 天销量；estMonSales 为日销量 ×30 的估算口径，非逐日求和。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "根据 Amazon 指定市场下的一级类目节点和大类 BSR 排名，预测该 BSR 在当前类目中的日销量和近 30 天销量；estMonSales 为日销量 ×30 的估算口径，非逐日求和。rankSales/curveSales/linerParams 为 BSR 区间明细，需通过 includeFields 显式选择。"
+},
+{
+  "id": "mcp:sellersprite__category_ai_feature_list",
+  "title": "卖家精灵 · 查看类目商品特征",
+  "text": "查看 AI 从类目商品样本中提取的共同特征。\n工具名称：category_ai_feature_list\n必填参数：categoryId、marketplace\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "categoryId": {
+        "type": "string",
+        "description": "类目节点路径 nodeIdPath，格式如 123:456:789。"
+      }
+    },
+    "required": [
+      "categoryId",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询类目 AI 属性挖掘结果；当前服务端固定使用近 30 天统计（dataMonth=210001）。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询类目 AI 属性挖掘结果；当前服务端固定使用近 30 天统计。"
+},
+{
+  "id": "mcp:sellersprite__category_demand_report",
+  "title": "卖家精灵 · 查看类目需求报告",
+  "text": "了解类目中的热门关键词、搜索表现和商品需求变化。\n工具名称：category_demand_report\n必填参数：categoryId、marketplace\n可选参数：days",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "categoryId": {
+        "type": "string",
+        "description": "类目节点 ID 完整路径（冒号分隔，如 1055398:284507:289668:289719:3736921）；深层节点的短节点 ID 传给下游会静默查空，请先用 category_search(keyword=类目名) 获取完整路径。"
+      },
+      "days": {
+        "type": "integer",
+        "description": "统计维度：7/30/90/365，默认 365。",
+        "enum": [
+          30,
+          365,
+          7,
+          90
+        ]
+      }
+    },
+    "required": [
+      "categoryId",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询类目商品需求趋势（数据来源亚马逊后台选品指南针）：商品总数、搜索量/点击趋势、最热门关键词、浏览量/销量趋势、退货率/搜索购买比。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询类目商品需求趋势（数据来源亚马逊后台选品指南针）：商品总数、搜索量/点击趋势、最热门关键词、浏览量/销量趋势、退货率/搜索购买比。商品总数为官方全类目口径，与三方样本统计（category_stats_list）数值不同；数据更新可能滞后数月。热词搜索量为亚马逊官方口径、随 days 窗口变化，与三方月度估算（keyword_trend / keyword_asin_list）不可比。只在需要亚马逊后台选品指南针口径时使用，例如官方商品总数、退货率、搜索购买比。三方样本筛选用 category_stats_list，三方报告明细用 category_report_detail。"
+},
+{
+  "id": "mcp:sellersprite__category_demand_trend",
+  "title": "卖家精灵 · 追踪类目需求趋势",
+  "text": "对照类目整体需求与相关关键词的变化趋势。\n工具名称：category_demand_trend\n必填参数：categoryId、marketplace\n可选参数：includeKeywords、marketPeriod、page、sampleCount、size",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "categoryId": {
+        "type": "string",
+        "description": "类目节点 ID 完整路径（冒号分隔，如 1055398:284507:289668:289719:3736921）；深层节点的短节点 ID 传给下游会静默查空，请先用 category_search(keyword=类目名) 获取完整路径。"
+      },
+      "sampleCount": {
+        "type": "integer",
+        "description": "样本档位 100/200/300/400/500，默认 100。",
+        "minimum": 100,
+        "maximum": 500
+      },
+      "page": {
+        "type": "integer",
+        "description": "关键词列表页码，默认 1；page>1 时返回纯关键词列表（trendList 为空数组）。 page*size <= 3000；每次调用只返回一页。hasNextPage 仅表示可继续分页；仅当用户明确要求继续翻页、获取全量、导出数据，或用户明确指定的条数超过当前页时才递增 page。",
+        "minimum": 1,
+        "maximum": 3000
+      },
+      "size": {
+        "type": "integer",
+        "description": "每页条数，默认 100。",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "marketPeriod": {
+        "type": "string",
+        "description": "市场周期编码：N/I/D/S1..S12，可选，用于筛选关键词。"
+      },
+      "includeKeywords": {
+        "type": "string",
+        "description": "包含关键词；这是一个字符串，不是数组。多个用英文逗号分隔，按 OR 模糊匹配，可选。"
+      }
+    },
+    "required": [
+      "categoryId",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询类目近24个月行业需求及趋势：24 个月销量 Top10 ASIN 拓展的关键词（保留前 2000 个），返回关键词分页与默认 Top10 关键词的 24 个月历史搜索量趋势。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询类目近24个月行业需求及趋势：关键词分页（最多 2000 个，支持 page 翻页）与第 1 页默认 Top10 关键词的 24 个月历史搜索量趋势（trendList 仅第 1 页返回，page>1 时为空数组）。词池来自 top ASIN 销量拓展，可能混入跨类目或无关关键词，使用时需自行做相关性过滤。"
+},
+{
+  "id": "mcp:sellersprite__category_report_detail",
+  "title": "卖家精灵 · 查看类目分析报告",
+  "text": "查看指定类目的平均售价、销售额、评分和评论量等指标。\n工具名称：category_report_detail\n必填参数：categoryId、marketplace\n可选参数：asins、currentMonth、dataRange、familyMerge、includeFields、language、newReleaseNum、sampleCount、topN",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "categoryId": {
+        "type": "string",
+        "description": "类目节点 ID 完整路径（冒号分隔，如 1055398:284507:289668:289719:3736921）；深层节点的短节点 ID 传给下游会静默查空，请先用 category_search(keyword=类目名) 获取完整路径。"
+      },
+      "dataRange": {
+        "type": "string",
+        "description": "查询数据范围：LAST_30_DAYS=近30天（默认）；LAST_24_MONTHS=近24个月完整报告。",
+        "enum": [
+          "LAST_24_MONTHS",
+          "LAST_30_DAYS"
+        ]
+      },
+      "sampleCount": {
+        "type": "integer",
+        "description": "统计样本档位 100/200/300/400/500，默认 100；该档位决定各月 TopN 样本切分与汇总去重范围。",
+        "minimum": 100,
+        "maximum": 500
+      },
+      "topN": {
+        "type": "integer",
+        "description": "头部 TopN 档位：3/5/10/20，默认 10；决定 competition / brandConcentration / sellerConcentration 等头部口径。仅 LAST_30_DAYS 支持。",
+        "enum": [
+          10,
+          20,
+          3,
+          5
+        ]
+      },
+      "newReleaseNum": {
+        "type": "integer",
+        "description": "新品定义月数，默认 3。仅 LAST_30_DAYS 支持。",
+        "minimum": 1,
+        "maximum": 12
+      },
+      "currentMonth": {
+        "type": "integer",
+        "description": "数据归档月份 yyyyMM。只有用户明确要求指定历史月份时才传；不要根据当前日期主动推断。不传时使用近 30 天默认口径；仅 LAST_30_DAYS 支持。"
+      },
+      "asins": {
+        "type": "array",
+        "maxItems": 100,
+        "description": "可选 ASIN 集合（对齐下游 asins/asinSet），聚合该组 ASIN 的报告；仅 LAST_30_DAYS 支持。",
+        "items": {
+          "type": "string"
+        }
+      },
+      "language": {
+        "enum": [
+          "CN",
+          "EN"
+        ],
+        "type": "string",
+        "description": "类目名称语言。EN=英文原始名称，CN=中文翻译（默认）。"
+      },
+      "familyMerge": {
+        "type": "boolean",
+        "description": "变体合并口径；仅 LAST_30_DAYS 支持。"
+      },
+      "includeFields": {
+        "type": "array",
+        "description": "仅用于 LAST_30_DAYS 口径的基础盘字段裁剪；不传或为空时返回全部支持字段；传入时仅返回命中的支持字段。LAST_24_MONTHS 口径不支持该参数。",
+        "items": {
+          "enum": [
+            "availableMonths",
+            "avgBsr",
+            "avgPrice",
+            "avgProfit",
+            "avgRating",
+            "avgRevenue",
+            "avgReviews",
+            "avgReviewsIncr",
+            "avgSales",
+            "avgSellers",
+            "avgVolume",
+            "avgWeight",
+            "brandConcentration",
+            "brands",
+            "categoryId",
+            "collectFlag",
+            "competition",
+            "currency",
+            "firstShelfDate",
+            "headAvgBsr",
+            "headAvgPrice",
+            "headAvgRating",
+            "headAvgRevenue",
+            "headAvgReviews",
+            "headAvgReviewsIncr",
+            "headAvgSales",
+            "headProducts",
+            "lastShelfDate",
+            "latestMonth",
+            "maxNewReviews",
+            "minNewReviews",
+            "name",
+            "newAvgBsr",
+            "newAvgPrice",
+            "newAvgRating",
+            "newAvgRevenue",
+            "newAvgReviews",
+            "newAvgSales",
+            "newCount",
+            "newProductFeasibility",
+            "newSalesRatio",
+            "nodePath",
+            "peerAvgBrandConcentration",
+            "peerAvgProductConcentration",
+            "peerAvgSellerConcentration",
+            "peerMarkets",
+            "productCount",
+            "sampleProducts",
+            "sellerConcentration",
+            "sellerNationRatios",
+            "sellers",
+            "shelfDateProducts",
+            "totalRevenue",
+            "totalSales"
+          ],
+          "type": "string"
+        },
+        "maxItems": 54,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "categoryId",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询类目报告明细：近30天为基础盘核心统计快照；近24个月为汇总指标 + 24 个月逐月明细。默认近30天。指定历史月份传 currentMonth（LAST_30_DAYS 口径，归档单月基础盘）；该月 Top3 品牌占比可用 topN=3 + currentMonth，或 LAST_24_MONTHS 的 monthlyList 中 statMonth 对应行的 top3BrandCrn。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询类目报告明细：近30天（默认）为基础盘核心统计快照；近24个月为汇总指标 + 24 个月逐月明细。只查一个已知类目的报告明细。不要拿它筛选类目，那是 category_stats_list；不要拿它看分桶结构，那是 category_trend。"
+},
+{
+  "id": "mcp:sellersprite__category_search",
+  "title": "卖家精灵 · 搜索商品类目",
+  "text": "输入关键词查找亚马逊类目，查看匹配结果及其分类路径。\n工具名称：category_search\n必填参数：marketplace\n可选参数：categoryId、includeSubcategories、keyword、page",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "keyword": {
+        "type": "string",
+        "description": "类目名或产品词，缺省不做关键词过滤。按类目名检索是获取完整节点路径的推荐方式（返回的 categoryId 即完整路径）。"
+      },
+      "categoryId": {
+        "type": "string",
+        "description": "类目节点 ID 完整路径，传入时返回其子类目。深层节点的短节点 ID 无法解析；其他类目工具传短节点 ID 会静默查空。"
+      },
+      "includeSubcategories": {
+        "type": "boolean",
+        "description": "是否包含子类目；缺省包含子类目。"
+      },
+      "page": {
+        "type": "object",
+        "properties": {
+          "size": {
+            "type": "integer",
+            "description": "每页条数，默认 100。",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "type": "integer",
+            "description": "offset 起点，默认 0。",
+            "minimum": 0,
+            "maximum": 3000
+          }
+        },
+        "description": "分页窗口；每次调用只返回当前页。返回的 hasMore/nextCursor 仅表示可继续分页；仅当用户明确要求继续翻页、获取全量、导出数据，或用户明确指定的条数超过当前页时才继续调用。",
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询类目树、类目节点和命中类目；不承担市场商品列表与类目筛选。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询类目树、类目节点和命中类目；不承担市场商品列表与类目筛选。"
+},
+{
+  "id": "mcp:sellersprite__category_stats_list",
+  "title": "卖家精灵 · 查询类目统计数据",
+  "text": "按站点和类目查看统计指标、样本数量及数据覆盖时段。\n工具名称：category_stats_list\n必填参数：categoryId、marketplace\n可选参数：amzRatio、annualGrowthRate、avgBsr、avgPrice、avgProfit、avgRating、avgRevenue、avgReviews、avgSales、avgSellers、avgVolume、avgWeight、brandConcentration、brands、dataRange、departmentKeyword、desc、ebcRatio、fbaProportion、fbmRatio、headListingAvgBsr、headListingAvgRevenue、headListingAvgSales、language、newAvgPrice、newAvgRating、newAvgRevenue、newAvgReviews、newAvgSales、newCount、newProportion、newSalesRatio、orderField、page、productConcentration、returnRatio、sampleCount、sellerConcentration、sellerNation、sellerNations、sellerRatio、sellers、tags、totalProducts、totalRevenue、totalSales、yoyGrowthRate",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "categoryId": {
+        "type": "string",
+        "description": "类目节点 ID 完整路径（冒号分隔，如 1055398:284507:289668:289719:3736921）；深层节点的短节点 ID 传给下游会静默查空，请先用 category_search(keyword=类目名) 获取完整路径。"
+      },
+      "dataRange": {
+        "type": "string",
+        "description": "查询数据范围：LAST_30_DAYS=近30天（默认）；LAST_24_MONTHS=近24个月。",
+        "enum": [
+          "LAST_24_MONTHS",
+          "LAST_30_DAYS"
+        ]
+      },
+      "departmentKeyword": {
+        "type": "string",
+        "description": "类目名关键词。"
+      },
+      "language": {
+        "enum": [
+          "CN",
+          "EN"
+        ],
+        "type": "string",
+        "description": "类目名称语言。EN=英文原始名称，CN=中文翻译（默认）。"
+      },
+      "sampleCount": {
+        "type": "integer",
+        "description": "统计样本档位 100/200/300/400/500，默认 100；该档位决定各月 TopN 样本切分与汇总去重范围。LAST_30_DAYS 与 LAST_24_MONTHS 均支持。",
+        "minimum": 100,
+        "maximum": 500
+      },
+      "sellerNation": {
+        "type": "string",
+        "description": "卖家所属地过滤。"
+      },
+      "orderField": {
+        "enum": [
+          "amz_ratio",
+          "annual_growth_rate",
+          "avg_bsr",
+          "avg_price",
+          "avg_profit",
+          "avg_rating",
+          "avg_ratings",
+          "avg_revenue",
+          "avg_reviews",
+          "avg_sales",
+          "avg_sellers",
+          "avg_volume",
+          "avg_weight",
+          "brand_concentration",
+          "brands",
+          "ebc_ratio",
+          "fba_ratio",
+          "fbm_ratio",
+          "l12_new_avg_rating",
+          "l1_new_avg_rating",
+          "l3_new_avg_rating",
+          "l6_new_avg_rating",
+          "new_avg_price",
+          "new_avg_revenue",
+          "new_avg_reviews",
+          "new_avg_sales",
+          "new_count",
+          "new_proportion",
+          "new_sales_ratio",
+          "new_total_revenue",
+          "new_total_sales",
+          "new_weighted_avg_price",
+          "product_concentration",
+          "ranking",
+          "seller_concentration",
+          "seller_ratio",
+          "sellers",
+          "top10_avg_bsr",
+          "top10_avg_revenue",
+          "top10_avg_sales",
+          "top20_avg_bsr",
+          "top20_avg_revenue",
+          "top20_avg_sales",
+          "top3_avg_bsr",
+          "top3_avg_revenue",
+          "top3_avg_sales",
+          "top5_avg_bsr",
+          "top5_avg_revenue",
+          "top5_avg_sales",
+          "top_products",
+          "total_products",
+          "total_revenue",
+          "total_sales",
+          "weighted_avg_price",
+          "yoy_growth_rate"
+        ],
+        "type": "string",
+        "description": "排序字段，缺省 total_sales，默认降序。product_concentration、brand_concentration、seller_concentration 分别是头部商品、品牌、卖家集中度，近 30 天按 Top10，近 24 个月按 Top3。new_ 开头的字段以各统计时点上架近 3 个月的商品为新品。new_proportion 为新品占比，new_sales_ratio 为新品销量占比。近 30 天可按新品平均销量、平均销售额、平均价格、平均评论数和数量排序。近 24 个月的 new_total_sales、new_total_revenue、new_weighted_avg_price 对应新品累计销量、累计销售额和加权均价。近 24 个月可按 Top3 / Top5 / Top10 / Top20 的平均 BSR、销量和销售额排序。seller_ratio 为样本中最多卖家归属地的占比。近 30 天按 seller_ratio 排序时，缺少卖家归属地占比的类目会被排除，返回条数可能减少。LAST_30_DAYS 支持 total_products / brands / sellers / total_sales / total_revenue / avg_sales / avg_revenue / avg_price / avg_reviews / avg_rating / avg_bsr / avg_volume / avg_weight / avg_profit / yoy_growth_rate / avg_sellers / amz_ratio / fba_ratio / fbm_ratio / ebc_ratio / seller_ratio / ranking / top_products / top3_avg_bsr / top3_avg_sales / top3_avg_revenue / top5_avg_bsr / top5_avg_sales / top5_avg_revenue / top10_avg_bsr / top10_avg_sales / top10_avg_revenue / l1_new_avg_rating / l3_new_avg_rating / l6_new_avg_rating / l12_new_avg_rating / brand_concentration / new_avg_price / new_avg_revenue / new_avg_reviews / new_avg_sales / new_count / new_proportion / new_sales_ratio / product_concentration / seller_concentration。LAST_24_MONTHS 支持 total_products / brands / sellers / total_sales / total_revenue / avg_sales / annual_growth_rate / yoy_growth_rate / avg_revenue / avg_price / weighted_avg_price / avg_bsr / avg_ratings / avg_rating / avg_volume / avg_weight / avg_profit / avg_sellers / ebc_ratio / amz_ratio / fba_ratio / fbm_ratio / seller_ratio / top3_avg_bsr / top3_avg_sales / top3_avg_revenue / top5_avg_bsr / top5_avg_sales / top5_avg_revenue / top10_avg_bsr / top10_avg_sales / top10_avg_revenue / top20_avg_bsr / top20_avg_sales / top20_avg_revenue / brand_concentration / new_proportion / new_sales_ratio / new_total_revenue / new_total_sales / new_weighted_avg_price / product_concentration / seller_concentration。"
+      },
+      "desc": {
+        "type": "boolean",
+        "description": "是否降序，默认 true。"
+      },
+      "page": {
+        "type": "object",
+        "description": "分页窗口；每次调用只返回当前页。返回的 hasMore/nextCursor 仅表示可继续分页；仅当用户明确要求继续翻页、获取全量、导出数据，或用户明确指定的条数超过当前页时才继续调用。",
+        "properties": {
+          "cursor": {
+            "type": "integer",
+            "description": "offset 起点，默认 0。",
+            "minimum": 0,
+            "maximum": 3000
+          },
+          "size": {
+            "type": "integer",
+            "description": "每页条数，默认 100。",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "totalProducts": {
+        "type": "object",
+        "description": "商品总数区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "avgSales": {
+        "type": "object",
+        "description": "平均销量区间过滤。仅 LAST_30_DAYS 支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "avgRevenue": {
+        "type": "object",
+        "description": "平均销售额区间过滤。仅 LAST_30_DAYS 支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "avgPrice": {
+        "type": "object",
+        "description": "平均价格区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "avgRating": {
+        "type": "object",
+        "description": "平均星级区间过滤。仅 LAST_30_DAYS 支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "avgBsr": {
+        "type": "object",
+        "description": "平均 BSR 区间过滤。仅 LAST_30_DAYS 支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "avgWeight": {
+        "type": "object",
+        "description": "平均重量区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "avgProfit": {
+        "type": "object",
+        "description": "平均利润区间过滤。仅 LAST_30_DAYS 支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "brands": {
+        "type": "object",
+        "description": "品牌数区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "sellers": {
+        "type": "object",
+        "description": "卖家数区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "avgSellers": {
+        "type": "object",
+        "description": "平均卖家数区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "sellerRatio": {
+        "type": "object",
+        "description": "国别卖家占比区间过滤（sellerNation 对应国家的卖家占比）。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "amzRatio": {
+        "type": "object",
+        "description": "自营占比区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ebcRatio": {
+        "type": "object",
+        "description": "A+ 页面占比区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "fbaProportion": {
+        "type": "object",
+        "description": "FBA 占比区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "fbmRatio": {
+        "type": "object",
+        "description": "FBM 占比区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "newProportion": {
+        "type": "object",
+        "description": "新品占比区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "brandConcentration": {
+        "type": "object",
+        "description": "头部品牌集中度区间过滤。近 30 天按 Top10，近 24 个月按 Top3。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "productConcentration": {
+        "type": "object",
+        "description": "头部商品集中度区间过滤。近 30 天按 Top10，近 24 个月按 Top3。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "sellerConcentration": {
+        "type": "object",
+        "description": "头部卖家集中度区间过滤。近 30 天按 Top10，近 24 个月按 Top3。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "headListingAvgSales": {
+        "type": "object",
+        "description": "头部商品平均销量区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "headListingAvgRevenue": {
+        "type": "object",
+        "description": "头部商品平均销售额区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "headListingAvgBsr": {
+        "type": "object",
+        "description": "头部商品平均 BSR 区间过滤。仅 LAST_30_DAYS 支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "newAvgSales": {
+        "type": "object",
+        "description": "新品销量区间过滤。LAST_30_DAYS 为新品平均销量；LAST_24_MONTHS 实际过滤新品总销量，注意口径差异。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "newAvgRevenue": {
+        "type": "object",
+        "description": "新品销售额区间过滤。LAST_30_DAYS 为新品平均销售额；LAST_24_MONTHS 实际过滤新品总销售额，注意口径差异。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "newAvgPrice": {
+        "type": "object",
+        "description": "新品价格区间过滤。LAST_30_DAYS 为新品平均价；LAST_24_MONTHS 为新品加权均价。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "newAvgRating": {
+        "type": "object",
+        "description": "新品平均星级区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "newAvgReviews": {
+        "type": "object",
+        "description": "新品平均评论数区间过滤。仅 LAST_30_DAYS 支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "newSalesRatio": {
+        "type": "object",
+        "description": "新品销量占比区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "returnRatio": {
+        "type": "object",
+        "description": "退货率区间过滤。仅 LAST_24_MONTHS 支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "totalSales": {
+        "type": "object",
+        "description": "类目总销量区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "totalRevenue": {
+        "type": "object",
+        "description": "类目总销售额区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "yoyGrowthRate": {
+        "type": "object",
+        "description": "同比增长率区间过滤（小数，0.15 表示 15%）。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annualGrowthRate": {
+        "type": "object",
+        "description": "年增长率区间过滤。仅 LAST_24_MONTHS 支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "avgVolume": {
+        "type": "object",
+        "description": "平均体积区间过滤。两种口径均支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "avgReviews": {
+        "type": "object",
+        "description": "全商品平均评论数区间过滤。仅 LAST_30_DAYS 支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "newCount": {
+        "type": "object",
+        "description": "新品数量区间过滤。仅 LAST_30_DAYS 支持。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "sellerNations": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "卖家归属地多值过滤，如 [\"CN\",\"US\"]。"
+      },
+      "tags": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "类目标签过滤。仅 LAST_24_MONTHS 支持。"
+      }
+    },
+    "required": [
+      "categoryId",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "按市场规模和结构指标筛选类目统计行；dataRange 决定查近30天还是近24个月，默认近30天。支持多条件组合，一次调用传入全部过滤条件，避免逐条件多次调用。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "按市场规模和结构指标筛选类目统计行；dataRange 决定查近30天（默认）还是近24个月汇总数据。统计为三方样本口径（sampleCount 在近30天与近24个月均可用，默认 100），商品数与销量与亚马逊官方选品指南针全量口径不同。用于按条件筛选类目、比较多个类目。已经指定某一个类目、要看它的销量或销售额明细时，用 category_report_detail；要看价格带、评分、卖家这些内部结构时，用 category_trend；要亚马逊官方选品指南针口径时，用 category_demand_report。"
+},
+{
+  "id": "mcp:sellersprite__category_top_list",
+  "title": "卖家精灵 · 查看类目排行榜",
+  "text": "选择排名指标，查看指定类目的榜单。\n工具名称：category_top_list\n必填参数：categoryId、dimension、marketplace\n可选参数：dataMonth、newProductMonths、topN",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "categoryId": {
+        "type": "string",
+        "description": "类目节点 ID 完整路径（冒号分隔，如 1055398:284507:289668:289719:3736921）；一级部门节点为单段。深层节点的短节点 ID 会静默查空，请先用 category_search(keyword=类目名) 获取完整路径。"
+      },
+      "dimension": {
+        "enum": [
+          "brand",
+          "product",
+          "seller"
+        ],
+        "type": "string",
+        "description": "排名维度。"
+      },
+      "dataMonth": {
+        "type": "string",
+        "description": "数据归档月份，格式 yyyyMM。只有用户明确要求指定历史月份时才传；不要根据当前日期主动推断。不传或传入未归档月份时，服务端返回最新可用数据。响应中的 dataMonth 是实际使用的月份。",
+        "pattern": "^\\d{6}$"
+      },
+      "topN": {
+        "type": "integer",
+        "description": "TopN 数量，缺省 10。",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "newProductMonths": {
+        "type": "integer",
+        "description": "新品判定阈值（月）；不传不区分新品。"
+      }
+    },
+    "required": [
+      "categoryId",
+      "dimension",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询类目市场 TopN 集中度排名：头部商品、品牌或卖家。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询类目市场 TopN 集中度排名：头部商品、品牌或卖家。"
+},
+{
+  "id": "mcp:sellersprite__category_trend",
+  "title": "卖家精灵 · 分析类目指标趋势",
+  "text": "选择类目和统计指标，比较不同时间段的表现。\n工具名称：category_trend\n必填参数：categoryId、marketplace、metrics\n可选参数：dataMonth、months、topN",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "categoryId": {
+        "type": "string",
+        "description": "类目节点 ID 完整路径（nodeIdPath，冒号分隔，如 1055398:284507:289668:289719:3736921）；一级部门节点为单段。深层节点的短节点 ID 传给下游会静默查空，请先用 category_search(keyword=类目名) 获取完整路径。"
+      },
+      "metrics": {
+        "maxItems": 9,
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "description": "分布 / 分桶趋势指标，至少一个，不允许重复；只能使用 items.enum 中的值。评分相关请用 ratingsCount（评分数分布）或 ratingValue（评分值分布），不支持 rating。",
+        "items": {
+          "enum": [
+            "apVideo",
+            "industrySales",
+            "price",
+            "ratingValue",
+            "ratingsCount",
+            "sellerNation",
+            "sellerType",
+            "shelfTime",
+            "shelfTrend"
+          ],
+          "type": "string"
+        }
+      },
+      "dataMonth": {
+        "type": "string",
+        "description": "数据归档月份，格式 yyyyMM。只有用户明确要求指定历史月份时才传；不要根据当前日期主动推断。不传时使用最新可用月份；显式传入必须是可用历史月份，晚于最新或未归档会直接报错。响应中的 dataMonth 是实际使用的月份。注意：industrySales（行业销量/销售额）仅覆盖下游最新可用窗口，不支持按 dataMonth 回溯历史；历史月份的类目销量/销售额请改用 category_report_detail（monthlyList 覆盖近 24 个月）。",
+        "pattern": "^\\d{6}$"
+      },
+      "topN": {
+        "minimum": 1,
+        "type": "integer",
+        "description": "分桶统计的样本头部数量，缺省 100。"
+      },
+      "months": {
+        "minimum": 1,
+        "type": "integer",
+        "description": "行业销售趋势回溯月数，缺省 5。"
+      }
+    },
+    "required": [
+      "categoryId",
+      "marketplace",
+      "metrics"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询类目市场分布 / 分桶统计：销售、上架、评分数、评分值、价格、卖家与 A+ 视频。评分相关 metrics 只能用 ratingsCount 或 ratingValue。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询类目市场分布 / 分桶统计：销售、上架、评分、价格、卖家与 A+ 视频等。topN 为三方样本口径（默认 100），总量与全量统计存在抽样差异。industrySales 仅返回下游最新可用窗口（默认最新 12 个月），不支持按 dataMonth 回溯历史；历史月份的类目销量/销售额用 category_report_detail。只看类目内部怎么分布：销售、上架、评分、价格、卖家、A+。不要用它回答「市场大不大」这种总量问题。"
+},
+{
+  "id": "mcp:sellersprite__external_call",
+  "title": "卖家精灵 · 调用扩展数据工具",
+  "text": "按工具编号和所需参数执行查询，获取对应的外部数据。\n工具名称：external_call\n必填参数：arguments、id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "能力 id（external_search 返回的 id 字段）。",
+        "pattern": "[A-Za-z0-9_.\\-]{1,64}"
+      },
+      "arguments": {
+        "type": "object",
+        "description": "目标能力入参对象，字段结构见 external_detail(id).inputSchema。",
+        "additionalProperties": true
+      }
+    },
+    "required": [
+      "arguments",
+      "id"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "调用 external_search / external_detail 发现的外部数据能力。arguments 为目标能力的入参（结构见 external_detail(id).inputSchema）；鉴权、配额与计费均按目标能力 id 结算。 按能力 id 分发调用 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "调用 external_search / external_detail 发现的外部数据能力。arguments 为目标能力的入参（结构见 external_detail(id).inputSchema）；鉴权、配额与计费均按目标能力 id 结算。"
+},
+{
+  "id": "mcp:sellersprite__external_detail",
+  "title": "卖家精灵 · 查看扩展工具说明",
+  "text": "按工具编号查看用途、数据来源、所需参数和返回内容。\n工具名称：external_detail\n必填参数：id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "能力 id（external_search 返回的 id 字段）。",
+        "pattern": "[A-Za-z0-9_.\\-]{1,64}"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查看某个外部数据能力的完整入参/出参结构与说明，纯本地目录查询、不计费。能力 id 由 external_search 获得。 按能力 id 获取参数结构 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查看某个外部数据能力的完整入参/出参结构与说明，纯本地目录查询、不计费。能力 id 由 external_search 获得。"
+},
+{
+  "id": "mcp:sellersprite__external_search",
+  "title": "卖家精灵 · 搜索扩展数据工具",
+  "text": "搜索亚马逊实时页面、Reddit、Instagram 和 TikTok 的扩展工具，支持按关键词、渠道或分类筛选。\n工具名称：external_search\n必填参数：无\n可选参数：category、channel、limit、query",
+  "inputSchema": {
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "关键词（可多词，空格分隔 AND 匹配 id/标题/描述/渠道/分类）；省略返回全部。",
+        "maxLength": 200
+      },
+      "channel": {
+        "type": "string",
+        "description": "按渠道过滤（live / social），取值见返回的 channels。",
+        "maxLength": 50
+      },
+      "category": {
+        "type": "string",
+        "description": "按分类过滤（如 amazon-realtime / reddit / instagram / tiktok），取值见返回的 categories。",
+        "maxLength": 50
+      },
+      "limit": {
+        "type": "integer",
+        "description": "返回条数上限，默认 8，最大 20。",
+        "minimum": 1,
+        "maximum": 20
+      }
+    },
+    "required": [],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "检索可用的外部数据能力（Amazon 实时、社媒等扩展渠道），纯本地目录查询、不计费。返回能力 id 与简要说明；调用前请用 external_detail(id) 查看完整入参。 按关键词/渠道/分类检索外部能力目录 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "检索可用的外部数据能力（Amazon 实时、社媒等扩展渠道），纯本地目录查询、不计费。返回能力 id 与简要说明；调用前请用 external_detail(id) 查看完整入参。"
+},
+{
+  "id": "mcp:sellersprite__keepa_trend",
+  "title": "卖家精灵 · 查看 Keepa 商品趋势",
+  "text": "按 ASIN 和所选指标查看 Keepa 记录的商品历史变化。\n工具名称：keepa_trend\n必填参数：asin、marketplace\n可选参数：dateRange、metrics",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "asin": {
+        "type": "string",
+        "description": "ASIN 或父体 ASIN。",
+        "pattern": "^B[0-9A-Z]{9}$"
+      },
+      "metrics": {
+        "type": "array",
+        "description": "时序指标，可选。缺省返回常用 5 个：price/bsr/rating/reviews/sellers；需要其他指标（dealPrice/buybox/priceList/priceFBA/priceFBM/pricePrime/buyBoxSellerIdHistory/subSalesRank/monthlySoldHistory/couponHistory/oneTimeCouponHistory）时显式传入，可一次传全部 16 个。monthlySoldHistory 是 Keepa 子体销量快照，不是父体自然月销量，不能替代 asin_sales_trend 的 parentSales。price 为 UTC 每日最后一个数据点价格，可作为月均价计算源（整月等权平均）。",
+        "items": {
+          "enum": [
+            "bsr",
+            "buyBoxSellerIdHistory",
+            "buybox",
+            "couponHistory",
+            "dealPrice",
+            "monthlySoldHistory",
+            "oneTimeCouponHistory",
+            "price",
+            "priceFBA",
+            "priceFBM",
+            "priceList",
+            "pricePrime",
+            "rating",
+            "reviews",
+            "sellers",
+            "subSalesRank"
+          ],
+          "type": "string"
+        },
+        "maxItems": 16,
+        "uniqueItems": true
+      },
+      "dateRange": {
+        "type": "object",
+        "description": "查询日期窗口；缺省近 3 个月，上限 36 个月。",
+        "properties": {
+          "endDate": {
+            "type": "string",
+            "description": "结束日期，格式 yyyy-MM-dd。缺省为当前日期。窗口上限 36 个月，超限报错。"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "开始日期，格式 yyyy-MM-dd。缺省为当前日期往前 3 个月。"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "查询 ASIN 的 Keepa 历史趋势（共享时间轴扁平结构）：价格、购物车、BSR、评分、留评数、卖家数、优惠券等时序指标。顶层 ts 为全部指标按 UTC 自然日去重后的时间轴（秒级、升序，每日保留当日最后一个数据点）；series 按指标组织值数组，每个数组与 ts 等长，null 表示该指标在该日期无数据（下架/未抓取），无效的 -1/N/A 点已在源头剔除；浮点保留 2 位小数。metrics 缺省返回 price/bsr/rating/reviews/sellers，可显式传全部 16 个。日期窗口缺省近 3 个月、上限 36 个月。couponHistory 是订阅券；oneTimeCouponHistory 是一次性券。monthlySoldHistory 是 Keepa 子体销量快照，不是父体自然月销量，不能替代 asin_sales_trend 的 parentSales。price 为 UTC 每日最后一个数据点价格，可作为月均价计算源（整月等权平均）。同一次查询附带 fbaFees、fbaItems、variationAsins、imageUrl、zoomImageUrl、imageUrls，不会再发起一次 Keepa 调用。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "查询 ASIN 的 Keepa 历史趋势（共享时间轴扁平结构）：顶层 ts 为全部指标按 UTC 自然日去重后的时间轴（秒级、升序，每日保留当日最后一个数据点）；series 为按指标组织的值数组，每个数组与 ts 等长、null 表示该指标在该日期无数据（无效 -1/N/A 点已剔除）；浮点保留 2 位小数。metrics 可选，缺省返回 price/bsr/rating/reviews/sellers，可显式传全部 15 个。日期窗口缺省近 3 个月、上限 12 个月。monthlySoldHistory 是 Keepa 子体销量快照，不是父体自然月销量，不能替代 asin_sales_trend 的 parentSales。"
+},
+{
+  "id": "mcp:sellersprite__keyword_aba_list",
+  "title": "卖家精灵 · ABA 搜索词排名与商品反查",
+  "text": "查询亚马逊品牌分析中的相关搜索词和排名靠前的商品。\n工具名称：keyword_aba_list\n必填参数：无\n可选参数：asins、clicks、conversionRate、date、dateType、departments、desc、exactFlag、excludeKeywords、impressions、includeKeywords、keyword、keywordBidMatchType、marketplace、monopolyClickRate、movementMarket、orderField、page、rankGrowthRate、rankGrowthValue、searchModel、searchRank、searches、spr、titleDensity、wordCount",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "keyword": {
+        "type": "string",
+        "description": "正向锚点：关键词筛选。"
+      },
+      "asins": {
+        "type": "array",
+        "description": "反向锚点：批量 ASIN 反查，最多 20 个。只统计传入的当前 ASIN，不展开父体或其他子体。",
+        "maxItems": 20,
+        "items": {
+          "type": "string"
+        }
+      },
+      "searchModel": {
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "type": "integer",
+        "description": "可选的正向榜单过滤：1 热门 / 2 异动 / 3 持续增长 / 4 快速飙升 / 5 潜力 / 6 长尾；不传则不过滤。orderField 仅改变筛选结果的排序。"
+      },
+      "departments": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "正向类目过滤。"
+      },
+      "dateType": {
+        "type": "string",
+        "description": "周期类型：WEEK / MONTH；缺省 MONTH。MONTH 支持自定义 yyyyMM 历史月份。",
+        "enum": [
+          "MONTH",
+          "WEEK"
+        ]
+      },
+      "date": {
+        "type": "string",
+        "description": "dateType=WEEK 时为当周周六 yyyyMMdd；dateType=MONTH 时为 yyyyMM。不传时使用最新可用周期；不要根据当前日期主动推断未来周期。MONTH 显式传入尚未归档的月份时，服务端回退默认月表查询，结果可能为空。",
+        "pattern": "^(\\d{6}|\\d{8})$"
+      },
+      "searches": {
+        "type": "object",
+        "description": "搜索量区间。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "searchRank": {
+        "type": "object",
+        "description": "搜索排名区间。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "rankGrowthRate": {
+        "type": "object",
+        "description": "排名增长率区间；0-1 小数，排名提升为正、下降为负。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "monopolyClickRate": {
+        "type": "object",
+        "description": "点击集中度区间。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "clicks": {
+        "type": "object",
+        "description": "点击量区间。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "impressions": {
+        "type": "object",
+        "description": "曝光量区间。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "conversionRate": {
+        "type": "object",
+        "description": "转化率区间。",
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "number",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "wordCount": {
+        "type": "object",
+        "description": "词长区间（单词个数）。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "spr": {
+        "type": "object",
+        "description": "SPR 区间。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "titleDensity": {
+        "type": "object",
+        "description": "标题密度区间。",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "description": "最小值。"
+          },
+          "max": {
+            "type": "integer",
+            "description": "最大值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "excludeKeywords": {
+        "type": "array",
+        "maxItems": 20,
+        "description": "排除关键词过滤。",
+        "items": {
+          "type": "string"
+        }
+      },
+      "keywordBidMatchType": {
+        "type": "string",
+        "description": "竞价匹配类型过滤。"
+      },
+      "exactFlag": {
+        "type": "boolean",
+        "description": "是否精确匹配。"
+      },
+      "movementMarket": {
+        "type": "boolean",
+        "description": "是否异动市场。"
+      },
+      "includeKeywords": {
+        "type": "array",
+        "description": "正向锚点或包含关键词过滤；多值 OR，命中任一；非空时覆盖 keyword；不能与 asins 同时使用；最多 20 项。",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "maxItems": 20,
+        "uniqueItems": true
+      },
+      "rankGrowthValue": {
+        "type": "integer",
+        "description": "搜索排名增长量过滤；相对上一周期，排名提升为正、下降为负。"
+      },
+      "orderField": {
+        "enum": [
+          "monopoly_click_rate",
+          "rankGrowthRate",
+          "rankGrowthValue",
+          "searchRank",
+          "searches"
+        ],
+        "type": "string",
+        "description": "正查与 ASIN 反查的排序字段，周和月均可使用。searches=搜索量，searchRank=ABA 搜索频率排名，rankGrowthValue=排名涨跌值，rankGrowthRate=排名涨跌幅，monopoly_click_rate=Top3 点击集中度。不传时按搜索频率排名升序。"
+      },
+      "desc": {
+        "type": "boolean",
+        "description": "与 orderField 一起使用。默认 true（降序）；按排名从前到后时传 false。"
+      },
+      "page": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "integer",
+            "description": "offset 起点，默认 0。",
+            "minimum": 0,
+            "maximum": 3000
+          },
+          "size": {
+            "type": "integer",
+            "description": "每页条数，默认 100。",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "description": "分页窗口；每次调用只返回当前页。返回的 hasMore/nextCursor 仅表示可继续分页；仅当用户明确要求继续翻页、获取全量、导出数据，或用户明确指定的条数超过当前页时才继续调用。",
+        "additionalProperties": false
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "ABA 关键词查询：keyword 锚点为榜单/筛选发现；asins 锚点为 ABA 反查，返回点击/转化份额和转化类型标签。转化类型不能作为筛选条件。正向查询使用 keyword 或 includeKeywords；反向查询使用 asins；正向与反向不能混用。历史周期用 dateType + date，不是 dateRange。asins 只统计传入的当前 ASIN，不展开父体或其他子体。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "ABA 关键词查询：正向查询使用 keyword 或 includeKeywords；反向查询使用 asins。includeKeywords 多值 OR，非空时覆盖 keyword，不能与 asins 同时使用。只有用户明确说 ABA、搜索词排名或 ABA 反查时才用。普通「这个 ASIN 的流量词」用 keyword_asin_list，核心词月趋势用 asin_coreKeyword_trend。不要传 conversionType：转化类型只是反查结果上的标签，不是筛选条件。",
+  "outputType": "ABA 搜索词排名与商品反查",
+  "granularity": "品牌分析搜索词与相关商品",
+  "limitations": [
+    "ABA 排名无法替代单个子体的关键词流量占比。"
+  ]
+},
+{
+  "id": "mcp:sellersprite__keyword_aba_trend",
+  "title": "卖家精灵 · 追踪品牌分析关键词趋势",
+  "text": "查看搜索排名、搜索量以及前三名商品点击和转化份额的变化。\n工具名称：keyword_aba_trend\n必填参数：keyword、marketplace\n可选参数：dateRange、granularity、metrics",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "type": "string",
+        "description": "站点代码。",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "UK",
+          "US"
+        ]
+      },
+      "keyword": {
+        "type": "string",
+        "description": "关键词。"
+      },
+      "metrics": {
+        "type": "array",
+        "description": "指标白名单；缺省全量返回。",
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "abaRank",
+            "abaSearchVolume",
+            "top3ClickShare",
+            "top3ConversionShare"
+          ],
+          "type": "string"
+        }
+      },
+      "granularity": {
+        "enum": [
+          "MONTH",
+          "WEEK"
+        ],
+        "type": "string",
+        "description": "粒度：WEEK / MONTH；缺省 MONTH。WEEK 趋势点为 yyyy-MM-dd，MONTH 趋势点为当月 1 日 yyyy-MM-dd。"
+      },
+      "dateRange": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "description": "开始日期，格式 yyyy-MM-dd。只有用户明确要求指定历史窗口时才传；不要根据当前日期主动推断；不传时为下游最新可用数据点往前 1 年。"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "结束日期，格式 yyyy-MM-dd。只有用户明确要求指定历史窗口时才传；不要根据当前日期主动推断；不传或晚于下游最新可用数据点时截断到最新可用数据点。"
+          }
+        },
+        "description": "日期窗口。只有用户明确要求指定历史窗口时才传；不传时基于下游最新可用数据点返回最近 1 年；响应中的 dateRange 是实际使用的窗口。",
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "keyword",
+      "marketplace"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "description": "ABA 趋势：关键词的 ABA 排名、搜索量与 Top3 点击/转化占比历史序列（周/月）。 optional 字段未指定时省略，由服务端承担默认值。",
+    "additionalProperties": false
+  },
+  "toolDescription": "ABA 趋势：关键词的 ABA 排名、搜索量与 Top3 点击/转化占比历史序列（周/月）。趋势历史仅覆盖头部排名词，长尾词可能无历史。MONTH 趋势点为归档月的 1 日 yyyy-MM-dd，与 keyword_aba_list 的月份标签是同一个月。keyword 锚点为分词 AND 精确匹配（不含词形变体），服务端已自动扩展常见单复数变体（如 mat→mats），不规则复数需配合 keyword_batch_info 交叉。"
+}
+]

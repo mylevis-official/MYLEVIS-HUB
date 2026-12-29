@@ -1,0 +1,269 @@
+[
+{
+  "id": "mcp:track17__get_track_info",
+  "title": "17Track 物流查询 · get_track_info",
+  "text": "按单号读取 17TRACK 自动跟踪结果，单次 1–40 条。\n\n单号须先注册；未注册时保留供应商拒绝原因，可通过 register_tracks 注册。\n不做用户级单号隔离，不发起实时运输商查询。仅返回状态、时效及轨迹原文，\n过滤账号备注、订单、联系方式和独立收寄地址字段。\n工具名称：get_track_info\n必填参数：tracks\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "tracks": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "number": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "carrier": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "number"
+          ],
+          "type": "object"
+        },
+        "maxItems": 40,
+        "minItems": 1,
+        "type": "array",
+        "description": "运单数组，每项形如：\n{\"number\": \"RR123456789CN\", \"carrier\": 3011}\nnumber 必填；carrier 可选，用于精确查询运输商。"
+      }
+    },
+    "required": [
+      "tracks"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:track17__register_tracks",
+  "title": "17Track 物流查询 · register_tracks",
+  "text": "注册运单后由 17TRACK 自动跟踪，单次 1–40 条。\n\n新单注册消耗上游单量，首次轨迹可能稍后返回；已注册单号直接查询即可。\n可自动识别运输商，需要明确指定时使用 carrier 和 final_carrier。\n仅接收追踪所需参数，不写入 email、tag、remark 或订单资料。\n工具名称：register_tracks\n必填参数：tracks\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "tracks": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "number": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "carrier": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "final_carrier": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "auto_detection": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "lang": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "origin_country": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "ship_date": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "destination_postal_code": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "destination_country": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "destination_city": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "shipper": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "consignee": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "phone_number_last_4": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "phone_number": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "cpf_or_cnpj": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "special_tracking_info": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "number_type": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null
+                    },
+                    "parameter": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "number"
+          ],
+          "type": "object"
+        },
+        "maxItems": 40,
+        "minItems": 1,
+        "type": "array",
+        "description": "运单数组，每项形如：\n{\"number\": \"RR123456789CN\", \"carrier\": 3011,\n \"destination_postal_code\": \"...\", \"phone_number_last_4\": \"...\"}\nnumber 必填；其余使用追踪所需原生字段，如 carrier、final_carrier、lang、\nauto_detection、origin_country、destination_country、\ndestination_city、ship_date、shipper、consignee、phone_number、\ncpf_or_cnpj、special_tracking_info。"
+      }
+    },
+    "required": [
+      "tracks"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  }
+}
+]

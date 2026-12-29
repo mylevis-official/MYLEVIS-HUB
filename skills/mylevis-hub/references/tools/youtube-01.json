@@ -1,0 +1,409 @@
+[
+{
+  "id": "mcp:youtube__auto_complete",
+  "title": "YouTube 视频数据 · 获取搜索词建议",
+  "text": "输入部分搜索词，获取自动补全建议。\n工具名称：auto_complete\n必填参数：q\n可选参数：gl、hl",
+  "inputSchema": {
+    "properties": {
+      "gl": {
+        "default": "US",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "hl": {
+        "default": "en",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "q": {
+        "default": "desp",
+        "description": "Query for suggestions",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "q"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Auto Complete"
+},
+{
+  "id": "mcp:youtube__channel_community",
+  "title": "YouTube 视频数据 · 查看频道社区动态",
+  "text": "提供频道标识，浏览频道的社区内容。\n工具名称：channel_community\n必填参数：无\n可选参数：cursor、id",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "description": "Cursor token",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "id": {
+        "default": "UCJ5v_MCY6GNUBTO8-D3XoAg",
+        "description": "Channel ID",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Channel Community"
+},
+{
+  "id": "mcp:youtube__channel_details",
+  "title": "YouTube 视频数据 · 查看频道资料",
+  "text": "提供频道标识，获取频道详细资料。\n工具名称：channel_details\n必填参数：id\n可选参数：gl、hl",
+  "inputSchema": {
+    "properties": {
+      "gl": {
+        "default": "US",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "hl": {
+        "default": "en",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "id": {
+        "default": "UCJ5v_MCY6GNUBTO8-D3XoAg",
+        "description": "Channel ID or URL\n\ne.g. `UCJ5v_MCY6GNUBTO8-D3XoAg`\ne.g. `https://www.youtube.com/@WWE`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Channel Details"
+},
+{
+  "id": "mcp:youtube__channel_details_v2",
+  "title": "YouTube 视频数据 · 查看频道资料（版本 2）",
+  "text": "通过另一版本的接口获取频道详细资料。\n工具名称：channel_details_v2\n必填参数：channel_id\n可选参数：hl",
+  "inputSchema": {
+    "properties": {
+      "channel_id": {
+        "default": "UCJ5v_MCY6GNUBTO8-D3XoAg",
+        "description": "Channel ID or URL\n\ne.g. `UCJ5v_MCY6GNUBTO8-D3XoAg`\ne.g. `https://www.youtube.com/@WWE`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "hl": {
+        "default": "en",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "channel_id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Channel Details (v2)"
+},
+{
+  "id": "mcp:youtube__channel_search",
+  "title": "YouTube 视频数据 · 搜索频道内容",
+  "text": "指定频道和搜索条件，查找频道内的相关内容。\n工具名称：channel_search\n必填参数：无\n可选参数：cursor、gl、hl、id、q",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "description": "Cursor token",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "gl": {
+        "default": "US",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "hl": {
+        "default": "en",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "id": {
+        "default": "UCJ5v_MCY6GNUBTO8-D3XoAg",
+        "description": "Channel ID",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "q": {
+        "default": "john cena",
+        "description": "Search query",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Channel Search"
+},
+{
+  "id": "mcp:youtube__community_post_details",
+  "title": "YouTube 视频数据 · 查看社区帖子详情",
+  "text": "提供帖子标识，获取社区帖子的详细内容。\n工具名称：community_post_details\n必填参数：id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "default": "UgkxCWeKPiIOLsnh_5a0MPHWCmYgbhifgwIZ",
+        "description": "Community post ID",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Community Post Details"
+},
+{
+  "id": "mcp:youtube__playlist_details",
+  "title": "YouTube 视频数据 · 查看播放列表",
+  "text": "提供播放列表标识，查看列表详情。\n工具名称：playlist_details\n必填参数：id\n可选参数：gl、hl",
+  "inputSchema": {
+    "properties": {
+      "gl": {
+        "default": "US",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "hl": {
+        "default": "en",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "id": {
+        "default": "PLcirGkCPmbmFeQ1sm4wFciF03D_EroIfr",
+        "description": "Playlist ID",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Playlist Details"
+},
+{
+  "id": "mcp:youtube__search",
+  "title": "YouTube 视频数据 · 搜索 YouTube 内容",
+  "text": "输入搜索词，查找相关内容。\n工具名称：search\n必填参数：无\n可选参数：cursor、gl、hl、q",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "description": "Cursor token",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "gl": {
+        "default": "US",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "hl": {
+        "default": "en",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "q": {
+        "default": "despacito",
+        "description": "Search query",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Search"
+},
+{
+  "id": "mcp:youtube__video_comments",
+  "title": "YouTube 视频数据 · video_comments",
+  "text": "Video Comments\n工具名称：video_comments\n必填参数：无\n可选参数：cursor、gl、hl、id",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "description": "Cursor token",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "gl": {
+        "default": "US",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "hl": {
+        "default": "en",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "id": {
+        "default": "kJQP7kiw5Fk",
+        "description": "Video ID",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:youtube__video_details",
+  "title": "YouTube 视频数据 · 查看视频详情",
+  "text": "提供视频标识，获取该视频的详细信息。\n工具名称：video_details\n必填参数：id\n可选参数：gl、hl",
+  "inputSchema": {
+    "properties": {
+      "gl": {
+        "default": "US",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "hl": {
+        "default": "en",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "id": {
+        "default": "kJQP7kiw5Fk",
+        "description": "Video ID or URL\n\ne.g. `kJQP7kiw5Fk`\ne.g. `https://youtu.be/kJQP7kiw5Fk`\ne.g. `https://www.youtube.com/watch?v=kJQP7kiw5Fk`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Video Details"
+}
+]

@@ -1,0 +1,317 @@
+[
+{
+  "id": "mcp:helium10__search_tiktok_products",
+  "title": "Helium 10 · 筛选 TikTok 商品",
+  "text": "按关键词、品牌、类目、价格、销量和成交额等条件查找商品。\n工具名称：search_tiktok_products\n必填参数：无\n可选参数：context、cursor、filters、limit、session_id",
+  "inputSchema": {
+    "properties": {
+      "filters": {
+        "additionalProperties": false,
+        "properties": {
+          "market": {
+            "const": "US",
+            "default": "US",
+            "description": "TikTok Shop marketplace to search in. Currently only the US marketplace is supported.",
+            "type": "string"
+          },
+          "search_word": {
+            "description": "Free-text search matching the product title, keywords, or shop name.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "brand": {
+            "description": "Filter products by brand name.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "shop_name": {
+            "description": "Filter products by TikTok Shop store name.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "category": {
+            "description": "Product category as natural-language text (for example \"beauty\") or a known category id. Resolved internally against TikTok's category tree; no separate lookup call is needed. Text that cannot be matched (directly, via LLM, or via fuzzy match) raises an INVALID_INPUT.RESOURCE_NOT_FOUND error instead of silently dropping the filter — retry with different wording or omit the field.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "price_min": {
+            "description": "Minimum current selling price of the product, in US dollars.",
+            "maximum": 500,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_max": {
+            "description": "Maximum current selling price of the product, in US dollars. $500 is the highest value the product supports.",
+            "maximum": 500,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "rating_min": {
+            "description": "Minimum product star rating, from 0 to 5.",
+            "maximum": 5,
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "rating_max": {
+            "description": "Maximum product star rating, from 0 to 5.",
+            "maximum": 5,
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "free_shipping": {
+            "description": "Only show products that offer free shipping.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "listed_within_days": {
+            "description": "Only include products first listed within this many days. Omit to apply no listing-recency filter.",
+            "enum": [
+              14,
+              30,
+              7,
+              null
+            ],
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_few_days": {
+            "default": 7,
+            "description": "Time window in days used to calculate the sales, revenue, and engagement metrics.",
+            "enum": [
+              14,
+              30,
+              7
+            ],
+            "type": "integer"
+          },
+          "items_sold_min": {
+            "description": "Minimum number of units sold during the selected time period.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "items_sold_max": {
+            "description": "Maximum number of units sold during the selected time period.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "gmv_min": {
+            "description": "Minimum total sales revenue generated during the selected time period, in US dollars.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "gmv_max": {
+            "description": "Maximum total sales revenue generated during the selected time period, in US dollars.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "item_trend": {
+            "description": "Sales growth trend versus the previous period. Thresholds vary by category. Omit to apply no trend filter.",
+            "items": {
+              "enum": [
+                "EXPLODING",
+                "GROWING",
+                "STABLE"
+              ],
+              "type": "string",
+              "description": "Array item."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "commission_rate_min": {
+            "description": "Minimum commission rate paid to affiliates for this product, in percent.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "commission_rate_max": {
+            "description": "Maximum commission rate paid to affiliates for this product, in percent.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "item_share_by_affiliate_min": {
+            "description": "Minimum percentage of units sold by affiliate influencers (creators promoting products through the TikTok Affiliate Program). Unit based, unlike the output field gmv_share_by_affiliate which is revenue based.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "item_share_by_affiliate_max": {
+            "description": "Maximum percentage of units sold by affiliate influencers. Unit based, unlike the output field gmv_share_by_affiliate which is revenue based.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "active_influencers_min": {
+            "description": "Minimum number of unique influencers with active videos during the selected period.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "active_influencers_max": {
+            "description": "Maximum number of unique influencers with active videos during the selected period.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "active_videos_min": {
+            "description": "Minimum number of videos with views > 0 during the selected period.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "active_videos_max": {
+            "description": "Maximum number of videos with views > 0 during the selected period.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "new_influencers_min": {
+            "description": "Minimum number of unique influencers who created new videos for the product during the selected period.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "new_influencers_max": {
+            "description": "Maximum number of unique influencers who created new videos for the product during the selected period.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "new_videos_min": {
+            "description": "Minimum number of new videos created for the product during the selected period.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "new_videos_max": {
+            "description": "Maximum number of new videos created for the product during the selected period.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sort_by": {
+            "description": "Field to sort the results by.",
+            "enum": [
+              "activeInfluencers",
+              "activeVideos",
+              "commissionRate",
+              "gmv",
+              "gmvShareByAffiliate",
+              "gmvTrend",
+              "itemsSold",
+              "listedDate",
+              "newInfluencers",
+              "newVideos",
+              "totalGmv",
+              null
+            ],
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sort_asc": {
+            "default": false,
+            "description": "Sort ascending instead of the default descending order.",
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "description": "Structured TikTok Shop product search filters object. Pass an object with the documented fields; do not pass a string."
+      },
+      "limit": {
+        "default": 10,
+        "description": "Number of rows to return, 10-100 (default 10); out-of-range values are rejected. At most 500 rows are reachable in total for one query. When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with a small limit to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "maximum": 100,
+        "minimum": 10,
+        "type": "integer"
+      },
+      "cursor": {
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "type": "object",
+    "description": "Input schema for TikTok Product Finder. Pass structured JSON arguments."
+  },
+  "toolDescription": "Helium 10 TikTok Product Finder. Searches TikTok Shop products by keyword, brand, shop, category, price, rating, shipping, listing recency, units sold, GMV, GMV trend, commission rate, and affiliate/video engagement ranges. This is a TikTok Shop tool, not Amazon — for Amazon product research use search_products (Black Box) instead; the two cover different platforms and are not interchangeable. category accepts natural-language text (e.g. \"beauty\") or a known category_id; it is resolved internally against TikTok's category tree, no separate lookup call needed. Each product also carries top3_revenue_videos: its 3 highest-revenue videos in the selected time period. market is currently US only. `limit` accepts 10-100 rows per call (default 10). At most 500 rows are reachable in total for one query; beyond that the result is truncated (truncation_reason='traversal_bound'). If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing filters over paginating through everything. Cursors expire 30 minutes after being issued and are bound to the query that issued them."
+}
+]

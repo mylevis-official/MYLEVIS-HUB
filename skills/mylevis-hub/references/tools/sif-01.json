@@ -1,0 +1,1528 @@
+[
+{
+  "id": "mcp:sif__ads_get_ad_group_keyword_breakdown",
+  "title": "SIF 数据服务 · 查看广告组关键词贡献",
+  "text": "指定广告组和周次，查看各关键词流量占比及展示商品。\n工具名称：ads_get_ad_group_keyword_breakdown\n必填参数：adGroupId、asin、campaignId、date\n可选参数：country、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "campaignId": {
+        "type": "string",
+        "description": "目标 campaign ID，支持 encryptCampaignId 或 fakeCampaignId"
+      },
+      "adGroupId": {
+        "type": "string",
+        "description": "目标广告组 ID，支持 fakeAdId 或 encryptAdId"
+      },
+      "date": {
+        "type": "string",
+        "description": "目标周的起始日期，格式 yyyy-MM-dd"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：campaignId, campaignDisplayId, campaignType, adGroupId, adGroupDisplayId, date, displayAsins, keywords, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：keywords。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "adGroupId",
+      "asin",
+      "campaignId",
+      "date"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查询单个广告组在指定周的关键词明细，包含每个关键词的流量占比以及该关键词在哪些 ASIN 上展示。\n触发时机：已知目标广告组（adGroupId）后，需要进一步拆解该广告组内部哪些关键词贡献了流量、以及这些关键词与哪些变体 ASIN 绑定时使用。\n入参：\n  · asin（必填）：目标 ASIN\n额度：1 点/次"
+},
+{
+  "id": "mcp:sif__ads_get_ad_group_traffic_trend",
+  "title": "SIF 数据服务 · 跟踪广告组流量趋势",
+  "text": "指定广告组，查看自创建以来的历史流量变化。\n工具名称：ads_get_ad_group_traffic_trend\n必填参数：adGroupId、asin、campaignId\n可选参数：country、returnFields、selected_end_date、selected_start_date",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "campaignId": {
+        "type": "string",
+        "description": "Campaign 标识；支持短展示 ID 或加密 ID，例如 SUBD"
+      },
+      "adGroupId": {
+        "type": "string",
+        "description": "AdGroup 标识；支持短展示 ID 或加密 ID，例如 CCL4（即 fakeAdId 短展示 ID 或 encryptAdId 加密 ID）"
+      },
+      "selected_start_date": {
+        "type": "string",
+        "description": "可选：选中该广告组的窗口开始日期，用于记录进入上下文"
+      },
+      "selected_end_date": {
+        "type": "string",
+        "description": "可选：选中该广告组的窗口结束日期，用于记录进入上下文"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：campaignId, campaignDisplayId, campaignType, adGroupId, adGroupDisplayId, trendScope, trafficTrend, selectedWindow, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：trafficTrend。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "adGroupId",
+      "asin",
+      "campaignId"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查询单个广告组从创建至今的完整历史流量趋势，可附带用户选中窗口的上下文便于对比定位。\n触发时机：从 campaign 级别的窗口拆解中选定目标广告组后，需要查看该广告组在整个生命周期内的流量走势，判断异常是短暂波动还是持续趋势时使用。\n入参：\n  · asin（必填）：目标 ASIN\n  · campaignId（必填）：campaign ID，支持 encryptCampaignId 或 fakeCampaignId\n  · adGroupId（必填）：广告组 ID，支持 fakeAdId 或 encryptAdId\n  · selected_start_date（可选）：标注关注窗口的起始日，便于在结果中对比定位\n  · selected_end_date（可选）：标注关注窗口的截止日，便于在结果中对比定位\n  · country（可选）：站点代码，非 US 市场必填\n额度：2 点/次"
+},
+{
+  "id": "mcp:sif__ads_get_asin_ad_historical_feature_profile",
+  "title": "SIF 数据服务 · 分析长期广告策略",
+  "text": "输入 ASIN，查看历史广告的投放节奏、渠道组合和增长轨迹。\n工具名称：ads_get_asin_ad_historical_feature_profile\n必填参数：asin\n可选参数：country、granularity、lang、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "granularity": {
+        "type": "string",
+        "description": "时间粒度，仅支持 week/month；默认 week, enums: [week, month]"
+      },
+      "lang": {
+        "type": "string",
+        "description": "返回文本字段语言；默认 en, enums: [en, zh]"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：asin, country, features, evolution_summary, signals, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：evolution_summary.phases。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：基于 ASIN 的历史全量广告数据，生成长期广告特征画像，描述投放节奏、渠道组合、集中度和增长轨迹。\n触发时机：广告深度分析时优先调用，用于理解该 ASIN 的长期广告结构演变、成熟度判断和渠道策略脉络，为后续窗口级分析提供背景参照。\n入参：\n  · asin（必填）：目标 ASIN\n  · granularity（可选）：时间粒度，可选 week / month\n  · lang（可选）：输出语言，zh（中文）/ en（英文）\n额度：5 点/次"
+},
+{
+  "id": "mcp:sif__ads_get_asin_ad_structure",
+  "title": "SIF 数据服务 · ASIN 各类广告活动数",
+  "text": "输入 ASIN，查看不同广告类型的历史广告活动数量。\n工具名称：ads_get_asin_ad_structure\n必填参数：asin、country\n可选参数：granularity、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "目标 ASIN，例如 B0CLPGQWNB"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "granularity": {
+        "type": "string",
+        "description": "时间粒度，仅支持 week/month（默认 week）, enums: [week, month]"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：asin, country, structureScope, ad_types, total_campaign_count, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：ad_types。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin",
+      "country"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查询某 ASIN 的广告结构总览，统计历史全量范围内各广告类型的 campaign 数量。\n触发时机：广告分析开始时首先调用，用于快速估算该 ASIN 的整体广告规模和类型分布，判断是否值得深入分析。\n入参：\n  · country（必填）：站点代码，如 US / UK / DE / CA / JP / FR / ES / IT / MX / AU / AE / BR / SA\n  · granularity（可选）：时间粒度，可选 week 或 month\n额度：2 点/次",
+  "outputType": "ASIN 各类广告活动数",
+  "granularity": "单 ASIN 的各类广告活动数量",
+  "limitations": [
+    "活动数量无法推算整条 Listing 指定期间的渠道流量贡献。"
+  ],
+  "timeScope": "历史全量，按周或月查看"
+},
+{
+  "id": "mcp:sif__ads_get_asin_ad_traffic_trend",
+  "title": "SIF 数据服务 · 查看商品广告流量趋势",
+  "text": "输入 ASIN，分别查看 SP、SB、SBV 广告的历史曝光趋势。\n工具名称：ads_get_asin_ad_traffic_trend\n必填参数：asin\n可选参数：country、granularity、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "目标 ASIN，例如 B0CLPGQWNB"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "granularity": {
+        "type": "string",
+        "description": "时间粒度：week / month，默认 week, enums: [week, month]"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：asin, country, metric, granularity, trend, trend_analysis, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：trend。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查询某 ASIN 历史全量的广告流量趋势，按 SP/SB/SBV 三个渠道分别输出曝光量时序。\n触发时机：需要初步定位广告流量变化发生的时间窗口，或需要判断哪个广告渠道（SP/SB/SBV）的曝光出现了明显变化时使用。\n入参：\n  · granularity（可选）：时间粒度，可选 week / month\n额度：3 点/次"
+},
+{
+  "id": "mcp:sif__ads_get_asin_ad_window_feature_profile",
+  "title": "SIF 数据服务 · 分析指定时段广告策略",
+  "text": "指定 ASIN 和时间范围，查看广告结构、集中度、投放节奏与稳定性。\n工具名称：ads_get_asin_ad_window_feature_profile\n必填参数：asin\n可选参数：ad_type、country、end_date、returnFields、start_date",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "start_date": {
+        "type": "string",
+        "description": "统计窗口开始日期，格式 yyyy-MM-dd（不传则取 30 天前）"
+      },
+      "end_date": {
+        "type": "string",
+        "description": "统计窗口结束日期，格式 yyyy-MM-dd（不传则取今天）"
+      },
+      "ad_type": {
+        "type": "string",
+        "description": "广告类型过滤，可选 SP/SB/SBV/SB_SBV, enums: [SP, SB, SBV, SB_SBV]"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：asin, country, start_date, end_date, ad_type, features, signals, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：基于 ASIN 广告数据，生成指定时间窗口内的广告特征画像，描述窗口期内的结构、集中度、投放节奏和稳定性。窗口由 start_date/end_date 指定（都不传则取近 30 天）；广告数据口径固定为周（week）。\n触发时机：识别到异常流量窗口后，需要深入分析该窗口内广告侧发生了什么变化（campaign 集中度是否异常、哪个渠道贡献突出、是否存在结构性切换）时使用。\n入参：\n  · asin（必填）：目标 ASIN\n  · start_date（可选）：窗口起始日期，yyyy-MM-dd\n  · end_date（可选）：窗口截止日期，yyyy-MM-dd\n  · ad_type（可选）：广告类型过滤，SP / SB / SBV / SB_SBV；不传则统计全部类型\n额度：5 点/次"
+},
+{
+  "id": "mcp:sif__ads_get_asin_campaign_changes",
+  "title": "SIF 数据服务 · 跟踪新增广告活动",
+  "text": "输入 ASIN，查看历史各周新上线的广告活动。\n工具名称：ads_get_asin_campaign_changes\n必填参数：asin\n可选参数：country、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：asin, country, campaign_changes, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：campaign_changes。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查询某 ASIN 在历史各周内新上线的 campaign 变更事件，即 campaign_created 事件列表。\n触发时机：发现流量趋势出现拐点后，用于核实流量异常是否与新 campaign 上线的时间节点吻合，以排除或确认广告结构变更因素。\n入参：\n  · asin（必填）：目标 ASIN\n  · country（可选）：站点代码，如 US / UK / DE / CA / JP / FR / ES / IT / MX / AU / AE / BR / SA\n额度：3 点/次"
+},
+{
+  "id": "mcp:sif__ads_get_asin_campaign_contribution_overview",
+  "title": "SIF 数据服务 · 比较广告活动贡献",
+  "text": "指定 ASIN 和时间范围，按曝光得分比较各广告活动的贡献。\n工具名称：ads_get_asin_campaign_contribution_overview\n必填参数：asin、end_date、start_date\n可选参数：ad_type、country、pageNum、pageSize、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "start_date": {
+        "type": "string",
+        "description": "时间窗口开始日期，格式 yyyy-MM-dd"
+      },
+      "end_date": {
+        "type": "string",
+        "description": "时间窗口结束日期，格式 yyyy-MM-dd"
+      },
+      "ad_type": {
+        "type": "string",
+        "description": "广告类型过滤，可选 SP/SB/SBV/SB_SBV；用于匹配单条类型轨道的贡献口径, enums: [SP, SB, SBV, SB_SBV]"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数，默认 20，最大 200"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：asin, country, metric, start_date, end_date, ad_type, campaigns, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：campaigns。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin",
+      "end_date",
+      "start_date"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：基于曝光得分，查询某 ASIN 在指定时间窗口内各 campaign 的贡献总览，按贡献从高到低排序。\n触发时机：识别到流量趋势异常窗口后，作为第一个下钻入口，用于快速定位在该窗口内哪些 campaign 贡献了最多广告曝光。\n入参：\n  · asin（必填）：目标 ASIN\n  · start_date（必填）：时间窗口起始日，格式 yyyy-MM-dd\n  · end_date（必填）：时间窗口截止日，格式 yyyy-MM-dd\n额度：3 点/次"
+},
+{
+  "id": "mcp:sif__ads_get_campaign_contribution_breakdown",
+  "title": "SIF 数据服务 · 拆解广告活动贡献",
+  "text": "指定广告活动和周次，按关键词或广告组查看贡献明细。\n工具名称：ads_get_campaign_contribution_breakdown\n必填参数：asin、breakdown_by、campaignId、end_date、start_date\n可选参数：country、pageNum、pageSize、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "campaignId": {
+        "type": "string",
+        "description": "Campaign 标识；支持短展示 ID 或加密 ID，例如 SUBD"
+      },
+      "start_date": {
+        "type": "string",
+        "description": "周窗口开始日期，必须传周日（SIF 数据以周日为每周第一天，当周数据因T+1延迟不可用，如需查当周请使用近7天），格式 yyyy-MM-dd，如 '2026-03-29'"
+      },
+      "end_date": {
+        "type": "string",
+        "description": "周窗口结束日期，必须等于 start_date + 6 天"
+      },
+      "breakdown_by": {
+        "type": "string",
+        "description": "拆解维度：keyword 或 ad_group, enums: [keyword, ad_group]"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数，默认 1000"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：campaignId, campaignDisplayId, campaignType, timeRange, breakdown_by, items, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：items, items, items.adGroupContributions, items.exposedAdGroups。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin",
+      "breakdown_by",
+      "campaignId",
+      "end_date",
+      "start_date"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查询某 campaign 在单个自然周内的贡献明细，支持按 keyword 或 ad_group 维度拆解。\n触发时机：从贡献总览中锁定目标 campaign 后，需要进一步查看该 campaign 内哪些关键词或广告组在该周承载了流量，或查看关键词级别的排名历史和搜索趋势时使用。\n入参：\n  · asin（必填）：目标 ASIN\n  · campaignId（必填）：目标 campaign ID，支持 encryptCampaignId 或 fakeCampaignId\n  · start_date（必填）：目标周起始日，必须传周日，格式 yyyy-MM-dd，如 '2026-03-29'\n  · end_date（必填）：目标周截止日，格式 yyyy-MM-dd，须等于 start_date + 6 天\n  · breakdown_by（必填）：拆解维度，keyword 或 ad_group\n额度：1 点/次"
+},
+{
+  "id": "mcp:sif__ads_get_campaign_structure",
+  "title": "SIF 数据服务 · 查看广告活动结构",
+  "text": "指定广告活动，查看其历史广告组及详情。\n工具名称：ads_get_campaign_structure\n必填参数：asin、campaignId\n可选参数：country、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "campaignId": {
+        "type": "string",
+        "description": "Campaign 标识；支持短展示 ID 或加密 ID，例如 HLLE"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：campaignId, campaignDisplayId, campaignType, structureScope, adGroupCount, adGroupsReturned, adGroupsTruncated, adGroupsLimit, adGroups, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：adGroups。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin",
+      "campaignId"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查询单个 campaign 的历史广告组结构，列出该 campaign 下所有广告组的详情。\n触发时机：从 ASIN 广告结构总览中定位到某个 campaign 后，需要进一步了解该 campaign 由哪些广告组构成、各组历史累计覆盖的变体数和关键词数时使用。\n入参：\n  · asin（必填）：目标 ASIN\n  · campaignId（必填）：目标 campaign ID，支持 encryptCampaignId 或 fakeCampaignId\n  · country（可选）：站点代码，非 US 市场必填\n额度：1 点/次"
+},
+{
+  "id": "mcp:sif__ads_get_campaign_traffic_trend",
+  "title": "SIF 数据服务 · 跟踪广告活动流量",
+  "text": "指定广告活动，查看历史流量及广告组创建事件。\n工具名称：ads_get_campaign_traffic_trend\n必填参数：asin、campaignId\n可选参数：country、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "campaignId": {
+        "type": "string",
+        "description": "Campaign 标识；支持短展示 ID 或加密 ID，例如 HLLE"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：campaignId, campaignDisplayId, campaignType, trendScope, trafficTrend, trend_analysis, events, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：trafficTrend, events。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin",
+      "campaignId"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查询单个 campaign 从创建至今的全生命周期流量趋势，并附带广告组创建事件作为结构性上下文。\n触发时机：需要判断某 campaign 的流量变化是否与广告组的创建时间节点相关，或需要了解该 campaign 整体增长/衰退走势时使用。\n入参：\n  · asin（必填）：目标 ASIN\n额度：2 点/次"
+},
+{
+  "id": "mcp:sif__analyze_traffic_anomaly",
+  "title": "SIF 数据服务 · 分析商品流量下跌原因",
+  "text": "输入 ASIN，识别异常时段，并从广告、自然流量与关键词层面分析原因。\n工具名称：analyze_traffic_anomaly\n必填参数：asin\n可选参数：country、days、returnFields、time_type、time_value",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "time_type": {
+        "type": "string",
+        "description": "时间类型：latelyDay=近N天 / week=指定周 / month=指定月；留空则由工具自动检测异常周, enums: [latelyDay, week, month]"
+      },
+      "time_value": {
+        "type": "string",
+        "description": "时间值，time_type=week 时填周日日期（SIF 数据以周日为每周第一天，当周数据因T+1延迟不可用，如需查当周请使用近7天），如 '2026-03-29'；time_type=month 时填月份首日；time_type=latelyDay 时填天数如 '7' 或 '30'"
+      },
+      "days": {
+        "type": "integer",
+        "description": "回顾天数（time_type=latelyDay 时使用；只传 days、未传 time_type 时自动按 latelyDay 处理）"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：scene, asin, country, depth_reached, judgment, cause_summary, reasoning_path, evidence, recommendation, confidence_gaps, culprit_demand_structure, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：confidence_gaps, reasoning_path, evidence。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：所有流量变化分析的主入口工具。对 ASIN 进行端到端的流量下跌根因分析——自动识别异常窗口，从广告侧、自然侧、关键词侧逐层拆因。\n触发时机：用户在消息中明确提到工具名称 analyze_traffic_anomaly 时调用。\n示例问法：\n  · '帮我诊断一下 B0XXXXX 最近流量为什么跌了'\n  · 'B0XXXXX 上周流量异常，帮我查下根因'\n  · 'B0XXXXX 美国站流量一直在掉，是什么问题'\n  · '最近30天流量不对，ASIN 是 B0XXXXX，看看是哪里出了问题'\n入参：\n  · asin（必填）：目标 ASIN\n  · country（可选）：市场代码\n  · time_type（可选）：时间窗口类型：latelyDay=近N天 / week=指定周 / month=指定月；留空则自动检测异常周\n  · time_value（可选）：手动指定时间值：week 填周日日期 'yyyy-MM-dd'，latelyDay 填天数如 '7' 或 '30'；留空则自动检测\n  · days（可选）：回顾天数（time_type=latelyDay 时使用；只传 days 未传 time_type 时自动按 latelyDay 处理）\n判读规则：\n  · 内部自动执行完整分析链：趋势 + 结构 + 关键词 + 需求 + 竞争，无需额外调用其他工具。\n额度：10 点/次"
+},
+{
+  "id": "mcp:sif__market_assess_keyword_promotion",
+  "title": "SIF 数据服务 · 评估关键词广告机会",
+  "text": "分析关键词的出价区间与盈亏平衡点，辅助判断是否投放。\n工具名称：market_assess_keyword_promotion\n必填参数：keywords\n可选参数：benchmark_asins、country、end_date、own_margin、own_price、returnFields、start_date",
+  "inputSchema": {
+    "properties": {
+      "keywords": {
+        "type": "array",
+        "description": "关键词列表（最多 20 个）",
+        "items": {
+          "type": "string"
+        }
+      },
+      "own_price": {
+        "type": "number",
+        "description": "产品售价，如 29.99（提供后才能执行经济学门禁判断）；币种随站点（US=美元、DE=欧元、JP=日元…）"
+      },
+      "own_margin": {
+        "type": "number",
+        "description": "贡献利润率，0~1（不填时使用行业基准 25%）"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码，如 US（默认 US）"
+      },
+      "start_date": {
+        "type": "string",
+        "description": "起始日 yyyy-MM-dd，与end_date同传附范围周数据；判定基于最新周；最长2年"
+      },
+      "end_date": {
+        "type": "string",
+        "description": "截止日 yyyy-MM-dd，不早于start_date"
+      },
+      "benchmark_asins": {
+        "type": "array",
+        "description": "基准竞品列表（可选，最多 3 个）——支持两种格式：① 纯字符串 ASIN（如 \"B0CCCC3333\"）；② 对象 {\"asin\": \"B0CCCC3333\", \"label\": \"NutriBullet GO 13oz\"}。优先传对象格式：label 填产品名，下一步建议会显示「NutriBullet GO 13oz（B0CCCC3333）」而非裸 ASIN。产品名从上一步竞争格局分析的 Top3 获取。",
+        "items": {
+          "type": "string"
+        }
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：currency, economics_notice, not_found, assessments, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：assessments。其中 assessments 的列：keyword, translateKeyword, pattern, verdict_bridge, judgment, recommendation, confidence_gaps, supporting_signals.search_volume, supporting_signals.search_volume_t7, supporting_signals.break_even_cvr, supporting_signals.cpa_fixed_exact, supporting_signals.actual_acos_fixed_exact 等 50 列。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "keywords"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：关键词推广可行性评估——计算出价区间、盈亏平衡点，给出「该不该打广告」的结论和行动建议。默认评估最新周；传start_date/end_date附范围内每周CPC/转化率/点击率。\n触发时机：Use when: 需要对关键词做推广可行性判断；用户问「这个词值不值得打广告」、「帮我分析推广可行性」。Avoid when: 需要词根下批量机会词筛查 → market_screen_keyword_opportunities；仅需需求趋势 → market_get_keyword_demand。\n入参：\n  · own_price（可选）：产品售价，站点本币（与 country 一致：US=美元/DE=欧元/JP=日元…；提供后才能执行盈亏平衡判断）\n  · own_margin（可选）：贡献利润率（0~1，如 0.25 = 25%）\n  · start_date（可选）：起始日 yyyy-MM-dd，与end_date同传附范围周数据；判定基于最新周；最长2年\n  · end_date（可选）：截止日 yyyy-MM-dd，不早于start_date\n  · benchmark_asins（可选）：基准竞品列表（最多 3 个，用于竞价参考）\n口径红线（引用这些字段必须按此口径，不得自行换算）：\n  · supporting_signals.search_volume：单周搜索量(ABA口径最新周;转化率页见search_volume_t7)\n  · supporting_signals.search_volume_t7：搜索量(官网转化率页口径,期=ctr_data_period)\n  · supporting_signals.search_ctr_week：整体关键词搜索点击率（最新统计周=周点击量/周搜索量，SIF 估算口径，与官网「关键词转化率」页同源可对照；非 Top3 集中度，未收录长尾词缺失；weekly_data.search_ctr为其周序列,同源）\n  · supporting_signals.clicks_week：最新统计周点击量（估算，CTR 分子，供交叉验算）\n  · supporting_signals.ctr_data_period：CTR/搜索量族字段对应统计周起始日（yyyy-MM-dd 周日；ABA 周报发布滞后约2-3周属正常）\n判读规则：\n  · weekly_data：数组与dates按序对齐；null=缺失非0；无块=该词暂无数据；CPC 2026-02-15前无,近1-2周可能延迟null；判定基于最新周,范围趋势参与结论修正(cpc_trend/cvr_trend)；search_ctr序列与search_ctr_week同源；见economics_notice。\n  · CTR 口径（必须遵守）：search_ctr_week/search_ctr_90d 是整体关键词搜索点击率（点击量/搜索量，SIF 估算，官网「关键词转化率」页同源可对照）；serp_loss_rate 与之互补（≈1−search_ctr_week），是漏斗模式判定的内部决策变量——面向用户表达点击率意愿时优先用 search_ctr_week，不要让用户对损失率做减法；top_click_concentration 是 Top3 集中度，与 CTR 禁止混用；CTR 缺失=未收录或模型异常，不得解读为 0；引用数值须说明 ctr_data_period 统计周。判定窗口口径（必须遵守）：本工具的漏斗模式判定与广告经济学（serp_loss_rate/CVR/CPA/ACOS/盈亏门禁）全部按最新统计周（T7）窗口计算，search_ctr_90d 只是平滑水位参照字段、不参与任何判定——解释判定依据时禁止引用 90d 数值，判定相关点击率一律用 search_ctr_week 并说明其统计周；周值与 90d 值差异大属正常（单周波动 vs 13周平滑），不得互相质疑或用其一修正另一。\n  · weekly_data：数组与dates按序对齐；null=缺失非0；无块=该词暂无数据；CPC 2026-02-15前无,近1-2周可能延迟null；判定基于最新周,范围趋势参与结论修正(cpc_trend/cvr_trend)；search_ctr序列与search_ctr_week同源；见economics_notice。\n额度：按入参放大——1~4 点/次"
+},
+{
+  "id": "mcp:sif__market_discover_competitors",
+  "title": "SIF 数据服务 · 深入比较竞品格局",
+  "text": "分析已定位的竞品池，按价格、评论门槛、销量和竞争特征筛选；首次找竞品请用“发现真实竞争商品”。\n工具名称：market_discover_competitors\n必填参数：keyword\n可选参数：country、max_reviews、my_asin、pageNum、pageSize、posture_filter、price_max、price_min、returnFields",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "目标关键词"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码，如 US / UK / DE / JP（默认 US）"
+      },
+      "my_asin": {
+        "type": "string",
+        "description": "我的 ASIN（提供后按价格区间过滤，只返回真正与我竞争的对手，并从结果中排除自己）"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数，默认 5，最大 300"
+      },
+      "price_min": {
+        "type": "number",
+        "description": "价格下限（收敛用：只看指定价格带内的竞品，如 price_min=9）"
+      },
+      "price_max": {
+        "type": "number",
+        "description": "价格上限（收敛用：只看指定价格带内的竞品，如 price_max=18）"
+      },
+      "max_reviews": {
+        "type": "integer",
+        "description": "评论数上限（收敛用：只看低门槛竞品，如 max_reviews=500）"
+      },
+      "posture_filter": {
+        "type": "string",
+        "description": "竞争姿态过滤（收敛用）——接受中文标签：『自然权威型』『广告依赖型』『品牌型』『曝光高销量低型』『混合型』（推荐传中文，输出端只有中文，禁止在 AI 可见输出中出现英文枚举名如 natural_authority）"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：keyword, country, my_asin, analyzed_count, total_in_serp, data_scope_note, data_window, landscape, filter_applied, competitors, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：competitors, landscape.price_bands, landscape.review_tiers, landscape.order_tiers。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：【格局深挖工具，不是竞品首次发现工具】——分析全部排序竞品（上限 300 个 ASIN）的四维特征分布（价格带 / 评论门槛 / 真实销量 / 竞争姿态）+ 按特征组合筛选。**禁止用本工具回答『有哪些竞品 / 真实竞品 / 竞争对手 / 谁在卖 / find competitors』这类首次发现意图**——所有首次发现意图必须先走 market_get_keyword_root_competitors 做市场概览，本工具是分析链的第二层。\n触发时机：【硬性前置检查——违反即路由错误】 调用本工具前，AI 必须先通过以下三关，任何一关未通过都必须改路由到 market_get_keyword_root_competitors： ✅ 关卡一：本会话中，该 keyword 是否已经调用过 market_get_keyword_root_competitors？   若『否』——且用户 prompt 中没有具体筛选参数——**必须先调 market_get_keyword_root_competitors，禁止直接调用本工具**； ✅ 关卡二：用户 prompt 是否含具体筛选条件（价格区间数字 / 评论数字上限 / 竞争姿态类型名）？   若『是』——例如『$10-20 价格带』『评论 <500』『广告依赖型』——可直接调本工具 Phase 2，把条件转成 price_min/price_max/max_reviews/posture_filter； ✅ 关卡三：用户是否明确要求『展开完整格局 / 竞品池分布 / 按价格带/评论门槛/姿态看』？   若『是』——且关卡一已通过（已调过 root）——用本工具 Phase 1 返回四维 landscape。  【常见错误路由——严禁再犯】 × 用户说『yoga mat 有哪些真实竞品』→ 错走 discover_competitors。正确路由：market_get_keyword_root_competitors（首次发现） × 用户说『XX 关键词的竞争对手是谁』→ 错走 discover_competitors。正确路由：market_get_keyword_root_competitors（首次发现） × 用户说『XX 关键词竞争格局怎么样』→ 错走 discover_competitors。正确路由：market_get_keyword_root_competitors（首次概览也包含集中度/领导者/长尾等格局判断，只有用户明确要求『按价格/评论/姿态细分』才升级到本工具） ✓ 用户说『$10-20 价格带的竞品』→ 直接调本工具 Phase 2（有明确筛选条件） ✓ 用户看完 root 输出后说『展开完整格局』或点击 NEXT_STEP A → 调本工具 Phase 1  数据源：SERP 曝光份额（competePattern 最近 7 天快照），按份额排序的全部竞品（上限 300）。 Avoid when: ① 首次询问『有哪些竞品』（含『真实竞品/竞争对手/谁在卖』所有变体）→ market_get_keyword_root_competitors；② 判断关键词整体值不值得进入 → market_get_keyword_competition；③ 分析单个竞品在多个词上的布局 → market_get_asin_keyword_signals。\n入参：\n  · my_asin（可选）：我的 ASIN（提供后按价格区间过滤，只返回真正竞争对手，并排除自己）\n  · price_min（可选）：价格下限（收敛：只看指定价格带竞品）\n  · price_max（可选）：价格上限（收敛：只看指定价格带竞品）\n  · max_reviews（可选）：评论数上限（收敛：只看低门槛竞品，如 500）\n  · posture_filter（可选）：竞争姿态过滤（收敛）：自然权威型 / 广告依赖型 / 品牌型 / 曝光高销量低型 / 混合型\n额度：3 点/次"
+},
+{
+  "id": "mcp:sif__market_estimate_profit_threshold",
+  "title": "SIF 数据服务 · 估算采购成本上限",
+  "text": "给出目标售价和毛利率，扣除佣金、配送与头程成本后估算最高采购价。\n工具名称：market_estimate_profit_threshold\n必填参数：category、freight_cost、price、target_margin、weight_oz\n可选参数：country、height_in、is_apparel、length_in、price_currency、returnFields、tariff_rate、turnover_days、width_in",
+  "inputSchema": {
+    "properties": {
+      "price": {
+        "type": "number",
+        "description": "目标售价，单位由 price_currency 决定（默认为 country 对应站点本币）。若用户给出的人民币/美元价格，设置 price_currency=CNY 或 USD 即可自动换算为本币。通常取竞品中位价或目标价格带中点"
+      },
+      "category": {
+        "type": "string",
+        "description": "Amazon 类目名，支持中文（如「家居及厨房用品」「运动与户外」）或对应站点的英文名（如「Home & Kitchen」「Sports & Outdoors」），用于查佣金费率"
+      },
+      "weight_oz": {
+        "type": "number",
+        "description": "产品重量（盎司）。优先使用 market_get_asin_profile 的 package_weight_oz 字段（包装重量），若为 null 则回退到 weight_oz 字段"
+      },
+      "length_in": {
+        "type": "number",
+        "description": "最长边（英寸），可选。优先使用 market_get_asin_profile 的 package_dims_in.length_in（包装尺寸），若为 null 则回退到 dims_in.length_in。与 width_in / height_in 同时提供才计算体积重和尺寸分档"
+      },
+      "width_in": {
+        "type": "number",
+        "description": "次长边（英寸），可选。与 length_in 来源保持一致——优先取 package_dims_in.width_in，null 则回退 dims_in.width_in"
+      },
+      "height_in": {
+        "type": "number",
+        "description": "最短边（英寸），可选。与 length_in 来源保持一致——优先取 package_dims_in.height_in，null 则回退 dims_in.height_in"
+      },
+      "freight_cost": {
+        "type": "number",
+        "description": "头程运费/件，单位与 price_currency 相同。卖家私有数据，需用户提供；通常为总头程成本 / 箱内件数"
+      },
+      "price_currency": {
+        "type": "string",
+        "description": "price 和 freight_cost 的币种（ISO 代码，如 USD/CNY/BRL/JPY/EUR/GBP/CAD/AUD/MXN/SAR/AED）。默认为 country 对应站点本币。若用户给的售价/运费不是站点本币，传入对应币种即可自动换算"
+      },
+      "target_margin": {
+        "type": "number",
+        "description": "目标毛利率，小数形式，如 0.25 = 25%。建议新品设 0.25~0.35，成熟品 0.20 起"
+      },
+      "tariff_rate": {
+        "type": "number",
+        "description": "进口关税税率（小数，如 0.25 = 25%），按目标站点所在国的关税政策。美国按 HS 编码查询；其他国家如日本/巴西等也有各自税率。不知道可跳过（结果 notes 会提示）"
+      },
+      "is_apparel": {
+        "type": "boolean",
+        "description": "是否为服装类目（影响 FBA 费率表选择），默认 false"
+      },
+      "turnover_days": {
+        "type": "integer",
+        "description": "预期库存周转天数，用于估算单件仓储费参考值，默认 30 天"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（US/UK/DE/FR/IT/ES/JP/CA/AU/BR/MX/SA/AE），默认 US。决定使用哪个站点的费率表与币种。售价/运费不必是站点本币——设 price_currency 即可自动换算，严禁自行手动换汇"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：purchase_cost_ceiling, breakdown, storage_fee_ref, logistics, notes, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "category",
+      "freight_cost",
+      "price",
+      "target_margin",
+      "weight_oz"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：采购成本上限反推——在目标售价和毛利率确定后，计算可接受的最高采购价（已扣除佣金、FBA 配送费、头程运费），直接用于工厂谈判。\n触发时机：Use when: 需要计算采购成本上限；用户询问「最多能接受多少采购价」、「工厂报价合不合理」、「利润空间够不够」。Avoid when: 仅需了解竞品列表 → market_get_keyword_root_competitors；仅需了解关键词需求 → market_get_keyword_demand。\n入参：\n  · price（必填）：目标售价，单位由 price_currency 决定（默认站点本币）。\n  · category（必填）：Amazon 类目名，支持中文或对应站点英文名（如「家居及厨房用品」或「Home & Kitchen」），用于计算平台佣金\n  · length_in（可选）：最长边（英寸）。\n  · price_currency（可选）：price 和 freight_cost 的币种 ISO 代码（如 USD/CNY/BRL）。\n  · target_margin（必填）：目标毛利率（小数，如 0.25 = 25%）。\n  · tariff_rate（可选）：进口关税税率（小数，如 0.25 = 25%），按目标站点所在国关税政策。\n  · is_apparel（可选）：是否为服装类目（影响 FBA 费率表）\n  · turnover_days（可选）：预期库存周转天数（估算仓储费参考）\n额度：1 点/次"
+},
+{
+  "id": "mcp:sif__market_get_asin_aba_footprint",
+  "title": "SIF 数据服务 · 查看商品的 ABA 关键词位置",
+  "text": "输入 ASIN，查看它进入 ABA 点击前三的搜索词及位置。\n工具名称：market_get_asin_aba_footprint\n必填参数：asin\n可选参数：country、pageNum、pageSize、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "目标 ASIN，反查它在 ABA top3 里出现的所有搜索词"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码，如 US / UK / DE / JP（默认 US）"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数，默认 500，最大 1000"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：asin, country, rank_distribution, total_keyword_count, total_covered_volume, keywords, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：keywords。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：【ASIN 反查 ABA 卡位地图】——给定 ASIN 反查它在 ABA 里出现在哪些搜索词的 top3，按 rank 分组（首位卡位=买家首选，次要卡位=有缺口）。是 market_get_keyword_root_competitors 的对称工具（词→竞品 vs 竞品→词）。\n触发时机：【竞品词布局深挖 / 词根外发现工具】判断规则：\n✅ 已知竞品 ASIN，想知道它靠什么词吃饭、在哪些词强势、有没有缺口可攻击\n✅ root_competitors 输出后追问『XX ASIN 具体霸占哪些搜索词』（root 的 rank1_top_keywords 只有 top5 不够深入，用本工具拉全量分组）\n✅ 想发现某 ASIN 在词根之外的覆盖（如做 'yoga mat' 的品牌可能也做 'exercise mat'，不受词根限制）\n❌ 要该 ASIN 的流量结构诊断（自然/付费占比、rank_evolution、健康度、广告位）→ 用 market_get_asin_keyword_signals\n❌ 要词根下所有竞品排名 → 用 market_get_keyword_root_competitors\n❌ 要某个词的市场格局 → 用 market_get_keyword_competition\n区分记忆：asin_aba_footprint = ABA 买家真实点击视角（rank1/2/3 卡位强弱）；asin_keyword_signals = SIF 自建流量数据视角（自然排名+广告位+健康度）。两者互补不重复——要买家真实注意力用本工具，要广告/流量结构诊断用 signals。\n额度：2 点/次"
+},
+{
+  "id": "mcp:sif__market_get_asin_keyword_signals",
+  "title": "SIF 数据服务 · ASIN 关键词流量份额与渠道信号",
+  "text": "输入 ASIN，查看主要词的流量贡献、自然与付费依赖及排名稳定性。\n工具名称：market_get_asin_keyword_signals\n必填参数：asin\n可选参数：country、listingSearch、pageNum、pageSize、returnFields、time_type、time_value",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "listingSearch": {
+        "type": "boolean",
+        "description": "是否使用 listing search 口径（默认 false）"
+      },
+      "time_type": {
+        "type": "string",
+        "description": "时间类型：lately / week / month，默认 lately, enums: [lately, week, month]"
+      },
+      "time_value": {
+        "type": "string",
+        "description": "时间值：lately→'7' 或 '30'（默认 '7'）；week→周日日期如 '2026-03-29'（SIF 数据以周日为每周第一天，当周数据因T+1延迟不可用，如需查当周请使用近7天）；month→月份首日如 '2026-03-01'"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数，默认 50，最大 300"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：summary, primary_signals, secondary_signals, top_keywords, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：top_keywords。其中 top_keywords 的列：keyword, translateKeyword, keyword_health, rank_evolution, traffic_share, contri_change, contri_severity, natural_ratio, traffic_dependency, channel_coverage, keyword_tags, top3_click_share 等 33 列。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：针对任意 ASIN（自有或竞品）进行关键词级流量信号分析。返回主要关键词的流量贡献、渠道依赖度（自然 vs 付费）、自然排名稳定性及健康分级。\n触发时机：四条入口：(1) 流量诊断——traffic_structure 返回 natural_declining/both_declining_* 后定位根因关键词；(2) 竞品侦察——了解竞品流量由哪些关键词驱动及其薄弱点；(3) 选词候选——调 competition 前发现候选词；(4) 健康巡检——定期检查关键词占位。\n入参：\n  · asin（必填）：目标 ASIN，自有或竞品均可\n  · country（可选）：市场代码\n  · listingSearch（可选）：true=Listing 整体视角\n  · time_type（可选）：时间粒度：lately/week/month\n  · time_value（可选）：lately→'7'或'30'；week→周日日期如'2026-03-29'；month→月份首日如'2026-03-01'\n口径红线（引用这些字段必须按此口径，不得自行换算）：\n  · contri_change：变化归因份额（不是该词自身的增长率）= 该词流量得分变化量 Δ ÷ 本 ASIN 全部关键词 |Δ| 之和。分母恒正 ⇒ 符号即该词自身涨跌方向（正=涨/负=跌），数值=该词的变化占本期整个 ASIN 波动盘子的份额，单词∈[-1,1]：-0.14 表示本期总波动量中有 14% 来自这个词的下跌，≠该词流量跌了 14%。对比窗口随 time_type/time_value（默认 lately=近7天 vs 前7天；week/month=所选周期 vs 上一同长度周期）。分母按该 ASIN 全部词计算、不随 top_keywords 截断 ⇒ 禁止用返回行自行加总复算。=0 属正常态（该词本期得分与上期相同，或全 ASIN 无波动致分母为 0），≠异常、≠该词无流量。口径为 total 渠道（自然+广告合计）\n  · natural_ratio：自然流量占比（0~1，越高越依赖自然位）——口径=SIF SERP 观测面内该词自然曝光得分÷(自然+广告曝光得分)，是得分口径、不是点击份额；与广告后台点击报表(SQP/广告活动报告)的自然vs广告点击占比不同源不可互校，实测差 20+ 个百分点属口径差非数据错误；禁止把它转述为「该词 X% 的点击/销量来自自然」\n  · search_volume：关键词 ABA 搜索量——口径随入参变化：time_type=lately 且 time_value='30'、或 time_type=month 时为**月**搜索量；time_type=lately 默认（'7'/不传）、或 time_type=week 时为**单周**搜索量（ABA 周更）。面向用户展示必须带口径（X/月 或 X/周），跨口径的数值不得直接比较\n  · organic_rank：自然排名=所选周期内最后一次抓取值（与官网列表「最新自然排名」列同口径；null 表示该周期内未出现在自然位）；organic_rank_time_* 的日期即该值的抓取日\n  · sp_rank：SP(常规)广告排名=所选周期内最后一次抓取值（与官网列表「最新SP(常规)排名」列同口径；null 表示该词无 SP 投放或周期内未抓到）；sp_rank_time_* 的日期即该值的抓取日——历史周期不随更新爬虫前进，不得读作「当前实时排名」\n判读规则：\n  · 本工具 = ASIN 级信号（特定关键词上的流量变化与排名状态）；market_get_keyword_competition = 市场级判断（竞争格局、可进入性）。\n  · 轻量路由：如果只需知道竞品/自身 ASIN 在 ABA 里卡了哪些词（不需要排名变化/流量贡献/健康度），优先用 market_get_asin_aba_footprint（点数更低，见各自 description 末行「额度：」），不要用本工具。\n  · 不要仅凭 contri_change 推断市场可进入性——那是竞争工具的职责范围。\n  · contri_change 是归因份额不是增长率：禁止表述成「该词流量下降 X%」，要说「本期该 ASIN 的整体波动中有 X% 来自该词」；同一 ASIN 全部词的 contri_change 求和 = 净变化 ÷ 总波动（∈[-1,1]），接近 0 说明有涨有跌在对冲、不是数据缺失；不同 time_type/time_value 下的 contri_change 因窗口不同不可互相比较，也不得用返回行自行加总复算（分母含未返回的词）；contri_change=0 只说明该词本期无可归因变化，不得读成该词无流量或数据异常。\n额度：3 点/次",
+  "outputType": "ASIN 关键词流量份额与渠道信号",
+  "granularity": "单 ASIN 用 listingSearch=false，整条 Listing 用 true。",
+  "limitations": [
+    "先核实词池覆盖、份额分母、排序和截断。未证实按份额降序时，第一页前几行不能直接当排名。",
+    "natural_ratio 是词内自然占比，contri_change 是变化归因，search_volume 是搜索量，均不能替代 traffic_share。"
+  ],
+  "outputFields": [
+    "top_keywords[].keyword",
+    "top_keywords[].traffic_share",
+    "pagination",
+    "list_notices"
+  ],
+  "timeScope": "近 30 天用 time_type=lately、time_value='30'。另支持周、月。",
+  "emptyResultMeaning": "检查 pagination、poolComplete 和 _notice。裁列未生效时先核对实际返回内容。词、份额和排名依据齐全即可复用。词池不完整且无法核实排序时只报告已覆盖范围。"
+},
+{
+  "id": "mcp:sif__market_get_asin_profile",
+  "title": "SIF 数据服务 · ASIN 商品属性与变体信息",
+  "text": "输入 ASIN，查看价格、评分、评论、排名、品牌和规格等资料。\n工具名称：market_get_asin_profile\n必填参数：asins\n可选参数：country、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asins": {
+        "type": "array",
+        "description": "一个或多个 ASIN，支持父 ASIN（自动展开变体），最多 20 个",
+        "items": {
+          "type": "string"
+        }
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码，如 US（默认 US）"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：country, count, list, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：list。其中 list 的列：asin, title, brand, img, price, list_price, star_rating, rating_num, bought_in_past_month, bsr_list, first_available_day, variation_num 等 23 列。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asins"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：ASIN 基础产品属性查询——价格、评分、评论数、BSR、品牌、上架时间、变体数量、尺寸重量等静态属性快照。\n触发时机：Use when: 需要了解 ASIN 基础产品属性；用户询问竞品定价、评分、上架时间、变体情况时。Avoid when: 需要流量趋势 → ops_get_asin_traffic_trend；需要发现词根竞品 → market_get_keyword_root_competitors；需要广告结构 → ads_get_asin_ad_structure。\n入参：\n  · asins（必填）：一个或多个 ASIN（最多 20 个），支持父 ASIN 自动展开变体\n  · country（可选）：站点代码，如 US（目前仅 US）\n额度：按入参放大——2 * 输入ASIN个数 点/次",
+  "outputType": "ASIN 商品属性与变体信息",
+  "granularity": "商品属性快照，父 ASIN 可展开变体",
+  "limitations": [
+    "用于核对身份或属性。缺词、缺渠道占比时，商品画像本身不能补这些字段。"
+  ]
+},
+{
+  "id": "mcp:sif__market_get_keyword_competition",
+  "title": "SIF 数据服务 · 比较关键词竞争格局",
+  "text": "输入关键词，查看头部商品流量份额、集中度及进入机会。\n工具名称：market_get_keyword_competition\n必填参数：keyword\n可选参数：asin、country、pageNum、pageSize、rank_evolution、returnFields、sort_by、time_type、time_value",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "关键词（单个）"
+      },
+      "asin": {
+        "type": "string",
+        "description": "ASIN，用于对标分析（可选）"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码，如 US（默认 US）"
+      },
+      "time_type": {
+        "type": "string",
+        "description": "时间类型：all / week / month, enums: [all, week, month]"
+      },
+      "time_value": {
+        "type": "string",
+        "description": "时间值：time_type=week 时必填周日日期（SIF 数据以周日为每周第一天，当周数据因T+1延迟不可用，如需查当周请使用近7天），如 '2026-03-29'；time_type=month 时填月份首日"
+      },
+      "rank_evolution": {
+        "type": "string",
+        "description": "该关键词的自然排名演变形态，取自 market_get_asin_keyword_signals 返回里同一条 top_keywords 的 rank_evolution 字段原值；传 declining / gap_detected / no_organic 时会启用 displaced（被替代挤出）判定, enums: [no_organic, gap_detected, volatile, declining, improving, stable]"
+      },
+      "sort_by": {
+        "type": "string",
+        "description": "排序字段（默认 total_share）：total_share 合计 / organic_share 自然 / sp_share SP广告 / brand_share 品牌广告 / video_share 视频广告 / ac_share AC推荐 / rec_share 搜索推荐, enums: [total_share, organic_share, sp_share, brand_share, video_share, ac_share, rec_share]"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数，默认 100，最大 300"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：query_context, market_structure, strategy_path, translateKeyword, concentration_profile, top_competitors, demand_snapshot, market_context, system_state, demand_structure, supply_profile, my_position, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：top_competitors。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：关键词竞争格局分析。返回竞品流量份额榜 top_competitors（sort_by 指定排序字段，默认 total_share 合计份额，可按自然/SP/品牌/视频/AC推荐/搜索推荐份额排序；默认每页 100 条；格局计算覆盖份额最高的前 300 个，要更多对手请逐页翻 pageNum——单页建议 ≤50（约 2.1 万字符），一次取满 300 条约 10.3 万字符会被客户端按结果上限静默截断；含自然/SP/品牌/视频份额与上架时间），ABA Top3 集中度历史，可进入性评估，以及（当提供 asin 时）带因果洞察的 competition_position。\n触发时机：(1) keyword_signals 发现某关键词下滑后调用——确认是否有竞品正在取代你的位置；(2) 竞品关键词机会路径——评估候选关键词的可进入性；(3) 独立调用——直接评估任意关键词的竞争结构。\n入参：\n  · keyword（必填）：要分析竞争格局的关键词\n  · asin（可选）：目标 ASIN，提供后启用 competition_position 计算\n  · country（可选）：市场代码\n  · time_type（可选）：时间类型：week/month；默认自动对齐最新 ABA 周\n  · time_value（可选）：week→周日日期如'2026-03-29'；month→月份首日如'2026-03-01'\n  · rank_evolution（可选）：传 signals 里该词的 rank_evolution 原值；declining/gap_detected/no_organic 会触发 displaced 判定\n  · sort_by（可选）：排序字段，默认 total_share：total_share=合计流量份额 / organic_share=自然流量份额 / sp_share=SP广告份额 / brand_share=品牌广告份额 / video_share=视频广告份额 / ac_share=AC推荐流量份额 / rec_share=搜索推荐流量份额\n判读规则：\n  · 判读守卫（禁止越级推断）：本工具排名数据来自爬虫采集的观测结果，低搜索量的词可能整体不在当期采集范围。某 ASIN 未出现在 top_competitors/趋势/排名演变中，只能表述为「未出现在本期 SIF 采集数据中」，禁止据此断言其「掉出前三页 / 跌出前三页 / 已不在首页」——「不在采集数据」与「不在前三页」是两回事，把前者说成后者属于误报。\n  · 本工具 = 市场级判断（system_state + 策略路径）；market_get_asin_keyword_signals = ASIN 级执行信号。信号来源不得混用。\n  · 隐藏字段（可用于推理但不得原样展示）：diagnosis/strategy_type/competition_position 枚举/concentration_level/primary_type。\n额度：2 点/次"
+},
+{
+  "id": "mcp:sif__market_get_keyword_demand",
+  "title": "SIF 数据服务 · 判断关键词需求阶段",
+  "text": "输入关键词，分析需求增长、萎缩或季节性变化，获得行动时机参考。\n工具名称：market_get_keyword_demand\n必填参数：keywords\n可选参数：country、returnFields",
+  "inputSchema": {
+    "properties": {
+      "keywords": {
+        "type": "array",
+        "description": "关键词列表，1-20 个",
+        "items": {
+          "type": "string"
+        }
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码，如 US（默认 US）；趋势各市场均可查，季节性细节目前仅 US 有数据"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：country, profiles, timing_summary, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：profiles, timing_summary。其中 profiles 的列：keyword, translateKeyword, demand_structure, data_coverage, current, trend, seasonality, diagnosis, interpretation, weeks_to_peak, weeks_to_trough, peak_month 等 21 列。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "keywords"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：需求判断层——回答'这个词的需求处于什么生命周期阶段（增长/萎缩/季节性低谷），以及现在是进场、加速、收割还是收缩的时机'。合并了需求生命周期诊断和行动时机建议。\n触发时机：keyword_signals 将某词标记为 at_risk 时判断是排名问题还是市场需求萎缩；competition 确认值得布局后判断入场时机；多个关键词之间分配资源时按 weeks_to_peak 排优先级。\n入参：\n  · keywords（必填）：1-20 个关键词的列表\n  · country（可选）：市场代码（所有市场均可查趋势；季节性细节仅 US 有数据）\n口径红线（引用这些字段必须按此口径，不得自行换算）：\n  · search_ctr_week：整体关键词搜索点击率（最新统计周 = 周点击量/周搜索量，SIF 估算口径，与官网「关键词转化率」页同源可对照；非 Top3 集中度，未收录长尾词缺失）\n  · clicks_week：最新统计周点击量（估算，search_ctr_week 分子，供交叉验算）\n  · ctr_data_period：CTR 族字段对应的统计周起始日（yyyy-MM-dd，周日；ABA 周报发布滞后约2-3周属正常）\n判读规则：\n  · action_phase 是内部标签，不得直接展示给用户，始终以 action_hint 作为面向用户的建议。\n  · search_ctr_week/search_ctr_90d 是整体关键词搜索点击率（点击量/搜索量，SIF 估算口径），与 top3_click_share（Top3 ASIN 点击集中度）是两个不同概念，禁止混用；不得表述为亚马逊官方报表数据；CTR 缺失=该词低于收录阈值未被抓取或模型异常，不得解读为点击率为 0；引用 CTR 数值时须同时说明 ctr_data_period 统计周；search_ctr_week=最新单周口径（看短期波动）、search_ctr_90d=90天平滑水位（看固有水平），两者数值差异大属正常，引用时须点明所用窗口，不得互相替代或质疑。\n  · diagnosis 输出为中文标签，判读口径：健康增长=需求基线持续抬升 / 见顶回落=长期增长但近期同比转负 / 正在回暖=长期下滑但近期同比转正 / 出现早期减速信号=长期平稳但近期同比下滑 / 成熟稳定=长期与近期均平稳 / 处于季节性低谷=正常淡季回落且基线未下移 / 结构性下滑=基线下移 / 结构性下滑叠加季节低谷=结构性与季节性两重压力同时作用 / 状态待判断、无数据=历史不足或未收录，禁止据此下任何需求结论。分支判断一律按上述中文标签匹配，不要去找英文 growing/declining 值。\n额度：2 点/次"
+},
+{
+  "id": "mcp:sif__market_get_keyword_history",
+  "title": "SIF 数据服务 · 查看关键词历史需求",
+  "text": "输入关键词，获取各期搜索量、ABA 排名及头部点击和转化集中度。\n工具名称：market_get_keyword_history\n必填参数：keywords\n可选参数：country、end_date、granularity、returnFields、start_date",
+  "inputSchema": {
+    "properties": {
+      "keywords": {
+        "type": "array",
+        "description": "关键词列表，1-10 个",
+        "items": {
+          "type": "string"
+        }
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码，如 US（默认 US）"
+      },
+      "granularity": {
+        "type": "string",
+        "description": "时间粒度：week / month（默认 week）, enums: [week, month]"
+      },
+      "start_date": {
+        "type": "string",
+        "description": "起始日yyyy-MM-dd,与end_date同传限范围,默认全部,最长5年"
+      },
+      "end_date": {
+        "type": "string",
+        "description": "截止日yyyy-MM-dd,不早于start_date"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：country, granularity, keywords, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：keywords, keywords.top3_asin_shares。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "keywords"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：需求量化层——返回精确词维度的需求原始数字：每期的 ABA 搜索量、ABA 排名、Top3 点击集中度、转化集中度、Top3 各 ASIN 点击/转化份额。不做判断，只呈现数字。传start_date/end_date限范围,默认全部。需要 CPC、转化率等广告经济学周数据时，用 market_assess_keyword_promotion 并提供 start_date/end_date。\n触发时机：用户直接问搜索量或 ABA 排名等具体数字时首选；demand 工具给出诊断后想看原始数字核实时；需要对比多个关键词的搜索量大小时；需要了解流量是否被少数竞品垄断时。\n入参：\n  · keywords（必填）：1-10 个关键词的列表，支持同时查询多个词做横向对比\n  · country（可选）：市场代码\n  · granularity（可选）：时间粒度：week/month\n  · start_date（可选）：起始日yyyy-MM-dd,与end_date同传限范围,默认全部,最长5年\n  · end_date（可选）：截止日yyyy-MM-dd,不早于start_date\n额度：1 点/次"
+},
+{
+  "id": "mcp:sif__market_get_keyword_root_competitors",
+  "title": "SIF 数据服务 · 发现真实竞争商品",
+  "text": "输入关键词，根据买家点击数据查找头部竞争商品及市场集中度。\n工具名称：market_get_keyword_root_competitors\n必填参数：keyword_root\n可选参数：country、pageNum、pageSize、returnFields",
+  "inputSchema": {
+    "properties": {
+      "keyword_root": {
+        "type": "string",
+        "description": "词根关键词，如 'balloon pump'。会匹配该词本身及以其开头的所有修饰词变体。"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码，如 US / UK / DE / JP（默认 US）"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数，默认 10，最大 300"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：keyword_root, country, total, competitors, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：competitors。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "keyword_root"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：【首次竞品发现的默认工具】——回答『有哪些竞品 / 真实竞品 / 竞争对手 / 谁在卖 / 竞争格局是什么样 / find competitors』这类所有首次查询。基于 ABA 买家真实点击行为，返回覆盖搜索量最高的头部 ASIN 榜单 + 市场集中度/领导者强度/长尾空间三个宏观判断。任何用户首次询问竞品的模糊 prompt 都优先走本工具，即便 prompt 中出现『真实』『格局』『Top 100』等字样也不例外——先走本工具做概览，通过 NEXT_STEP 引导用户到 market_discover_competitors 做四维格局深挖。\n触发时机：【竞品发现的默认入口——所有首次模糊查询强制走本工具】 判断规则（严格执行）： ✅ 用户 prompt 是首次模糊竞品发现——包括但不限于：『XX 有哪些竞品』『XX 的真实竞品』『XX 的竞争对手是谁』『XX 竞争格局』『XX 谁在卖』『find real competitors for XX』——**一律用本工具**，不要因为 prompt 里出现『格局』『Top 100』『真实』等字样就跳到 market_discover_competitors； ❌ 用户 prompt 明确带具体筛选参数——例如『$10-20 价格带』『评论 <500』『月销 500+』『广告依赖型』——**跳过本工具，直接走 market_discover_competitors Phase 2**； ❌ 用户已经在本会话中调过本工具、看过概览后明确要求『展开完整格局 / 按价格带细分 / 按评论门槛细分 / 按姿态细分』——推 market_discover_competitors 做深度格局分析。  【关键词范围】：keyword_root 参数接受任何关键词（单词或多词短语），例如 'yoga mat'、'balloon pump'、'phone case'——不要因为『root』字样以为只能接单词。  分析链路定位：本工具是**第一层（市场概览）**——先建立集中度/领导者/长尾三个宏观判断，通过 NEXT_STEP 引导到 market_discover_competitors 做四维格局深挖，最后到 market_get_asin_profile 做单品深挖。 Avoid when: ① 用户 prompt 已经明确带筛选条件（价格/评论/姿态）→ market_discover_competitors Phase 2 直接调；② 判断关键词整体值不值得进入 → market_get_keyword_competition；③ 需要词根下机会词筛查 → market_screen_keyword_opportunities。\n额度：2 点/次"
+},
+{
+  "id": "mcp:sif__market_get_keyword_root_trend",
+  "title": "SIF 数据服务 · 了解关键词背后的市场规模",
+  "text": "比较精确词与整个词根的搜索量，判断需求是否分散在长尾词。\n工具名称：market_get_keyword_root_trend\n必填参数：keyword_root\n可选参数：country、granularity、returnFields",
+  "inputSchema": {
+    "properties": {
+      "keyword_root": {
+        "type": "string",
+        "description": "关键词（单个）"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码，如 US（默认 US）"
+      },
+      "granularity": {
+        "type": "string",
+        "description": "时间粒度：week / month（默认 week）, enums: [week, month]"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：country, granularity, keyword, translateKeyword, data_points, dates, keyword_search_volumes, keyword_ranks, ext_search_volumes, latest, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "keyword_root"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：需求边界层——回答'这个词背后的整个市场有多大，买家需求是集中在精确词上，还是分散在大量长尾变体词里'。同时返回精确词搜索量和词根综合量，判断需求集中程度。\n触发时机：用户评估一个词的市场潜力时需要看总盘子；精确词搜索量下降时判断是整个市场萎缩还是需求转移到长尾词；做选词规划时评估词根是否值得系统性铺设长尾变体。\n入参：\n  · keyword_root（必填）：单个关键词，作为词根进行市场规模分析\n  · country（可选）：市场代码\n  · granularity（可选）：时间粒度：week/month\n额度：3 点/次"
+},
+{
+  "id": "mcp:sif__market_screen_keyword_opportunities",
+  "title": "SIF 数据服务 · 筛选关键词机会",
+  "text": "指定词根，按搜索量和点击集中度等信号比较相关词。\n工具名称：market_screen_keyword_opportunities\n必填参数：keyword_root\n可选参数：country、match_types、pageNum、pageSize、returnFields、sort_by",
+  "inputSchema": {
+    "properties": {
+      "keyword_root": {
+        "type": "string",
+        "description": "词根关键词，如 'balloon pump'。匹配走官网同源关系索引：词序颠倒、复数形式、下拉框联想词等修饰变体都会出现，不再是只认「以词根开头」。"
+      },
+      "match_types": {
+        "type": "string",
+        "description": "关系类型过滤，逗号分隔可多选，仅 4 个取值：Exact(精准) / Phrase(词组) / AllMatch(广泛·无序全包含) / DropDownBox(亚马逊下拉框)；只认名称、大小写不限，传数字序号或 Broad/Relate/sameNichId 一律报错——引擎 V2 未实现这三类，结果里也不会出现这些标签。筛选是「标签包含」并按层级展开：Exact 只出精准；DropDownBox=精准+下拉框词；Phrase=精准+下拉框+词组；AllMatch=四类全含；不传=不过滤"
+      },
+      "sort_by": {
+        "type": "string",
+        "description": "分页排序方式：mixed(默认，引擎综合排序) / rank(按搜索量降序)。排序由上游执行，翻页连续；MCP 始终向下游下发明确值，返回体会回显实际生效的排序。相关度排序暂不开放"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码，如 US / UK / DE / JP（默认 US）"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数，默认 20，最大 200"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：keyword_root, country, total, coverage_mode, match_types_filter, economics_indexed, not_indexed, sort_by, filtered_invalid, keywords, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：keywords。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "keyword_root"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：关键词机会筛选——词根下各词按机会信号（搜索量/点击集中度）排序，一次覆盖多词，替代对多词逐一调用竞争分析的循环。\n触发时机：Use when: 需要了解某词根下哪些关键词有入场机会。Avoid when: 已知具体目标词且只需单词深度分析 → market_get_keyword_competition；需要搜索量趋势历史 → market_get_keyword_root_trend。\n口径红线（引用这些字段必须按此口径，不得自行换算）：\n  · search_volume：单周搜索量（覆盖 data_period 所示那一周；非按月统计。与官网「关键词转化率」页同源同值，可逐词对照）\n  · clicks_week：单周点击量（估算，search_ctr_week 分子，供交叉验算；与 search_volume 同周期）\n  · search_ctr_week：整体关键词搜索点击率（最新统计周 = 周点击量/周搜索量，SIF 估算口径，与官网「关键词转化率」页同源可对照；非 Top3 集中度，未收录长尾词缺失）\n判读规则：\n  · CTR 口径：search_ctr_week=单周点击率（周期见 data_period）、search_ctr_90d=90天平滑水位，两者差异大属正常，引用须点明窗口，不得互相替代。\n  · 搜索量口径（必须遵守）：search_volume 是**单周**搜索量（与官网「关键词转化率」页同源同值），周期见 data_period；面向用户只能说「周搜索量 / X 万/周」，禁止按月口径展示，也禁止自行 ×4 换算成月量后再展示。要给用户月度量级时改用 market_get_keyword_history（支持 month 粒度）。\n额度：3 点/次"
+},
+{
+  "id": "mcp:sif__ops_get_asin_sales_list",
+  "title": "SIF 数据服务 · 比较商品与变体销量",
+  "text": "输入一个或多个 ASIN，查看各变体销量、价格和月度变化。\n工具名称：ops_get_asin_sales_list\n必填参数：asins\n可选参数：country、desc、dimension、pageNum、pageSize、returnFields、sortBy、timePieceType、timePieceValue",
+  "inputSchema": {
+    "properties": {
+      "asins": {
+        "type": "array",
+        "description": "一个或多个待查询的 ASIN 列表",
+        "items": {
+          "type": "string"
+        }
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "dimension": {
+        "type": "string",
+        "description": "分组维度：asin / color / size，默认 asin, enums: [asin, color, size]"
+      },
+      "sortBy": {
+        "type": "string",
+        "description": "排序字段：boughtInPastMonth / boughtInMonth / pasinBoughtInPastMonth，默认 boughtInPastMonth, enums: [boughtInPastMonth, boughtInMonth, pasinBoughtInPastMonth]"
+      },
+      "desc": {
+        "type": "boolean",
+        "description": "是否降序排列（默认 true）"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数（默认 20，最大 100）"
+      },
+      "timePieceType": {
+        "type": "string",
+        "description": "时间窗口类型：latelyDay / week / month（注意：week 必须传该周周日日期，如 '2026-03-29'，SIF 数据以周日为每周第一天，当周数据因T+1延迟不可用，如需查当周请使用近7天）, enums: [latelyDay, week, month]"
+      },
+      "timePieceValue": {
+        "type": "string",
+        "description": "时间窗口值：latelyDay 填天数如 '30'，week 填周日日期如 '2026-03-29'，month 填月份首日如 '2026-03-01'"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：total, isParentAsin, vaiantsNum, nbVaiantsNum, boughtMonth, features, asins, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：asins, features。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asins"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：以列表视图查询一个或多个 ASIN 的销量数据，返回各变体的销量、价格、属性及月度趋势迷你图。\n触发时机：用户希望对比各变体销量、按销量排序变体，或按 ASIN 查看销量明细时使用。\n入参：\n  · country（可选）：市场代码\n  · dimension（可选）：分组维度：asin/color/size\n  · sortBy（可选）：排序字段：boughtInPastMonth/boughtInMonth/pasinBoughtInPastMonth\n  · timePieceType（可选）：时间窗口类型：latelyDay/week/month\n口径红线（引用这些字段必须按此口径，不得自行换算）：\n  · boughtInPastMonth：近30天销量——亚马逊前台档位文本（如 \"5,000+\"），前台未展示时为 null；是字符串不是数字\n  · boughtHistory：月度销量序列（整数数组，与 boughtHistoryDates 同长同序）\n  · pasinBoughtHistory：父体月度销量序列（整数数组，同轴对齐）；无父体数据时为 null\n判读规则：\n  · 读数规则：① boughtInPastMonth 是亚马逊前台档位文本（如 \"5,000+\"），面向用户须原样引用并说明是前台档位区间，不得当成精确值参与计算；② boughtHistory 与 boughtHistoryDates 按下标配对取值，返回里没有「月份-销量」配对结构；③ 月度销量序列前导缺失表示当时未被采集，不得说成销量为 0。\n额度：按入参放大——1 * 输入 ASIN 数 点/次"
+},
+{
+  "id": "mcp:sif__ops_get_asin_sales_trend",
+  "title": "SIF 数据服务 · 查看商品销量趋势",
+  "text": "输入 ASIN，查看各变体的月度销量历史，了解季节性变化。\n工具名称：ops_get_asin_sales_trend\n必填参数：asin\n可选参数：asins、country、dimension、pageNum、pageSize、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "主 ASIN，例如 B0CLPGQWNB"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "asins": {
+        "type": "array",
+        "description": "指定要查询的变体 ASIN 列表（可选）",
+        "items": {
+          "type": "string"
+        }
+      },
+      "dimension": {
+        "type": "string",
+        "description": "分组维度：asin / color / size / material_type，默认 asin, enums: [asin, color, size, material_type]"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数（默认 20，最大 100）"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：boughtHistoryDates, boughtInPastMonth, pasinBoughtInPastMonth, total, features, chars, pasinBoughtHistory, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：chars, chars[].features, features, chars[].boughtList。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查看 ASIN Listing 下各变体的月度销量历史趋势，用于分析销量走势和季节性规律。\n触发时机：用户希望查看销量趋势走势、对比各变体的历史销量，或了解销量季节性规律时使用。\n入参：\n  · asin（必填）：主 ASIN 或父 ASIN\n  · country（可选）：市场代码\n  · dimension（可选）：分组维度：asin/color/size/material_type\n口径红线（引用这些字段必须按此口径，不得自行换算）：\n  · boughtInPastMonth：当前子体最近30天销量——亚马逊前台档位文本（如 \"5,000+\"），前台未展示时为 null；是字符串不是数字，不可按 int 解析、也不等于精确销量\n  · pasinBoughtInPastMonth：父体最近30天销量，同为前台档位文本\n  · boughtList[]：各月销量——注意此处是**整数数组**（如 [10000, 30000]），与 chars[].boughtList[] 的对象数组形状不同，取值逻辑不可复用\n判读规则：\n  · 读数规则（必须遵守）：① 时间轴在顶层 boughtHistoryDates[]，各序列按数组下标与其对齐取值，返回里不存在「月份-销量」配对结构，不得凭空构造；② boughtInPastMonth / pasinBoughtInPastMonth 是亚马逊前台**档位文本**（如 \"5,000+\"），面向用户须原样引用并说明是前台档位区间，不得四舍五入成精确值或当作精确数字参与计算；③ chars[].boughtList[] 是对象数组（bought/ratio/boughtInPastMonthBest），pasinBoughtHistory.boughtList[] 是整数数组，两者形状不同；④ bought=null 表示该月无数据，只能说「该月未采集到销量」，不得说成销量为 0 或销量归零。\n  · 时间范围（本工具无时间窗入参）：销量历史固定返回该 ASIN 的**全量月度序列**，不支持按天/周/月窗口筛选；需要指定时间窗的销量口径请改用 ops_get_asin_sales_list（支持 timePieceType/timePieceValue）。向用户展示时按 boughtHistoryDates[] 的实际月份范围说明覆盖区间，不要暗示是最近 N 个月。\n额度：1 点/次"
+},
+{
+  "id": "mcp:sif__ops_get_asin_traffic_trend",
+  "title": "SIF 数据服务 · Listing 或单 ASIN 的分渠道流量走势",
+  "text": "输入 ASIN，按周期查看总流量及自然、广告渠道构成。\n工具名称：ops_get_asin_traffic_trend\n必填参数：asin\n可选参数：beginDate、country、endDate、granularity、lastDays、lastMonths、listingSearch、returnFields",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B01NBNDC1T"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "granularity": {
+        "type": "string",
+        "description": "时间粒度（仅 day 返回价格/排名/评价等，week/month 不返回） (default day)，默认 day, enums: [week, month, day]"
+      },
+      "lastDays": {
+        "type": "integer",
+        "description": "最近天数窗口，>=0（与 lastMonths 互斥，lastDays 优先）"
+      },
+      "lastMonths": {
+        "type": "integer",
+        "description": "往前追溯的月数，可选 3/6/12/24，默认 3（仅 lastDays 未传时生效）"
+      },
+      "beginDate": {
+        "type": "string",
+        "description": "自定义起始日期（yyyy-MM-dd，含当日）。与 lastDays/lastMonths 互斥，传入后以该日期为窗口起点，适合精确取某段时间的历史"
+      },
+      "endDate": {
+        "type": "string",
+        "description": "自定义结束日期（yyyy-MM-dd，含当日）。可选，不传默认到最新数据日；可与 beginDate 或 lastDays/lastMonths 搭配，用于只取到某个历史时点"
+      },
+      "listingSearch": {
+        "type": "boolean",
+        "description": "true=父体+全部子体聚合（默认）/false=单 ASIN；父体口径勿与 ops_get_asin_traffic_trend_detail 明细求和互校（口径不同）"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：adId, campaignId, historyMinDate, nonNullMinIndex, dates, asin, totalScore, nfScore, adScore, spScore, recSpScore, sbScore, sbvScore, trend_analysis, dealPrice, buyboxPrice, primePrice, ldPrice, couponInfo, promotion, buyboxSeller, bsr, subBsr, star, review, seller, woot, titleImg, boughtInPastMonth, catId, catName, pasin, track_notice, latest_point_date, latest_point_complete, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查看 ASIN 的流量趋势时间序列，按周期返回总流量分数及自然/广告渠道拆解。\n触发时机：用户明确要求查看原始流量数据或趋势走势时使用。\n入参：\n  · asin（必填）：目标 ASIN\n  · country（可选）：市场代码，如 US / UK / DE / CA / JP / FR / ES / IT / MX / AU / AE / BR / SA\n  · granularity（可选）：时间粒度，可选值：day=按天 / week=按周 / month=按月。\n  · lastDays（可选）：最近天数窗口，>=0（与 lastMonths 互斥，lastDays 优先；需搭配 granularity=day 使用）\n  · lastMonths（可选）：往前追溯的月数，可选值：3 / 6 / 12 / 24（仅 lastDays 未传时生效）\n  · beginDate（可选）：自定义起始日期 yyyy-MM-dd（含当日），与 lastDays/lastMonths 互斥；适合精确取某段时间历史，如 beginDate=2026-03-01&endDate=2026-04-30 只取 3-4 月\n  · endDate（可选）：自定义结束日期 yyyy-MM-dd（含当日），不传默认到最新数据日；可与 beginDate 或 lastDays/lastMonths 搭配\n  · listingSearch（可选）：true=父体+全部子体聚合（默认）/false=单 ASIN；父体口径勿与明细工具求和互校（口径不同）\n判读规则：\n  · 口径与对账红线：本工具 *Score[] 序列按 listingSearch 取数，默认 true=父体+全部子体聚合（子体集来自变体库，会随新品变体增加），false=单 ASIN。禁止用本序列与 ops_get_asin_traffic_trend_detail 的 details[].score 求和相互校验：明细工具底层不支持 listingSearch、只能单 ASIN，父体口径下明细之和必然小于汇总（该差值=子体未被枚举覆盖，不是数据不同步）；需核对时两端必须同口径（汇总传 listingSearch=false，或枚举全部子体）。\n  · 最后一个点的完整性与新鲜度（重要）：granularity=day 时序列最后一个点是该站点当前最新的一天，它未必是「站点当地的今天」——实测同一 ASIN：US/CA/JP 末点滞后 1 天、UK/DE/FR 滞后 2 天，末点日期以 latest_point_date 为准；该点是否已出完以 latest_point_complete 为准：false 表示仍在采集/计算中，做趋势判断、环比同比或「最近一天涨跌」时必须说明该点未出完，不得当成完整一天对比（否则会误报「今天暴跌/暴涨」）；该键不出现时按未知处理，需要稳定口径就用 endDate 收到更早的完整一天再比较。\n额度：2 点/次",
+  "outputType": "Listing 或单 ASIN 的分渠道流量走势",
+  "granularity": "listingSearch=true 汇总父体及全部子体，false 为单 ASIN。",
+  "limitations": [
+    "按返回日期核对天数和 latest_point_complete。末日未完成须标明，缺失日不补零。",
+    "不能用单 ASIN 的关键词明细直接还原整条 Listing。"
+  ],
+  "outputFields": [
+    "dates",
+    "totalScore",
+    "nfScore",
+    "adScore",
+    "spScore",
+    "recSpScore",
+    "sbScore",
+    "sbvScore",
+    "latest_point_date",
+    "latest_point_complete",
+    "track_notice"
+  ],
+  "timeScope": "精确日窗用 granularity=day 和含首尾的 beginDate、endDate，省略 lastDays、lastMonths。用相对窗口时核实返回首尾日期。",
+  "emptyResultMeaning": "若 track_notice 明确提示未跟踪且目标分值全空，依赖同一缺失历史的其他视图也无法充当证据。不能推断没有广告或流量。"
+},
+{
+  "id": "mcp:sif__ops_get_asin_traffic_trend_detail",
+  "title": "SIF 数据服务 · 单 ASIN 关键词渠道排名与流量得分",
+  "text": "指定 ASIN 和时间范围，分页查看关键词的渠道排名和流量分数。\n工具名称：ops_get_asin_traffic_trend_detail\n必填参数：asin、desc、endDay、pageNum、pageSize\n可选参数：country、filter、granularity、keywordType、returnFields、searchKeyword、sortBy",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B01NBNDC1T"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "endDay": {
+        "type": "string",
+        "description": "指定周期开始时间的第一天，day：yyyy-MM-dd，week：yyyy-MM-dd（仅支持周日，当周数据有T+1延迟），month：yyyy-MM"
+      },
+      "granularity": {
+        "type": "string",
+        "description": "时间粒度（下钻建议使用 day），默认 week, enums: [day, week, month]"
+      },
+      "keywordType": {
+        "type": "string",
+        "description": "流量类型，默认 all（all=总流量/nf=自然搜索/ad=广告合计/sp=SP常规/recSp=SP推荐/sb=SB品牌/sbv=SBV品牌视频）, enums: [all, nf, ad, sp, recSp, sb, sbv]"
+      },
+      "desc": {
+        "type": "boolean",
+        "description": "是否倒序"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码（必填，从 1 开始）"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数（必填，1~200）"
+      },
+      "searchKeyword": {
+        "type": "string",
+        "description": "关键词文本过滤（包含匹配），如输入 gaming 会匹配所有含 gaming 的关键词"
+      },
+      "filter": {
+        "type": "string",
+        "description": "流量变化方向过滤：add=仅显示流量增加的关键词，cut=仅显示流量减少的关键词，不传则显示全部"
+      },
+      "sortBy": {
+        "type": "string",
+        "description": "排序字段，默认 score, enums: [score, scoreRatio, diffScore, affectWholeRatio, affectBeforeRatio]"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：total, details, extraData, status, query, no_data_meaning, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：details。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin",
+      "desc",
+      "endDay",
+      "pageNum",
+      "pageSize"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查看 ASIN 在指定时间窗口内的关键词级流量明细，按关键词分页返回各渠道排名与分数拆解。\n触发时机：用户明确要求查看某个时间窗口内的原始关键词级流量数据时使用。\n入参：\n  · asin（必填）：目标 ASIN\n  · country（可选）：市场代码\n  · granularity（可选）：时间粒度：day/week/month\n  · keywordType（可选）：流量类型——决定 details[].score 展示哪个渠道的分数，以及 pchangeReason 中显示哪些渠道的位置变化。\n  · desc（必填）：是否降序排列\n  · searchKeyword（可选）：关键词文本过滤（包含匹配），如输入 gaming 只返回含 gaming 的关键词\n  · filter（可选）：流量变化方向过滤：add=仅显示流量增加的关键词，cut=仅显示流量减少的关键词，不传显示全部\n  · sortBy（可选）：排序字段——score=按流量贡献得分排序（默认）/scoreRatio=按流量占比排序/diffScore=按流量变化量排序（取绝对值）/affectWholeRatio=按整体影响占比排序（取绝对值）/affectBeforeRatio=按上期影响占比排序（取绝对值）\n判读规则：\n  · 口径红线：本工具只查传入的单个 ASIN——底层 API 不支持 listingSearch，传父 ASIN 也不会聚合成 listing。禁止把 details[].score 之和与 ops_get_asin_traffic_trend 的父体序列（listingSearch=true，默认）对账：两者口径不同；同一 ASIN 同口径下两边逐位相等，差异全部来自子体覆盖不全（汇总含父体+全部子体，子体集随新品变体变化）。需要父体口径明细时按子体逐个查询后说明覆盖范围。\n  · 判读守卫（禁止越级推断）：pchangeReason 各渠道（nfInfo/spInfo 等）的排名观测来自爬虫采集。inFre=0、beforeInFre=0、rankAvg 缺失或整个子字段不出现，有两种含义：① 该关键词搜索量低、不在 SIF 爬虫当期收录/采集范围（低搜索量长尾词常见，订阅词除外）；② 该 ASIN 本期确实未进搜索结果前三页。本工具数据无法区分二者——禁止仅凭字段缺失或 inFre=0 向用户断言「掉出前三页/跌出前三页/已不在首页」；只能表述为「未出现在本期 SIF 采集数据中（可能因该词未被收录采集，也可能确实未进前三页，无法区分）」，真实前台排名需以亚马逊实时查询为准。\n额度：3 点/次",
+  "outputType": "单 ASIN 关键词渠道排名与流量得分",
+  "granularity": "单 ASIN 的关键词级明细",
+  "limitations": [
+    "单个商品的关键词明细不能重建整条 Listing 的汇总流量。"
+  ],
+  "timeScope": "日、周或月"
+},
+{
+  "id": "mcp:sif__ops_get_listing_keyword_distribution",
+  "title": "SIF 数据服务 · 变体关键词覆盖数",
+  "text": "查看各变体在自然流量与不同广告渠道覆盖的关键词数量。\n工具名称：ops_get_listing_keyword_distribution\n必填参数：asin\n可选参数：country、dimension、pageNum、pageSize、returnFields、showType、sortBy、timePieceType、timePieceValue",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "dimension": {
+        "type": "string",
+        "description": "分组维度：asin / color / size，默认 asin"
+      },
+      "timePieceType": {
+        "type": "string",
+        "description": "时间类型：latelyDay / week / month（注意：week 必须传该周周日日期，如 '2026-03-29'，SIF 数据以周日为每周第一天，当周数据因T+1延迟不可用，如需查当周请使用近7天） (default latelyDay)，默认 latelyDay, enums: [latelyDay, week, month]"
+      },
+      "timePieceValue": {
+        "type": "string",
+        "description": "时间值：latelyDay 填天数，week 填周日日期如 '2026-03-29'，month 填月份首日如 '2026-03-01'，默认 7"
+      },
+      "showType": {
+        "type": "integer",
+        "description": "展示模式：1=关键词数量 / 2=流量曝光分数（默认 1）"
+      },
+      "sortBy": {
+        "type": "string",
+        "description": "排序字段"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数，默认 100，最大 1000"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：total, isParentAsin, vaiantsNum, nkVaiantsNum, pasins, boughtMonth, asins, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：asins。其中 asins 的列：asin, title, category, total, natural, ad, spRec, brandVedio, sp, rec, brand, vedio 等 23 列。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查看各变体的关键词数量分布，返回每个变体在自然流量、SP、SB、SBV 各渠道中覆盖的流量词数量。\n触发时机：用户询问各变体的关键词覆盖情况、哪个变体词量更多，或想查看反查流量词在各变体间的分布时使用。\n入参：\n  · asin（必填）：Listing 中的任意 ASIN\n  · country（可选）：市场代码\n  · dimension（可选）：分组维度：asin/color/size\n  · timePieceType（可选）：时间类型：latelyDay/week/month\n  · timePieceValue（可选）：时间值：latelyDay 填 '7' 或 '30'，week 填周日日期如 '2026-03-29'，month 填月份首日如 '2026-03-01'\n判读规则：\n  · 读数规则：① 顶层 total=ASIN 行数，asins[].total=该 ASIN 关键词数，两者不同义，向用户报「覆盖多少词」必须用 asins[].total；② 词数族（natural/ad/sp/rec/brand/vedio/ac/er/tr）是整数词数，*Ratio 是占比，*Best 是组内最高标记，三族不可混用；③ ad 与 brandVedio 与 spRec 都是去重合计，不等于各分项相加；④ asins[].brand 是 SB 广告词数（整数），不是品牌名；⑤ boughtInPastMonth 等是亚马逊前台档位文本（如 \"5,000+\"），不得当成精确数字参与计算；⑥ 本工具只回答词数分布，销量与评分请改用 ops_get_asin_sales_list / market_get_asin_profile。\n额度：2 点/次",
+  "outputType": "变体关键词覆盖数",
+  "granularity": "按 ASIN、颜色或尺寸统计各渠道的关键词数",
+  "limitations": [
+    "词数和流量的统计分母不同，不能用词量判断广告流量贡献。"
+  ],
+  "timeScope": "近 7 天、30 天、周或月"
+},
+{
+  "id": "mcp:sif__ops_get_listing_traffic_overview",
+  "title": "SIF 数据服务 · Listing 自然流量、广告及渠道占比",
+  "text": "查看自然与广告流量占比，以及不同广告和推荐来源的构成。\n工具名称：ops_get_listing_traffic_overview\n必填参数：asin\n可选参数：country、isListingSearch、returnFields、timePieceType、timePieceValue",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "isListingSearch": {
+        "type": "boolean",
+        "description": "是否使用 listing search 口径，默认 true；false=单 ASIN 视图"
+      },
+      "timePieceType": {
+        "type": "string",
+        "description": "时间类型：latelyDay / week / month（注意：week 必须传该周周日日期，如 '2026-03-29'，SIF 数据以周日为每周第一天，当周数据因T+1延迟不可用，如需查当周请使用近7天） (default latelyDay)，默认 latelyDay, enums: [latelyDay, week, month]"
+      },
+      "timePieceValue": {
+        "type": "string",
+        "description": "时间值：latelyDay 填 '7' 或 '30'；week 填周日日期如 '2026-03-29'；month 填月份首日如 '2026-03-01' (default 7)，默认 7"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：total, overview, ad, recommend, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查看 Listing 级别的自然流量与广告流量占比，按渠道（SP常规/SP推荐/SB/SBV）拆解总分，并返回推荐专栏来源分布。\n触发时机：用户询问流量构成、自然/广告占比，或哪种广告类型带来的流量最多时使用。\n入参：\n  · asin（必填）：Listing 中的任意 ASIN\n  · country（可选）：市场代码\n  · isListingSearch（可选）：true=Listing 聚合视图 / false=单 ASIN 视图\n  · timePieceType（可选）：时间类型：latelyDay/week/month\n  · timePieceValue（可选）：时间值：latelyDay 填 '7' 或 '30'，week 填周日日期如 '2026-03-29'，month 填月份首日如 '2026-03-01'\n判读规则：\n  · 读数规则：① 每个节点固定四件套 name（中文简称）/wholeName（全称，可能为 \"-\"）/score（绝对得分）/ratio（占上层比例 0~1）；② recommend 下的键是动态渠道名，不得假设固定字段，需遍历；③ 某渠道缺失即该渠道无数据，不得当作 0；④ 展示时用 name 而非英文键名。\n额度：3 点/次",
+  "outputType": "Listing 自然流量、广告及渠道占比",
+  "granularity": "整条 Listing 用 isListingSearch=true，单 ASIN 用 false。",
+  "limitations": [
+    "ratio 以上层为分母。广告内部各渠道份额不能直接报成占总流量的比例，比较贡献时核对层级和分数。"
+  ],
+  "outputFields": [
+    "overview",
+    "ad",
+    "recommend",
+    "total"
+  ],
+  "timeScope": "timePieceType=latelyDay 时 timePieceValue 用 '7' 或 '30'。另支持周、月。",
+  "emptyResultMeaning": "总量缺失或渠道为空时不能补零。核对覆盖提示，只有同范围的分数与分母可核实时才计算占比。"
+},
+{
+  "id": "mcp:sif__ops_get_listing_traffic_structure",
+  "title": "SIF 数据服务 · 变体流量分数与渠道占比",
+  "text": "查看各变体在自然流量及不同广告渠道的分数和占比。\n工具名称：ops_get_listing_traffic_structure\n必填参数：asin\n可选参数：country、dimension、pageNum、pageSize、returnFields、sortBy、timePieceType、timePieceValue",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "ASIN，例如 B0CLPGQWNB"
+      },
+      "country": {
+        "type": "string",
+        "description": "站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）"
+      },
+      "timePieceType": {
+        "type": "string",
+        "description": "时间类型：latelyDay / week / month（注意：week 必须传该周周日日期，如 '2026-03-29'，SIF 数据以周日为每周第一天，当周数据因T+1延迟不可用，如需查当周请使用近7天） (default latelyDay)，默认 latelyDay, enums: [latelyDay, week, month]"
+      },
+      "timePieceValue": {
+        "type": "string",
+        "description": "时间值：latelyDay 填 '7' 或 '30'；week 填周日日期如 '2026-03-29'；month 填月份首日如 '2026-03-01' (default 7)，默认 7"
+      },
+      "dimension": {
+        "type": "string",
+        "description": "分组维度：asin=按 ASIN / color=按颜色 / size=按尺寸，默认 asin, enums: [asin, color, size]"
+      },
+      "sortBy": {
+        "type": "string",
+        "description": "排序字段：ads=广告流量 / nfs=自然流量 / sps=SP广告 / recs=推荐流量 / sbs=SB广告 / sbvs=SBV广告, enums: [ads, nfs, sps, recs, sbs, sbvs]"
+      },
+      "pageNum": {
+        "type": "integer",
+        "description": "页码，默认 1"
+      },
+      "pageSize": {
+        "type": "integer",
+        "description": "每页条数，默认 20，最大 1000"
+      },
+      "returnFields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "可选。只返回点名的顶层字段，可选项：total, totalScore, features, chars, _next_step, _formatted。名单外的名字不会返回内容，并会在 _notice 里列出。可收窄列表：chars.dims, features, chars.nfs。写法 parent[:N] 截行、parent[].列名 裁列（见 server instructions）；截断量在 list_notices 里自报，未生效项在 _notice 里说明。默认返回全部业务字段与 _next_step（其内含 _hint，无法单独点名）；_formatted 需点名；溯源字段始终返回。"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "功能：查看 Listing 内各变体的流量结构拆解，返回每个变体在自然流量、SP、SB、SBV 渠道中各自的分数与占比。\n触发时机：用户询问哪个变体获得流量最多、各变体之间的流量分布情况，或想按变体对比自然流量与广告依赖程度时使用。\n入参：\n  · asin（必填）：Listing 中的任意 ASIN\n  · country（可选）：市场代码\n  · timePieceType（可选）：时间类型：latelyDay/week/month\n  · timePieceValue（可选）：时间值：latelyDay 填 '7' 或 '30'，week 填周日日期如 '2026-03-29'，month 填月份首日如 '2026-03-01'\n  · dimension（可选）：分组维度：asin/color/size\n  · sortBy（可选）：排序字段：ads/nfs/sps/recs/sbs/sbvs\n判读规则：\n  · 读数规则：本工具是「多条平行数组」而非行式列表——chars.dims[i] 与 chars.nfs[i]/sps[i]/… 同下标即同一分组，跨数组按下标配对取值；ratio 是纵向占比（该渠道内各分组之间比），dist 是横向占比（该分组内各渠道之间比），两者不可混用；chars.acs/ers/trs 为 null 表示该渠道无数据，不得说成得分为 0。\n额度：3 点/次",
+  "outputType": "变体流量分数与渠道占比",
+  "granularity": "按 ASIN、颜色或尺寸拆分 Listing",
+  "limitations": [
+    "区分渠道内各变体的占比与变体内各渠道的占比。只有同期全量、无重叠且得分可加时才能重算整体，不直接相加百分比。"
+  ],
+  "timeScope": "近 7 天、30 天、周或月"
+}
+]

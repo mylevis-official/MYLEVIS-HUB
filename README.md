@@ -29,6 +29,7 @@ MYLEVIS HUB 是 MyLevis 提供的跨境电商 MCP 工具服务。它将不同平
 | [快速接入说明](docs/quickstart.md) | 获取配置、连接测试、两种密钥范围及计费核对 |
 | [配置模板](config/mylevis-hub.example.json) | 远程 MCP 和认证头的占位符示例 |
 | [MyLevis Hub Skill](skills/mylevis-hub) | 查询账号、比较工具与费用、按任务和预算执行的 Agent 使用流程 |
+| [内置工具索引](skills/mylevis-hub/references/agent-help.json) | 随通用 Skill 和 WorkBuddy 连接器安装，可离线查阅公开参数。在线报价和调用以当前 Hub 为准 |
 | [支持与反馈](SUPPORT.md) | 查文档、反馈接入问题和联系 MyLevis |
 | [安全反馈](SECURITY.md) | 私下报告密钥泄露或安全问题 |
 
@@ -46,7 +47,9 @@ MYLEVIS HUB is a commercial MCP tool service for cross-border e-commerce workflo
 
 ## 发布 Skill
 
-执行脚本生成固定版本 ZIP、稳定 ZIP、指南和 WorkBuddy 连接器包，并将指南的版本、下载链接和 SHA-256 同步回 `docs/quickstart.md`。`skills/mylevis-hub/SKILL.md` 是 Skill 正文与版本的唯一来源；`connectors/workbuddy/` 只维护 WorkBuddy 接入配置和图标，不复制维护第二份 Skill。
+只需维护一份[完整工具索引](data/agent-help.json)。执行下方命令后，脚本按服务商拆分带有 `inputSchema` 的工具，在 `skills/mylevis-hub/references/` 生成轻量目录 `agent-help.json` 和参数分片 `tools/*.json`。目录每行一个工具，含 ID、标题、相对文件名和起止行号。目录和每个分片最多 128 KiB。请勿手工改动这些生成文件。
+
+脚本同时生成固定版本 ZIP、稳定 ZIP、指南和 WorkBuddy 连接器包，并将指南的版本、下载链接和 SHA-256 同步回 `docs/quickstart.md`。两种包和 GitHub 目录共用同一套技能正文与参数文件。`connectors/workbuddy/` 只维护 WorkBuddy 接入配置和图标。
 
 ```sh
 python scripts/prepare_skill_release.py stage out/mcp-hub

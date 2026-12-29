@@ -1,0 +1,61 @@
+[
+{
+  "id": "mcp:indiegogo__get_active_crowdfunding_projects",
+  "title": "Indiegogo 众筹项目 · 浏览正在众筹的项目",
+  "text": "查看当前活跃项目，按众筹开始时间排序。\n工具名称：get_active_crowdfunding_projects\n必填参数：无\n可选参数：无",
+  "inputSchema": {
+    "properties": {},
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "获取 Indiegogo 当前活跃众筹项目列表（按众筹开始时间排序）。\n\n每项含项目名、projectUrlName、简介、支持者数、已筹金额、目标金额、币种、活动起止时间、\n评论数、更新数、回报数、项目主页与封面图地址。无入参；上游结果短期缓存。"
+},
+{
+  "id": "mcp:indiegogo__get_creator",
+  "title": "Indiegogo 众筹项目 · 查看项目创作者",
+  "text": "提供创作者链接中的名称，查看简介、头像和主页。\n工具名称：get_creator\n必填参数：url_name\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url_name": {
+        "type": "string",
+        "description": "创作者 URL name。"
+      }
+    },
+    "required": [
+      "url_name"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "根据创作者 URL name 查询 Indiegogo 创作者信息（名称、描述、头像、主页地址）。\n\nurlName 使用项目列表中的 creatorUrlName，对应 https://www.indiegogo.com/creators/<urlName>。\n缺失或非法时上游返回 {success:false, message}（HTTP 400）。"
+},
+{
+  "id": "mcp:indiegogo__get_crowdfunding_project",
+  "title": "Indiegogo 众筹项目 · 查看众筹项目详情",
+  "text": "提供项目链接中的名称，获取该项目的详细资料。\n工具名称：get_crowdfunding_project\n必填参数：url_name\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url_name": {
+        "type": "string",
+        "description": "项目 URL name。"
+      }
+    },
+    "required": [
+      "url_name"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "根据项目 URL name 查询单个 Indiegogo 众筹项目详情。\n\n覆盖众筹中 / 众筹结束 / Late Pledge / Pledge Manager 各阶段项目。\nurlName 使用项目列表中的 projectUrlName，对应项目主页 /projects/<creator>/<urlName> 的末段。\n缺失或非法时上游返回 {success:false, message}（HTTP 400）。"
+},
+{
+  "id": "mcp:indiegogo__list_upcoming",
+  "title": "Indiegogo 众筹项目 · list_upcoming",
+  "text": "查询页面已公开、众筹尚未开始的项目列表。\n\n保留上游按计划开始时间升序排列的结果，未设置开始时间的项目排在最后。\n返回项目和创作者名称、URL name、简介、项目类型、主页和图片链接、关注人数，\n以及可为空的 campaignStartDate、publishedDate。无入参，不在本地截断列表。\n工具名称：list_upcoming\n必填参数：无\n可选参数：无",
+  "inputSchema": {
+    "properties": {},
+    "additionalProperties": false,
+    "type": "object"
+  }
+}
+]

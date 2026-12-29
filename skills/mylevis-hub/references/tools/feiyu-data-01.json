@@ -1,0 +1,1666 @@
+[
+{
+  "id": "mcp:feiyu-data__analyze_competition",
+  "title": "飞鱼数据 · analyze_competition",
+  "text": "Analyze one niche's competitors: competitor_list, attack_targets (default,\nranks weak incumbents), breakout_products, or brand_structure (brand/family\nview). min_attackable_score applies only in attack_targets. Family context\nand ABA footprint enrich rows by default. ASIN, brand, and family evidence\ndescribes products and market presence, not seller-account identity or seller\nbusiness size. Needs niche_id. Follow up on a specific ASIN with profile_asin.\n工具名称：analyze_competition\n必填参数：niche_id\n可选参数：detail、full_page、include_aba_footprint、include_family_context、limit、marketplace、min_attackable_score、mode、offset、only_active_asins、role",
+  "inputSchema": {
+    "properties": {
+      "detail": {
+        "default": "brief",
+        "description": "Response row detail. Default \"brief\" keeps all axes, row counts, and core decision fields; pass \"full\" to audit every row field. Oversized full responses are emitted as bounded full_page pages without truncating rows.",
+        "enum": [
+          "brief",
+          "full"
+        ],
+        "type": "string"
+      },
+      "full_page": {
+        "description": "Response-transport page for detail=full only. Start at 1. When full_pagination.has_more=true, repeat the exact same arguments and change only full_page to full_pagination.next_page.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "include_aba_footprint": {
+        "default": true,
+        "description": "Include ABA ASIN footprint enrichment. Default true.",
+        "type": "boolean"
+      },
+      "include_family_context": {
+        "default": true,
+        "description": "Include identity-derived family competitor rows. Default true.",
+        "type": "boolean"
+      },
+      "limit": {
+        "default": 20,
+        "description": "Default 20, capped at 100.",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "number"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "min_attackable_score": {
+        "description": "Optional minimum attackable score; attack_targets only.",
+        "minimum": 0,
+        "type": "number"
+      },
+      "mode": {
+        "default": "attack_targets",
+        "description": "Competition mode. Default attack_targets.",
+        "enum": [
+          "attack_targets",
+          "brand_structure",
+          "breakout_products",
+          "competitor_list"
+        ],
+        "type": "string"
+      },
+      "niche_id": {
+        "description": "Stable niche_id to analyze.",
+        "type": "string"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Pagination offset, 0-10000.",
+        "maximum": 10000,
+        "minimum": 0,
+        "type": "number"
+      },
+      "only_active_asins": {
+        "default": true,
+        "description": "Filter to active/current ASINs. Default true.",
+        "type": "boolean"
+      },
+      "role": {
+        "description": "Filter by competitor role.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "niche_id"
+    ],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__analyze_reviews",
+  "title": "飞鱼数据 · 细分市场评论痛点与改进机会",
+  "text": "Customer-review evidence for one niche: pain_points (default complaint topics),\nrepair_opportunities (use this for repairable product gaps, fixes, or product improvement ideas),\nreturn_risk, or positive_drivers (overrides the sentiment filter to positive).\nReturn-topic shares and return-risk fields are review-derived proxies, not an\nobserved marketplace return rate. Rows carry topic share, trend labels, and\nrepresentative verbatims. Needs niche_id.\n工具名称：analyze_reviews\n必填参数：niche_id\n可选参数：include_repair、include_verbatims、marketplace、mode、offset、sentiment、top_n、topic",
+  "inputSchema": {
+    "properties": {
+      "include_repair": {
+        "default": true,
+        "description": "Include repair rows for non-repair modes. Default true.",
+        "type": "boolean"
+      },
+      "include_verbatims": {
+        "default": true,
+        "description": "Include representative verbatims. Default true.",
+        "type": "boolean"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "mode": {
+        "default": "pain_points",
+        "description": "Review mode. Default pain_points. Use repair_opportunities, not pain_points, when the user asks for repairable product gaps, fixes, or improvement ideas.",
+        "enum": [
+          "pain_points",
+          "positive_drivers",
+          "repair_opportunities",
+          "return_risk"
+        ],
+        "type": "string"
+      },
+      "niche_id": {
+        "description": "Stable niche_id to analyze.",
+        "type": "string"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Pagination offset, 0-10000.",
+        "maximum": 10000,
+        "minimum": 0,
+        "type": "number"
+      },
+      "sentiment": {
+        "default": "negative",
+        "description": "Sentiment filter. Default negative.",
+        "enum": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "type": "string"
+      },
+      "top_n": {
+        "default": 10,
+        "description": "Max rows (this tool's limit). Default 10, capped at 100.",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "number"
+      },
+      "topic": {
+        "description": "Topic text filter.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "niche_id"
+    ],
+    "type": "object"
+  },
+  "outputType": "细分市场评论痛点与改进机会",
+  "granularity": "按 niche_id 分析细分市场",
+  "limitations": [
+    "市场评论主题不能替代指定 ASIN、页码、星级的评论原文。"
+  ]
+},
+{
+  "id": "mcp:feiyu-data__compare_keywords",
+  "title": "飞鱼数据 · compare_keywords",
+  "text": "Compare 2-50 already-known exact keywords on current demand, competition,\ncontestability, opportunity, or recent-momentum evidence. Each keyword receives\nan absolute screen before relative ranking; rank 1 only leads this input set and\nis not a recommendation or approval. no_data, stale evidence, and a missing\nselected metric remain visible but cannot rank. This tool reuses existing scores\nand never creates a new composite score. Use discover_keywords to find candidates\nand profile_keyword to audit one finalist.\n工具名称：compare_keywords\n必填参数：keywords\n可选参数：detail、full_page、marketplace、rank_by",
+  "inputSchema": {
+    "properties": {
+      "detail": {
+        "default": "brief",
+        "description": "Response row detail. Default \"brief\" keeps all axes, row counts, and core decision fields; pass \"full\" to audit every row field. Oversized full responses are emitted as bounded full_page pages without truncating rows.",
+        "enum": [
+          "brief",
+          "full"
+        ],
+        "type": "string"
+      },
+      "full_page": {
+        "description": "Response-transport page for detail=full only. Start at 1. When full_pagination.has_more=true, repeat the exact same arguments and change only full_page to full_pagination.next_page.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "keywords": {
+        "description": "2-50 unique exact keyword strings to compare; this tool does not discover candidates.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 50,
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "rank_by": {
+        "default": "opportunity",
+        "description": "Existing metric used only for relative ordering after each row's absolute screen.",
+        "enum": [
+          "competition",
+          "contestability",
+          "demand",
+          "opportunity",
+          "recent_momentum"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "keywords"
+    ],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__compare_niches",
+  "title": "飞鱼数据 · compare_niches",
+  "text": "Compare 2-100 niches on the same evidence fields. Each row is screened\nabsolutely before it receives a relative rank; rank 1 is not an entry pass\nunless that row's screen_verdict is screen_pass or strong_candidate. Use it\nto shortlist discover_niches results before profiling finalists.\nrank_by=profile_fit uses the existing seller-profile weights; other rank_by\noptions sort by one score. Fee fields are platform-fee proxies, not complete\nmargin. detail defaults to brief; full returns audit fields.\n工具名称：compare_niches\n必填参数：niche_ids\n可选参数：compare_axes、detail、full_page、include、marketplace、rank_by、seller_profile",
+  "inputSchema": {
+    "properties": {
+      "compare_axes": {
+        "description": "Optional evidence-axis labels to echo with the comparison context.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "detail": {
+        "default": "brief",
+        "description": "Response detail. \"brief\" keeps each absolute screen, relative rank, and decision fields; \"full\" returns every comparison field.",
+        "enum": [
+          "brief",
+          "full"
+        ],
+        "type": "string"
+      },
+      "full_page": {
+        "description": "Response-transport page for detail=full only. Start at 1. When full_pagination.has_more=true, repeat the exact same arguments and change only full_page to full_pagination.next_page.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "include": {
+        "description": "Reserved optional evidence switches.",
+        "properties": {},
+        "type": "object"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "niche_ids": {
+        "description": "2-100 unique niche_id strings.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 100,
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "rank_by": {
+        "default": "profile_fit",
+        "description": "Ranking field. Default profile_fit.",
+        "enum": [
+          "demand_score",
+          "opportunity_score",
+          "profile_fit",
+          "supply_fit_score"
+        ],
+        "type": "string"
+      },
+      "seller_profile": {
+        "default": "solo_seller",
+        "description": "Seller profile. Default solo_seller.",
+        "enum": [
+          "brand_builder",
+          "large_seller",
+          "researcher",
+          "small_team",
+          "solo_seller"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "niche_ids"
+    ],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__discover_keywords",
+  "title": "飞鱼数据 · discover_keywords",
+  "text": "Discover current ABA keyword candidates under explicit evidence gates. Use this\nwhen the user asks to find new words by demand, lifecycle, seasonality,\ncompetition, or contestability. scope optionally narrows to one known niche or\nexact L1 category; query uses lexical Search L1 exact/token/compact recall, not\nvector semantic search. This includes searching the keyword universe, finding\nterms associated with a niche, and admitting words above a threshold such as\n\"strong recent momentum\"; use find_rising_keywords only for comparative rising\nrank requests such as fastest, leaderboard, or improved most.\nhard_filters are admission gates and are never relaxed by ranking_preferences.\nFewer than limit or no_data is a valid billed answer. Continue only with the\nsigned continuation_token by itself. Returned screens and risk references are\nevidence, not a recommendation or clearance. Input hierarchy is strict:\nquery/scope/limit/detail are top-level; admission criteria, including seasonal\npeak_month, belong only in hard_filters; ordering belongs only in\nranking_preferences. Never pass peak_month as a top-level argument. The result\nis bounded keyword candidate recall, not product/listing fit, market-entry\nsuitability, or clearance.\n工具名称：discover_keywords\n必填参数：无\n可选参数：continuation_token、detail、full_page、hard_filters、limit、marketplace、query、ranking_preferences、scope",
+  "inputSchema": {
+    "properties": {
+      "continuation_token": {
+        "description": "Opaque signed token from pagination.continuation_token. Pass it alone without new controls.",
+        "type": "string"
+      },
+      "detail": {
+        "default": "brief",
+        "description": "Response row detail. Default \"brief\" keeps all axes, row counts, and core decision fields; pass \"full\" to audit every row field. Oversized full responses are emitted as bounded full_page pages without truncating rows.",
+        "enum": [
+          "brief",
+          "full"
+        ],
+        "type": "string"
+      },
+      "full_page": {
+        "description": "Response-transport page for detail=full only. Start at 1. When full_pagination.has_more=true, repeat the exact same arguments and change only full_page to full_pagination.next_page.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "hard_filters": {
+        "additionalProperties": false,
+        "description": "Only keyword-admission conditions belong here. Use hard_filters.peak_month for month 1-12. These gates are never relaxed by ranking_preferences or to fill limit.",
+        "properties": {
+          "competition_posture": {
+            "items": {
+              "enum": [
+                "brand_locked",
+                "concentrated",
+                "moderate",
+                "open"
+              ],
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "competition_score_max": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "contestability_label": {
+            "items": {
+              "enum": [
+                "contestable",
+                "locked",
+                "semi_contestable"
+              ],
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "current_aba_visible": {
+            "default": true,
+            "description": "Require a word to be visible in the current ABA period. Default true.",
+            "type": "boolean"
+          },
+          "demand_tier": {
+            "items": {
+              "enum": [
+                "head",
+                "mid",
+                "tail",
+                "upper_mid"
+              ],
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "exclude_quality_flags": {
+            "items": {
+              "enum": [
+                "BRAND_DOMINANCE_LOCK",
+                "BRAND_FIELDS_MISSING",
+                "BRAND_LOCKED",
+                "CONVERSION_PARTIAL",
+                "DEGENERATE_MOMENTUM",
+                "HIGH_TOP3_CONCENTRATION",
+                "INSUFFICIENT_HISTORY_SEASONALITY",
+                "NO_CURRENT_TOP3_PRODUCTS",
+                "SEASONAL_PHASE_TREND",
+                "SEASONAL_TIMING_REQUIRED",
+                "SEASONAL_TREND_YOY_MISSING",
+                "SHORT_CONTESTABILITY_HISTORY",
+                "SHORT_TREND_HISTORY",
+                "SINGLE_ASIN_NICHE",
+                "STALE_ABA_KEYWORD",
+                "VOLATILE_RANK",
+                "WEAK_RECURRING_SEASONALITY"
+              ],
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "lifecycle_label": {
+            "items": {
+              "enum": [
+                "current_breakout",
+                "current_watch",
+                "declining_current",
+                "evergreen_contestable",
+                "historical_not_current",
+                "mature_locked",
+                "rising_contestable",
+                "rising_locked",
+                "seasonal_peak",
+                "seasonal_planning",
+                "volatile_watch"
+              ],
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "min_weeks_present": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "peak_month": {
+            "description": "Seasonal peak month 1-12. Path: hard_filters.peak_month; never pass peak_month at top level.",
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "recent_momentum_min": {
+            "type": "number"
+          },
+          "recurring_seasonal_only": {
+            "description": "Require is_recurring_seasonal=1. This is observed evidence, not a forecast.",
+            "type": "boolean"
+          },
+          "search_volume_t90_max": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "search_volume_t90_min": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "yoy_change_max": {
+            "type": "number"
+          },
+          "yoy_change_min": {
+            "type": "number"
+          }
+        },
+        "title": "ADMISSION GATES (hard)",
+        "type": "object"
+      },
+      "limit": {
+        "default": 20,
+        "description": "Max returned words. Default 20, capped at 100; fewer rows or no_data is valid.",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "number"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "query": {
+        "description": "Optional lexical word or phrase. Omit for broad discovery.",
+        "type": "string"
+      },
+      "ranking_preferences": {
+        "additionalProperties": false,
+        "description": "Only ordering belongs here, after every hard filter passes. It cannot weaken admission gates.",
+        "properties": {
+          "by": {
+            "default": "demand",
+            "enum": [
+              "competition",
+              "contestability",
+              "demand",
+              "opportunity",
+              "recent_momentum"
+            ],
+            "type": "string"
+          },
+          "order": {
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          }
+        },
+        "title": "ORDERING PREFERENCES (soft)",
+        "type": "object"
+      },
+      "scope": {
+        "additionalProperties": false,
+        "description": "Optional market scope. Pass at most one of scope.niche_id or scope.category_l1.",
+        "properties": {
+          "category_l1": {
+            "description": "Optional exact L1 category. Mutually exclusive with niche_id.",
+            "type": "string"
+          },
+          "niche_id": {
+            "description": "Optional stable niche_id. Mutually exclusive with category_l1.",
+            "type": "string"
+          }
+        },
+        "title": "OPTIONAL MARKET SCOPE",
+        "type": "object"
+      }
+    },
+    "required": [],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__discover_niches",
+  "title": "飞鱼数据 · discover_niches",
+  "text": "Discover a shortlist of current niches from market, supply, competition,\nreview, and risk evidence. No input = broad discovery under the default\npreset. hard_filters are admission gates; ranking_preferences only order\neligible rows and cannot weaken the gates. Every returned row also passes an\nabsolute risk-adjusted screen, so fewer than limit or no_data is a valid\nsuccessful answer. Continue only with the opaque pagination.continuation_token\nand do not mix that token with new controls. Fee fields are platform-fee\nproxies, not complete margin. Each row carries a niche_id; use\ncompare_niches for the shortlist and profile_niche for a finalist. Input\nhierarchy is strict: query/preset/limit/detail are top-level; admission\ncriteria, including seasonal peak_month, belong only in hard_filters; ordering\nbelongs only in ranking_preferences. Never pass peak_month as a top-level\nargument. Results are bounded candidate recall: only constraints represented in\nanswer.effective_controls were evaluated; query/taxonomy matches do not prove\nbusiness fit, seller suitability, recommendation, or clearance. Each returned\nrow has a current-shortlist result_ref (R1..Rn) mapped to niche_id; use result_ref\nfor follow-up wording and pass niche_id to tools. If a user constraint is absent\nfrom answer.effective_controls and appears in answer.unknowns, it was not\nevaluated: present rows as validation candidates, not as best, suitable, or\nstrongly recommended for that user. search_volume_t90 is the trailing-90-day\ntotal, never monthly volume. If fit.unmodeled_user_constraints applies to the\nuser's budget, team, supplier, or complete unit economics, do not choose a best\nor suitable row, calculate inventory/profit/shipping, or call search_1688 unless\nthe user explicitly selects a candidate and asks for supplier research.\n工具名称：discover_niches\n必填参数：无\n可选参数：continuation_token、detail、full_page、hard_filters、include、limit、marketplace、preset、query、ranking_preferences、sample、sample_seed",
+  "inputSchema": {
+    "properties": {
+      "continuation_token": {
+        "description": "Opaque signed token returned by pagination.continuation_token. Pass it alone; do not combine it with new discovery controls.",
+        "type": "string"
+      },
+      "detail": {
+        "default": "brief",
+        "description": "Response detail. Default \"brief\" keeps decision fields; \"full\" returns every discovery row field.",
+        "enum": [
+          "brief",
+          "full"
+        ],
+        "type": "string"
+      },
+      "full_page": {
+        "description": "Response-transport page for detail=full only. Start at 1. When full_pagination.has_more=true, repeat the exact same arguments and change only full_page to full_pagination.next_page.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "hard_filters": {
+        "additionalProperties": false,
+        "description": "Only candidate-admission conditions belong here. Use hard_filters.peak_month for month 1-12. These gates may exclude rows and are never relaxed by ranking_preferences or to fill limit.",
+        "properties": {
+          "category_full": {
+            "type": "string"
+          },
+          "category_l1": {
+            "type": "string"
+          },
+          "competition_score_max": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "demand_tier": {
+            "description": "head >=500k, mid 100k-500k, tail <100k t90 searches.",
+            "enum": [
+              "head",
+              "mid",
+              "tail"
+            ],
+            "type": "string"
+          },
+          "exclude_ip_suspected": {
+            "description": "When true, exclude curated known-IP exact references and canonical strong brand locks (brand_lock_flag=1 and weighted brand lead share >0.90). Raw USPTO references, ordinary brand concentration, and DIRTY_BRAND_HEAVY remain evidence-only annotations and do not trigger this switch. This is not legal clearance.",
+            "type": "boolean"
+          },
+          "exclude_niche_ids": {
+            "description": "niche_ids already seen; use for non-repeating discovery.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "exclude_quality_flags": {
+            "description": "Filters only market_profile quality_flags generated by the niche derived builders, not joined entry/IP/trademark evidence flags. Current values: ABSENT_LATEST, DIRTY_BRAND_HEAVY, FEE_RATIO_MISSING, HIGH_VOLATILITY, INTERMITTENT_PRESENCE, LOW_ASIN_MATCH_RATE, LOW_BASE_MOM, LOW_BASE_YOY, LOW_CATEGORY_CONFIDENCE, LOW_COVERAGE, LOW_EVIDENCE, LOW_REVIEW_TOPIC_COVERAGE, LOW_SAMPLE_SIZE, NO_NEGATIVE_REVIEW_TOPIC, NO_TREND_SERIES, ONLY_ONE_PERIOD, OVERSIZE_HEAVY, QUALITY_DEFECT_SIGNAL, RETURN_RISK_SIGNAL, SHORT_HISTORY_SEASONALITY, SHORT_TREND_HISTORY, SINGLE_RUN_TREND, SPARSE_HISTORY, STALE_TREND_SERIES.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "exclude_regulated": {
+            "description": "When true, exclude rows with regulated category screening flags. solo_seller_screen defaults this to true unless explicitly set.",
+            "type": "boolean"
+          },
+          "exclude_restricted": {
+            "description": "When true, exclude rows with restricted category screening flags. solo_seller_screen defaults this to true unless explicitly set.",
+            "type": "boolean"
+          },
+          "fee_ratio_max": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "growth_seasonal_amplitude_min": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "growth_trend_label": {
+            "type": "string"
+          },
+          "low_review_100_share_min": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "opportunity_score_min": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "oversize_share_max": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "peak_month": {
+            "description": "Seasonal peak month 1-12. Path: hard_filters.peak_month; never pass peak_month at top level.",
+            "maximum": 12,
+            "minimum": 1,
+            "type": "number"
+          },
+          "price_max": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "price_min": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "recurring_only": {
+            "description": "Filters on growth_is_recurring=1; recurring_seasonal_demand_share is supporting share evidence, not the filter field.",
+            "type": "boolean"
+          },
+          "review_risk_score_max": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "review_risk_score_min": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "search_volume_max": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "search_volume_min": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "standard_size_share_min": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "supply_fit_score_min": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "title": "ADMISSION GATES (hard)",
+        "type": "object"
+      },
+      "include": {
+        "description": "Optional include flags.",
+        "properties": {
+          "semantic": {
+            "description": "Semantic recall; default follows server setting.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "limit": {
+        "default": 20,
+        "description": "Max eligible rows. Default 20, capped at 100. Fewer rows or no_data is valid when strict admission excludes candidates.",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "number"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "preset": {
+        "default": "solo_seller_screen",
+        "description": "Configuration bundle that expands into explicit hard_filters and ranking_preferences. It does not validate seller budget, team capacity, complete margin, or operating capability. Default solo_seller_screen.",
+        "enum": [
+          "brand_builder_repairable",
+          "contestable_demand",
+          "large_seller_expansion",
+          "seasonal_planning",
+          "solo_seller_screen"
+        ],
+        "type": "string"
+      },
+      "query": {
+        "description": "Optional keyword/title/category text. Omit for broad discovery.",
+        "type": "string"
+      },
+      "ranking_preferences": {
+        "additionalProperties": false,
+        "description": "Only ordering controls belong here, after hard_filters and the absolute screen pass. These preferences cannot admit or rescue a filtered row.",
+        "properties": {
+          "avoid_crowded": {
+            "description": "Diversified ranking when sort.by and weights are not explicitly set.",
+            "type": "boolean"
+          },
+          "by": {
+            "enum": [
+              "competition_score",
+              "diversified",
+              "opportunity_score",
+              "review_risk_score",
+              "search_volume_t90",
+              "supply_fit_score",
+              "weighted"
+            ],
+            "type": "string"
+          },
+          "diversify": {
+            "description": "Same as avoid_crowded.",
+            "type": "boolean"
+          },
+          "order": {
+            "default": "desc",
+            "description": "Default desc.",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          },
+          "weights": {
+            "additionalProperties": false,
+            "description": "Server-normalizes; any positive values work. Defaults demand 0.25, competition 0.25, supply 0.25, review 0.15, entry_risk 0.10. Example: {\"competition\":0.45,\"demand\":0.2,\"supply\":0.2,\"review\":0.05,\"entry_risk\":0.1}",
+            "properties": {
+              "competition": {
+                "type": "number"
+              },
+              "demand": {
+                "type": "number"
+              },
+              "entry_risk": {
+                "type": "number"
+              },
+              "review": {
+                "type": "number"
+              },
+              "supply": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "title": "ORDERING PREFERENCES (soft)",
+        "type": "object"
+      },
+      "sample": {
+        "default": false,
+        "description": "Optional. If true, return a deterministic sample from the top qualified pool. Default false.",
+        "type": "boolean"
+      },
+      "sample_seed": {
+        "description": "Optional deterministic sample seed. Default current batch_date.",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__explore_categories",
+  "title": "飞鱼数据 · explore_categories",
+  "text": "Map a keyword to categories or inspect one current category scope. Pass exactly\none of keyword or category_path. keyword returns category-mapping evidence;\ncategory_path returns the current portfolio using exact L1 or exact/subtree\npath semantics. For L1 weekly history use track_market_changes with\ntarget.type=category and target.category_l1. Paths are Niche taxonomy, not canonical browse nodes. Taxonomy membership does not establish user-language business-category fit or seller suitability.\n工具名称：explore_categories\n必填参数：无\n可选参数：category_path、keyword、limit、marketplace、offset",
+  "inputSchema": {
+    "properties": {
+      "category_path": {
+        "description": "Exact L1 or full/subtree category path to inspect. Pass exactly one of category_path or keyword.",
+        "type": "string"
+      },
+      "keyword": {
+        "description": "Keyword to map into category candidates. Pass exactly one of keyword or category_path.",
+        "type": "string"
+      },
+      "limit": {
+        "default": 30,
+        "description": "Default 30, capped at 100.",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "number"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Pagination offset, 0-10000.",
+        "maximum": 10000,
+        "minimum": 0,
+        "type": "number"
+      }
+    },
+    "required": [],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__explore_keyword_tree",
+  "title": "飞鱼数据 · explore_keyword_tree",
+  "text": "Explore the materialized ABA keyword hierarchy. surface is exactly one of\ncluster, keyword, or parent; filters are tree-specific and cannot route to\nother keyword capabilities. Tree structure and protected-text flags are\nevidence cues, not IP, legal, brand, or launch clearance.\n工具名称：explore_keyword_tree\n必填参数：无\n可选参数：detail、filters、full_page、limit、marketplace、offset、query、sort_by、surface",
+  "inputSchema": {
+    "properties": {
+      "detail": {
+        "default": "brief",
+        "description": "Response row detail. Default \"brief\" keeps all axes, row counts, and core decision fields; pass \"full\" to audit every row field. Oversized full responses are emitted as bounded full_page pages without truncating rows.",
+        "enum": [
+          "brief",
+          "full"
+        ],
+        "type": "string"
+      },
+      "filters": {
+        "description": "Optional keyword-tree filters only; surface is top-level.",
+        "properties": {
+          "cluster_id": {
+            "type": "string"
+          },
+          "cluster_label": {
+            "type": "string"
+          },
+          "exclude_quality": {
+            "type": "string"
+          },
+          "min_keywords": {
+            "default": 2,
+            "minimum": 0,
+            "type": "number"
+          },
+          "min_volume": {
+            "default": 50000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "protected_text": {
+            "default": "all",
+            "enum": [
+              "all",
+              "exclude",
+              "only"
+            ],
+            "type": "string"
+          },
+          "quality_bucket": {
+            "type": "string"
+          },
+          "rising_only": {
+            "default": false,
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          },
+          "structural_visible_only": {
+            "default": true,
+            "type": "boolean"
+          },
+          "trend_window": {
+            "default": "auto",
+            "enum": [
+              "13",
+              "4",
+              "auto"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "full_page": {
+        "description": "Response-transport page for detail=full only. Start at 1. When full_pagination.has_more=true, repeat the exact same arguments and change only full_page to full_pagination.next_page.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Default 50, capped at 100.",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "number"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Pagination offset, 0-10000.",
+        "maximum": 10000,
+        "minimum": 0,
+        "type": "number"
+      },
+      "query": {
+        "description": "Optional keyword text restriction.",
+        "type": "string"
+      },
+      "sort_by": {
+        "default": "trend_score",
+        "description": "Default trend_score.",
+        "enum": [
+          "momentum13",
+          "momentum4",
+          "rank",
+          "trend_score",
+          "volume"
+        ],
+        "type": "string"
+      },
+      "surface": {
+        "default": "cluster",
+        "description": "Hierarchy surface.",
+        "enum": [
+          "cluster",
+          "keyword",
+          "parent"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__extract_keyword_roots",
+  "title": "飞鱼数据 · extract_keyword_roots",
+  "text": "Extract keyword root words (关键词词根/拆词) for Amazon US keywords. Use this whenever the user wants a keyword's root components. Input: keywords[]. Report only the roots present in the returned data; if data is empty or a row's word_type is \"其他\", this keyword has no available root decomposition — say so and do not infer, invent, or supplement roots from your own knowledge. next_actions contains at most 8 lexical discover_keywords transitions: present the roots first and call only the one root explicitly selected by the user. Never auto-call or fan out across these actions. Each action is a separately billed call. A root is an expansion clue, not an opportunity, market, risk, or clearance conclusion.\n工具名称：extract_keyword_roots\n必填参数：keywords\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "keywords": {
+        "description": "1-50 keyword strings. Country is fixed to US.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 50,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "keywords"
+    ],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__find_adjacent_niches",
+  "title": "飞鱼数据 · find_adjacent_niches",
+  "text": "Find markets adjacent to one known niche. Pass a stable niche_id. Optional\nrelation_type and min_edge_confidence narrow the precomputed adjacency rows.\nAdjacency comes from shared-ASIN and overlap evidence; it is not a causal\nexpansion path or a recommendation to merge markets.\n工具名称：find_adjacent_niches\n必填参数：niche_id\n可选参数：limit、marketplace、min_edge_confidence、offset、relation_type",
+  "inputSchema": {
+    "properties": {
+      "limit": {
+        "default": 30,
+        "description": "Default 30, capped at 100.",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "number"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "min_edge_confidence": {
+        "description": "Optional minimum edge confidence from 0 to 1.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "niche_id": {
+        "description": "Stable niche_id whose adjacent markets should be returned.",
+        "type": "string"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Pagination offset, 0-10000.",
+        "maximum": 10000,
+        "minimum": 0,
+        "type": "number"
+      },
+      "relation_type": {
+        "description": "Optional adjacency relation filter.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "niche_id"
+    ],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__find_rising_keywords",
+  "title": "飞鱼数据 · find_rising_keywords",
+  "text": "Find rising ABA keywords. query is an optional text restriction; omit it for\nthe global leaderboard. Use it for fastest-riser, rising-leaderboard, or recent\nrank-improvement requests. Do not use it merely because discovery asks for\nkeywords above a \"strong momentum\" threshold; that is discover_keywords. For\ncandidate discovery with a momentum admission gate plus other evidence controls,\nuse discover_keywords. filters and sort_by are limited to rising evidence.\nObserved 4/13-period movement is historical evidence, not a demand forecast.\nUse profile_keyword to inspect a returned word.\n工具名称：find_rising_keywords\n必填参数：无\n可选参数：detail、filters、full_page、limit、marketplace、offset、query、sort_by",
+  "inputSchema": {
+    "properties": {
+      "detail": {
+        "default": "brief",
+        "description": "Response row detail. Default \"brief\" keeps all axes, row counts, and core decision fields; pass \"full\" to audit every row field. Oversized full responses are emitted as bounded full_page pages without truncating rows.",
+        "enum": [
+          "brief",
+          "full"
+        ],
+        "type": "string"
+      },
+      "filters": {
+        "description": "Optional rising-keyword filters only.",
+        "properties": {
+          "commercial_only": {
+            "default": true,
+            "type": "boolean"
+          },
+          "competition_posture": {
+            "type": "string"
+          },
+          "current_aba_visible": {
+            "type": "string"
+          },
+          "demand_tier": {
+            "type": "string"
+          },
+          "lifecycle_label": {
+            "type": "string"
+          },
+          "momentum13_min": {
+            "type": "number"
+          },
+          "momentum4_min": {
+            "type": "number"
+          },
+          "opportunity_score_min": {
+            "type": "number"
+          },
+          "product_top3_count_min": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "rise_velocity_score_min": {
+            "type": "number"
+          },
+          "rising_signal_label": {
+            "enum": [
+              "current_watch",
+              "emerging_short_spike",
+              "short_term_spike",
+              "sustained_and_spiking",
+              "sustained_fast_rising",
+              "sustained_rising"
+            ],
+            "type": "string"
+          },
+          "rising_window": {
+            "default": "auto",
+            "enum": [
+              "13_observed_periods",
+              "4_observed_periods",
+              "auto"
+            ],
+            "type": "string"
+          },
+          "seasonal_phase": {
+            "type": "string"
+          },
+          "weeks_since_last_seen_max": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "full_page": {
+        "description": "Response-transport page for detail=full only. Start at 1. When full_pagination.has_more=true, repeat the exact same arguments and change only full_page to full_pagination.next_page.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Default 50, capped at 100.",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "number"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Pagination offset, 0-10000.",
+        "maximum": 10000,
+        "minimum": 0,
+        "type": "number"
+      },
+      "query": {
+        "description": "Optional keyword text restriction. Omit for the global leaderboard.",
+        "type": "string"
+      },
+      "sort_by": {
+        "default": "rise_velocity_score",
+        "description": "Default rise_velocity_score.",
+        "enum": [
+          "latest_rank_score",
+          "momentum13_score",
+          "momentum4_score",
+          "opportunity_score",
+          "rise_velocity_score"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__get_data_health",
+  "title": "飞鱼数据 · get_data_health",
+  "text": "Data readiness and freshness: current batch dates per evidence layer and\ndata-contract check results. Do not call as a routine session preflight. Use it\nonly when the user asks about health/freshness, a response reports degraded or\nmissing metadata, or cross-call as_of values conflict. degraded means a contract check failed\n— treat downstream evidence with extra caution. Healthy responses summarize\nchecks; only active issues are expanded. This is a preflight only: do not use\nit instead of the business tool requested by the user.\n工具名称：get_data_health\n必填参数：无\n可选参数：marketplace",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__inspect_asin_head_keyword_coverage",
+  "title": "飞鱼数据 · inspect_asin_head_keyword_coverage",
+  "text": "Compare one exact ASIN's materialized head-keyword list with one current\nniche market-priority list. Returns exactly three bounded axes: observed in\nboth, market-priority terms not observed in the ASIN head, and ASIN-head terms\noutside the bounded market-priority list. Pass niche_id when known; when omitted,\nthe tool auto-resolves only one unique high-confidence niche and otherwise\nreturns needs_resolution. \"Not observed in ASIN head keywords\" is not a keyword gap\nand does not mean no indexing, advertising, ranking, or complete SEO/PPC coverage.\nUse profile_asin and list_market_keywords to audit either source.\n工具名称：inspect_asin_head_keyword_coverage\n必填参数：asin\n可选参数：detail、full_page、limit、marketplace、niche_id",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "One exact 10-character ASIN.",
+        "type": "string"
+      },
+      "detail": {
+        "default": "brief",
+        "description": "Response detail. \"brief\" keeps all three axes and decision fields; \"full\" includes source audit fields.",
+        "enum": [
+          "brief",
+          "full"
+        ],
+        "type": "string"
+      },
+      "full_page": {
+        "description": "Response-transport page for detail=full only. Start at 1. When full_pagination.has_more=true, repeat the exact same arguments and change only full_page to full_pagination.next_page.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "limit": {
+        "default": 20,
+        "description": "Bound for each compared source list. Default 20, capped at 50.",
+        "maximum": 50,
+        "minimum": 1,
+        "type": "number"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "niche_id": {
+        "description": "Optional stable niche_id. Omit only when the ASIN should resolve to one unique high-confidence current niche.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__list_market_keywords",
+  "title": "飞鱼数据 · list_market_keywords",
+  "text": "List prioritized keywords for one market scope. Pass exactly one of niche_id\nor category_l1. The two inputs produce the same market_keywords row contract;\npassing both or neither returns invalid_request. This is a list, not a keyword\nprofile or recommendation. Use profile_keyword to inspect one returned word.\n工具名称：list_market_keywords\n必填参数：无\n可选参数：category_l1、detail、full_page、limit、marketplace、niche_id、offset",
+  "inputSchema": {
+    "properties": {
+      "category_l1": {
+        "description": "Exact category L1. Pass exactly one of category_l1 or niche_id.",
+        "type": "string"
+      },
+      "detail": {
+        "default": "brief",
+        "description": "Response row detail. Default \"brief\" keeps all axes, row counts, and core decision fields; pass \"full\" to audit every row field. Oversized full responses are emitted as bounded full_page pages without truncating rows.",
+        "enum": [
+          "brief",
+          "full"
+        ],
+        "type": "string"
+      },
+      "full_page": {
+        "description": "Response-transport page for detail=full only. Start at 1. When full_pagination.has_more=true, repeat the exact same arguments and change only full_page to full_pagination.next_page.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Default 50, capped at 100.",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "number"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "niche_id": {
+        "description": "Stable niche_id. Pass exactly one of niche_id or category_l1.",
+        "type": "string"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Pagination offset, 0-10000.",
+        "maximum": 10000,
+        "minimum": 0,
+        "type": "number"
+      }
+    },
+    "required": [],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__profile_asin",
+  "title": "飞鱼数据 · profile_asin",
+  "text": "Profile one ASIN: current health, optional niche context, keyword footprint, and\nfamily evidence. If the ASIN is missing from the current weekly batch,\nfamily-only evidence may still return with verdict=caution. On not_found try\nresolve_market_entity with the ASIN, or, if you hold its niche_id,\nanalyze_competition mode=brand_structure. context_niche_id adds competitor\ncontext. include.keyword_footprint defaults true and controls the exact-ASIN\nABA keyword-footprint axis. ASIN, brand, and family evidence describes products\nand market presence, not seller-account identity or seller business size.\n工具名称：profile_asin\n必填参数：asin\n可选参数：context_niche_id、include、marketplace",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "ASIN to profile.",
+        "type": "string"
+      },
+      "context_niche_id": {
+        "description": "Optional niche_id context for competitor evidence.",
+        "type": "string"
+      },
+      "include": {
+        "description": "Optional profile evidence switches.",
+        "properties": {
+          "keyword_footprint": {
+            "default": true,
+            "description": "Include the exact ASIN's current ABA keyword-footprint row. Default true.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__profile_keyword",
+  "title": "飞鱼数据 · profile_keyword",
+  "text": "Profile one exact keyword using ABA demand, lifecycle, competition,\ncontestability, opportunity, product, volume, and trademark-reference evidence.\nUse this whenever the user asks for demand, competition, evidence, or associated\nniches for one literal keyword phrase, even if they do not say \"profile\".\nRequests phrased as \"inspect demand and competition for <keyword>\" belong here,\nnot in resolve_market_entity.\nkeyword is required. include_products, include_cross_volume, and\ninclude_market_associations are explicit orthogonal evidence switches; market\nassociations connect the word to current niches without claiming demand share,\nexclusive ownership, or recommendation. Defaults to detail=brief; use full for\nrow audit. Scores and screens are evidence, not entry, IP, legal, or compliance\nclearance.\n工具名称：profile_keyword\n必填参数：keyword\n可选参数：detail、filters、full_page、include_cross_volume、include_market_associations、include_products、limit、marketplace、offset",
+  "inputSchema": {
+    "properties": {
+      "detail": {
+        "default": "brief",
+        "description": "Response row detail. Default \"brief\" keeps all axes, row counts, and core decision fields; pass \"full\" to audit every row field. Oversized full responses are emitted as bounded full_page pages without truncating rows.",
+        "enum": [
+          "brief",
+          "full"
+        ],
+        "type": "string"
+      },
+      "filters": {
+        "description": "Optional filters for the ABA keyword-profile rows only.",
+        "properties": {
+          "competition_posture": {
+            "type": "string"
+          },
+          "current_aba_visible": {
+            "type": "string"
+          },
+          "demand_tier": {
+            "type": "string"
+          },
+          "lifecycle_label": {
+            "type": "string"
+          },
+          "opportunity_score_min": {
+            "type": "number"
+          },
+          "product_top3_count_min": {
+            "type": "number"
+          },
+          "seasonal_phase": {
+            "type": "string"
+          },
+          "weeks_since_last_seen_max": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "full_page": {
+        "description": "Response-transport page for detail=full only. Start at 1. When full_pagination.has_more=true, repeat the exact same arguments and change only full_page to full_pagination.next_page.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "include_cross_volume": {
+        "default": false,
+        "description": "Include rank-to-volume comparison rows. Default false.",
+        "type": "boolean"
+      },
+      "include_market_associations": {
+        "default": false,
+        "description": "Include current precomputed keyword-to-niche associations. Default false; these are associations, not demand shares or recommendations.",
+        "type": "boolean"
+      },
+      "include_products": {
+        "default": true,
+        "description": "Include current ABA Top3 product rows. Default true.",
+        "type": "boolean"
+      },
+      "keyword": {
+        "description": "Exact literal keyword or keyword phrase whose demand, competition, or other evidence should be profiled directly; no entity-resolution call is required first.",
+        "type": "string"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Default 50, capped at 100.",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "number"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Pagination offset, 0-10000.",
+        "maximum": 10000,
+        "minimum": 0,
+        "type": "number"
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__profile_niche",
+  "title": "飞鱼数据 · profile_niche",
+  "text": "Profile one niche: market axes, opportunity/competition/review/supply scores,\ncross-layer contestability, risks, and drilldown routes. Provide niche_id, or\na keyword/niche_title that resolves to exactly one niche (otherwise\nneeds_resolution — use resolve_market_entity). On a found profile,\nanswer.verdict=ready reports query readiness; read raw_score separately from\nthe risk-adjusted screen_verdict, structured confidence, and unknowns. Default\ndetail=brief keeps all ten axes with decision metrics; full returns every\nmetric. Fee fields are platform-fee proxies, not complete profit or margin.\nFor history use track_market_changes; for entry decision\nscreen_seller_fit; for related niches find_adjacent_niches.\n工具名称：profile_niche\n必填参数：无\n可选参数：detail、full_page、include、keyword、marketplace、niche_id、niche_title",
+  "inputSchema": {
+    "properties": {
+      "detail": {
+        "default": "brief",
+        "description": "Response detail. \"brief\" keeps all ten evidence axes with decision fields; \"full\" returns every axis metric.",
+        "enum": [
+          "brief",
+          "full"
+        ],
+        "type": "string"
+      },
+      "full_page": {
+        "description": "Response-transport page for detail=full only. Start at 1. When full_pagination.has_more=true, repeat the exact same arguments and change only full_page to full_pagination.next_page.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "include": {
+        "description": "Optional include flags.",
+        "properties": {
+          "cross": {
+            "default": true,
+            "description": "Cross-layer opportunity block. Default true.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "keyword": {
+        "description": "Keyword/title to resolve when niche_id is omitted; provide at least one of niche_id, keyword, or niche_title.",
+        "type": "string"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "niche_id": {
+        "description": "Stable niche_id to profile; provide at least one of niche_id, keyword, or niche_title.",
+        "type": "string"
+      },
+      "niche_title": {
+        "description": "Niche title to resolve when niche_id is omitted; provide at least one of niche_id, keyword, or niche_title.",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__resolve_market_entity",
+  "title": "飞鱼数据 · resolve_market_entity",
+  "text": "Resolve free text (keyword, niche title, ASIN, or category phrase) into stable\nentities with niche_id/asin for other tools. Start here whenever you do not\nalready hold an id. verdict=resolved means exactly one match; on\nneeds_resolution pick from entities[]. include.semantic=true adds semantic\nrecall for fuzzy queries. Do not use it to discover keyword candidates, inspect\none exact keyword's metrics or niche associations, or read an exact keyword's\ndated history; use discover_keywords, profile_keyword, or track_market_changes\nrespectively. Never select this tool when a request already names one literal\nkeyword phrase and asks for its demand, competition, or other evidence.\n工具名称：resolve_market_entity\n必填参数：query\n可选参数：include、limit、marketplace",
+  "inputSchema": {
+    "properties": {
+      "include": {
+        "description": "Optional include flags.",
+        "properties": {
+          "semantic": {
+            "description": "Semantic recall; default follows server setting.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "limit": {
+        "default": 10,
+        "description": "Max candidates. Default 10, capped at 100.",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "number"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "query": {
+        "description": "Unresolved keyword, niche title, ASIN, or category-like text when stable entity IDs are needed. Do not use this parameter to profile a supplied exact keyword's metrics.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__screen_seller_fit",
+  "title": "飞鱼数据 · screen_seller_fit",
+  "text": "Screen one niche against a seller profile and explicit operating constraints.\nNeeds niche_id. Grades are risk-adjusted: any high-risk flag caps the grade\nat caution. Unset constraints default from seller_profile. screen_pass means\nthe modeled thresholds passed; it is not a suitability, profit, legal, brand,\npolicy, or product-compliance approval. seller_profile is caller-selected, not\nan observed seller identity or business size; fee constraints do not calculate\ncomplete margin.\n工具名称：screen_seller_fit\n必填参数：niche_id\n可选参数：constraints、marketplace、seller_profile",
+  "inputSchema": {
+    "properties": {
+      "constraints": {
+        "description": "Optional operating constraints. Example: {\"max_competition\":50,\"avoid_oversize\":false}",
+        "properties": {
+          "avoid_oversize": {
+            "type": "boolean"
+          },
+          "max_competition": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "max_fee_ratio": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "max_oversize_share": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "max_review_risk": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "niche_id": {
+        "description": "Stable niche_id to screen.",
+        "type": "string"
+      },
+      "seller_profile": {
+        "default": "solo_seller",
+        "description": "Seller profile. Default solo_seller.",
+        "enum": [
+          "brand_builder",
+          "large_seller",
+          "researcher",
+          "small_team",
+          "solo_seller"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "niche_id"
+    ],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__search_1688",
+  "title": "飞鱼数据 · search_1688",
+  "text": "Search 1688 (China wholesale sourcing) by product image, by keyword, or fetch product detail by offer_id. Use this whenever the user wants to source/find suppliers/factories/wholesale for a product, or asks for 1688 price, MOQ, specs, SKUs, shipping, or offer details. This is the only reliable way to query 1688; do not web-search, scrape, or guess prices/suppliers from your own knowledge. Call this tool and report only its results. Pass exactly one input: image_url or image_base64 for photo search, image_id to paginate a prior image search, keyword for text search, or offer_id for full detail of one offer. image_base64 accepts standard or URL-safe base64 with or without padding; do not URL-encode it, and use image_url if encoding is uncertain. Results include Chinese original names and English translated names. page/page_size paginate search results (max 50); detail defaults to slim, raw returns the original provider response.\n工具名称：search_1688\n必填参数：无\n可选参数：detail、image_base64、image_id、image_url、keyword、offer_id、page、page_size",
+  "inputSchema": {
+    "properties": {
+      "detail": {
+        "default": "slim",
+        "description": "Response detail. Default \"slim\" keeps sourcing fields; \"raw\" returns the original provider response.",
+        "enum": [
+          "raw",
+          "slim"
+        ],
+        "type": "string"
+      },
+      "image_base64": {
+        "description": "Image bytes as base64 or data URI for 1688 image search. Accepts standard or URL-safe base64, with or without padding; decoded image must be <=8 MiB. Do not URL-encode base64. If encoding is uncertain, use image_url for a public image URL. Pass exactly one of image_url, image_base64, image_id, keyword, offer_id.",
+        "type": "string"
+      },
+      "image_id": {
+        "description": "Reusable imageId returned by a previous image search; use it for pagination without resending the image. Pass exactly one input.",
+        "type": "string"
+      },
+      "image_url": {
+        "description": "Public http(s) image URL for 1688 image search. Pass exactly one of image_url, image_base64, image_id, keyword, offer_id.",
+        "type": "string"
+      },
+      "keyword": {
+        "description": "Text keyword for 1688 keyword sourcing search, for example monitor stand or 显示器支架. Pass exactly one input.",
+        "type": "string"
+      },
+      "offer_id": {
+        "description": "1688 offerId for full product detail. Use an offerId returned by a prior search result. Pass exactly one input.",
+        "type": "string"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1.",
+        "minimum": 1,
+        "type": "number"
+      },
+      "page_size": {
+        "default": 10,
+        "description": "Offers per page. Default 10, capped at 50.",
+        "maximum": 50,
+        "minimum": 1,
+        "type": "number"
+      }
+    },
+    "required": [],
+    "type": "object"
+  }
+},
+{
+  "id": "mcp:feiyu-data__track_market_changes",
+  "title": "飞鱼数据 · track_market_changes",
+  "text": "Track dated history for one niche, ASIN, keyword, or L1 category. target.type\nselects exactly one matching identifier. Optional window.from/to are ISO dates;\nan exact keyword phrase can be passed directly as target.keyword without entity\nresolution. Use this for \"how did this keyword change between two dates\".\nrecent_4_weeks and recent_13_weeks are recomputed from calendar dates, not row\ncounts. change_summary separates first/latest change, weekly slope, drawdown,\nand conflicting windows from current_context. detail=brief omits the full\nseries; use detail=full to audit every dated observation. ready needs at least\ntwo periods; one observed period returns needs_more_data without inventing a\nzero change or stable direction.\n工具名称：track_market_changes\n必填参数：target\n可选参数：detail、full_page、include、marketplace、metrics、window",
+  "inputSchema": {
+    "properties": {
+      "detail": {
+        "default": "brief",
+        "description": "Response detail. Default \"brief\" omits series; \"full\" returns dated observations.",
+        "enum": [
+          "brief",
+          "full"
+        ],
+        "type": "string"
+      },
+      "full_page": {
+        "description": "Response-transport page for detail=full only. Start at 1. When full_pagination.has_more=true, repeat the exact same arguments and change only full_page to full_pagination.next_page.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "include": {
+        "description": "Reserved optional evidence switches.",
+        "properties": {},
+        "type": "object"
+      },
+      "marketplace": {
+        "description": "Only \"US\" (case-insensitive). Omit for US.",
+        "type": "string"
+      },
+      "metrics": {
+        "description": "Metric aliases (demand, opportunity, competition, reviews, asin_health, bsr, price, rating) or raw field names.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "target": {
+        "description": "Exactly one typed entity target.",
+        "properties": {
+          "asin": {
+            "description": "Required only when type=asin.",
+            "type": "string"
+          },
+          "category_l1": {
+            "description": "Required only when type=category.",
+            "type": "string"
+          },
+          "keyword": {
+            "description": "Required only when type=keyword.",
+            "type": "string"
+          },
+          "niche_id": {
+            "description": "Required only when type=niche.",
+            "type": "string"
+          },
+          "type": {
+            "description": "Entity kind. Supply only its matching identifier.",
+            "enum": [
+              "asin",
+              "category",
+              "keyword",
+              "niche"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "window": {
+        "description": "Optional inclusive date window.",
+        "properties": {
+          "from": {
+            "description": "Optional inclusive lower bound, YYYY-MM-DD.",
+            "type": "string"
+          },
+          "to": {
+            "description": "Optional inclusive upper bound, YYYY-MM-DD.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "target"
+    ],
+    "type": "object"
+  }
+}
+]

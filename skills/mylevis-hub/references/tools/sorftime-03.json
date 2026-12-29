@@ -1,0 +1,349 @@
+[
+{
+  "id": "mcp:sorftime__walmart_category_report",
+  "title": "Sorftime 跨境电商数据 · 查看 Walmart 类目市场统计",
+  "text": "查看类目 Top100 商品的销售规模、品牌与卖家集中度、自营占比、价格和评价分布；商品排名需另行查询。\n工具名称：walmart_category_report\n必填参数：node_id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Category NodeId. Example: 90546",
+        "type": "string"
+      }
+    },
+    "required": [
+      "node_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query Walmart category market statistical report, return sales scale, brand and seller monopoly degree, Walmart-owned share, price range, average variation count, average WFS fee and review distribution statistical results of Top100 products in this category, excluding product rankings."
+},
+{
+  "id": "mcp:sorftime__walmart_category_report_by_node_id",
+  "title": "Sorftime 跨境电商数据 · 查看 Walmart 类目畅销报告",
+  "text": "指定类目，查看当前最畅销的 100 个商品的数据报告。\n工具名称：walmart_category_report_by_node_id\n必填参数：node_id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "The leaf category nodeId to query this specific category data.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "node_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the real-time Top 100 best-selling product data report for a specified category on the Walmart e-commerce platform."
+},
+{
+  "id": "mcp:sorftime__walmart_category_search_from_name",
+  "title": "Sorftime 跨境电商数据 · 搜索 Walmart 类目",
+  "text": "输入名称，查找相关类目及节点编号。\n工具名称：walmart_category_search_from_name\n必填参数：name\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "name": {
+        "description": "The category name to search for.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Search related category markets on Walmart by name. Used to obtain category node IDs and category names."
+},
+{
+  "id": "mcp:sorftime__walmart_category_tree",
+  "title": "Sorftime 跨境电商数据 · 浏览 Walmart 类目结构",
+  "text": "查看 Walmart 商品类目层级。\n工具名称：walmart_category_tree\n必填参数：无\n可选参数：node_id",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Optional: if specified, returns the child categories of this node_id; if not specified, returns the top-level and second-level categories. Data type: string.",
+        "type": "string",
+        "default": ""
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Query the product category structure on the Walmart platform."
+},
+{
+  "id": "mcp:sorftime__walmart_keyword_detail",
+  "title": "Sorftime 跨境电商数据 · 查看 Walmart 热搜词详情",
+  "text": "指定热搜词，查看详细数据。\n工具名称：walmart_keyword_detail\n必填参数：keyword\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "description": "The keyword to query.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the details of a hot-search keyword on the Walmart e-commerce platform."
+},
+{
+  "id": "mcp:sorftime__walmart_keyword_extends",
+  "title": "Sorftime 跨境电商数据 · 拓展 Walmart 相关关键词",
+  "text": "输入热搜词，寻找关联词与长尾词。\n工具名称：walmart_keyword_extends\n必填参数：keyword\n可选参数：page",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "description": "The keyword to query.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the extension keywords of a hot-search keyword on the Walmart e-commerce platform; can be used by sellers to look up related keywords, discover long-tail keywords, or mine personalized needs."
+},
+{
+  "id": "mcp:sorftime__walmart_keyword_list",
+  "title": "Sorftime 跨境电商数据 · 浏览 Walmart 实时热搜词",
+  "text": "查看热搜词列表，按月搜索量排序。\n工具名称：walmart_keyword_list\n必填参数：rank_max、rank_min\n可选参数：page",
+  "inputSchema": {
+    "properties": {
+      "rank_min": {
+        "description": "The start of the rank range (e.g. 1).",
+        "type": "integer"
+      },
+      "rank_max": {
+        "description": "The end of the rank range (e.g. 100).",
+        "type": "integer"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "rank_max",
+      "rank_min"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the real-time hot-search keyword list on the Walmart e-commerce platform, sorted by monthly search volume."
+},
+{
+  "id": "mcp:sorftime__walmart_keyword_search_from_name",
+  "title": "Sorftime 跨境电商数据 · 按名称查询 Walmart 热搜词",
+  "text": "输入关键词名称，查找相应热搜词。\n工具名称：walmart_keyword_search_from_name\n必填参数：name\n可选参数：page",
+  "inputSchema": {
+    "properties": {
+      "name": {
+        "description": "The keyword name to query.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query a hot-search keyword on the Walmart e-commerce platform by name."
+},
+{
+  "id": "mcp:sorftime__walmart_keyword_search_results",
+  "title": "Sorftime 跨境电商数据 · 查看 Walmart 关键词自然结果",
+  "text": "指定热搜词，查看近 15 天自然搜索位置中的商品。\n工具名称：walmart_keyword_search_results\n必填参数：keyword\n可选参数：page",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "description": "The keyword to query.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the natural-position product list in the last 15 days' search results for a hot-search keyword on the Walmart e-commerce platform."
+},
+{
+  "id": "mcp:sorftime__walmart_product_content",
+  "title": "Sorftime 跨境电商数据 · 查看 Walmart 商品内容素材",
+  "text": "获取商品图片链接、属性与变体详情。\n工具名称：walmart_product_content\n必填参数：product_id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "description": "Product ID, single product ID query only.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query single Walmart product content material: full image links, product attributes and variant details."
+},
+{
+  "id": "mcp:sorftime__walmart_product_detail_by_product_id",
+  "title": "Sorftime 跨境电商数据 · 查看 Walmart 商品详情",
+  "text": "输入商品编号，获取 Walmart 商品详细资料。\n工具名称：walmart_product_detail_by_product_id\n必填参数：product_id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "description": "Product ID, single product ID query only.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the details of a product on the Walmart e-commerce platform."
+},
+{
+  "id": "mcp:sorftime__walmart_product_search_from_name",
+  "title": "Sorftime 跨境电商数据 · 按名称寻找 Walmart 商品",
+  "text": "输入名称，每次获取最多 20 个相关商品。\n工具名称：walmart_product_search_from_name\n必填参数：name\n可选参数：page、query_type",
+  "inputSchema": {
+    "properties": {
+      "name": {
+        "description": "The product name to search for.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1.",
+        "type": "integer",
+        "default": 1
+      },
+      "query_type": {
+        "description": "Query method: 1=Query products by name(default), 2=Query products by seller, 3=Query products by brand. Defaults to 1 when not provided.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Search Walmart products by name, returning up to 20 products per call."
+},
+{
+  "id": "mcp:sorftime__walmart_product_traffic_terms",
+  "title": "Sorftime 跨境电商数据 · 反查 Walmart 商品流量词",
+  "text": "指定商品，查看近期带来搜索曝光的关键词。\n工具名称：walmart_product_traffic_terms\n必填参数：product_id\n可选参数：page",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "description": "The product ID to be queried.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Reverse-lookup keywords for a product on the Walmart e-commerce platform, returns the keywords the product has been exposed under recently."
+},
+{
+  "id": "mcp:sorftime__walmart_product_trend_by_product_id",
+  "title": "Sorftime 跨境电商数据 · 跟踪 Walmart 商品变化",
+  "text": "指定商品，查看月销量、销售额等历史趋势。\n工具名称：walmart_product_trend_by_product_id\n必填参数：product_id\n可选参数：begin_date、end_date、trend_type",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "description": "Product ID, single product ID query only.",
+        "type": "string"
+      },
+      "trend_type": {
+        "description": "The trend type to query",
+        "type": "string",
+        "enum": [
+          "Price",
+          "Rank",
+          "Reviews",
+          "SalesAmount",
+          "SalesVolume",
+          "Star",
+          "Unknown"
+        ],
+        "default": "Unknown"
+      },
+      "begin_date": {
+        "description": "The start time for historical lookback (format: yyyy-MM-dd), defaults (when not passed, or when the parameter is invalid) to return data for the last 1 years.",
+        "type": "string",
+        "default": ""
+      },
+      "end_date": {
+        "description": "The end time for historical lookback (format: yyyy-MM-dd), defaults (when not passed, or when the parameter is invalid) to return data up to the current time.",
+        "type": "string",
+        "default": ""
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the historical trend data of a product on the Walmart e-commerce platform, supports multi-dimensional trend analysis such as monthly sales volume / sales amount / price / rank / reviews / star rating."
+},
+{
+  "id": "mcp:sorftime__walmart_product_variation_sales_by_product_id",
+  "title": "Sorftime 跨境电商数据 · 比较 Walmart 变体销量",
+  "text": "指定商品，查看各子商品的销量构成。\n工具名称：walmart_product_variation_sales_by_product_id\n必填参数：product_id\n可选参数：begin_date、end_date、page",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "description": "Product ID, single product ID query only.",
+        "type": "string"
+      },
+      "begin_date": {
+        "description": "The query start date (format: yyyy-MM-dd), defaults (when not passed, or when the parameter is invalid) to return data for the last 30 days.",
+        "type": "string",
+        "default": ""
+      },
+      "end_date": {
+        "description": "The query end date (format: yyyy-MM-dd), defaults (when not passed, or when the parameter is invalid) to return data up to the current time.",
+        "type": "string",
+        "default": ""
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the variation (child item) sales breakdown of a product on the Walmart e-commerce platform."
+}
+]

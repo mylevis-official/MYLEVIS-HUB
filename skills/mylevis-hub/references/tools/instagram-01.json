@@ -1,0 +1,627 @@
+[
+{
+  "id": "mcp:instagram__activity",
+  "title": "Instagram 数据分析 · 了解粉丝活跃时段",
+  "text": "查看账号受众的活跃时间分布，辅助安排内容发布时间。\n工具名称：activity\n必填参数：cid\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "cid": {
+        "default": "INST:17841400005463628",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "cid"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Returns data for plotting the activity time graph of account users. Helps to understand when it is better to publish content and make integrations with influencers\n\n![](https://36627.selcdn.ru/jagajam-static/000000012_df890402-1ba3-4da4-855b-84c4f5e43df6_f.png?time=1666777428)"
+},
+{
+  "id": "mcp:instagram__feed",
+  "title": "Instagram 数据分析 · 查看账号内容表现",
+  "text": "指定时间范围，查看帖子列表及其表现指标。\n工具名称：feed\n必填参数：cid、from、to\n可选参数：force、isAd、sort、type",
+  "inputSchema": {
+    "properties": {
+      "cid": {
+        "default": "INST:17841400005463628",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "force": {
+        "description": "true - for priority data analysis and frequent statistics updates",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "from": {
+        "default": "01.11.2023",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "isAd": {
+        "description": "Filter for only paid content",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "boolean"
+      },
+      "sort": {
+        "default": "date",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "to": {
+        "default": "30.11.2023",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "type": {
+        "description": "stories* - testing, for Instagram only",
+        "enum": [
+          "mentions",
+          "posts",
+          "stories"
+        ],
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "cid",
+      "from",
+      "to"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Returns a list of posts with all metrics for the period.\n\nThe effectiveness of hashtags, post types and text length\n\n![](https://36627.selcdn.ru/jagajam-static/000000012_e1767a2c-31de-4501-9279-661f7c03e8c1_f.png?time=1666776603)"
+},
+{
+  "id": "mcp:instagram__post_by_url",
+  "title": "Instagram 数据分析 · 查看单条帖子数据",
+  "text": "输入帖子链接，查看点赞、评论和浏览次数。\n工具名称：post_by_url\n必填参数：postUrl\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "postUrl": {
+        "default": "https://www.instagram.com/p/C1hfPhUiwo3/",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "postUrl"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Return instagram post likes, comments and views count"
+},
+{
+  "id": "mcp:instagram__profile_by_id",
+  "title": "Instagram 数据分析 · 查看账号与粉丝画像",
+  "text": "输入账号编号，查看账号统计和受众人口特征。\n工具名称：profile_by_id\n必填参数：cid\n可选参数：force",
+  "inputSchema": {
+    "properties": {
+      "cid": {
+        "default": "INST:17841400005463628",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "force": {
+        "description": "true - for priority data analysis and frequent statistics updates",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "cid"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get full profile information with statistics and audience demographics. \nCategory/Interests, Gender, Age, Location, Followers, Engagement Rate, Fake Followers, Contact email, Quality Score, Verified, Average Interactions, Average Likes, Average Comments, Average Reels Views, Average Reels Likes, Average Reels Comments, Audience genders, Audience Ages, Audience Locations, Lasts Posts, Last Mentions, ...\n\n![](https://36627.selcdn.ru/jagajam-static/000000012_c1e975d2-1d9a-4caa-96b7-b7752981c4bd_f.png?time=1687506046)"
+},
+{
+  "id": "mcp:instagram__profile_by_url",
+  "title": "Instagram 数据分析 · profile_by_url",
+  "text": "Get full profile information with statistics and audience demographics.\nCategory/Interests, Gender, Age, Location, Followers, Engagement Rate, Fake Followers, Contact email, Quality Score, Verified, Average Interactions, Average Likes, Average Comments, Average Reels Views, Average Reels Likes, Average Reels Comments, Audience genders, Audience Ages, Audience Locations, Lasts Posts, Last Mentions\n\n![](https://36627.selcdn.ru/jagajam-static/000000012_c1e975d2-1d9a-4caa-96b7-b7752981c4bd_f.png?time=1687506046)\n工具名称：profile_by_url\n必填参数：url\n可选参数：force",
+  "inputSchema": {
+    "properties": {
+      "force": {
+        "description": "true - for priority data analysis and frequent statistics updates",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "url": {
+        "default": "https://www.instagram.com/therock/",
+        "description": "Examples of supported links:\n- https://www.instagram.com/therock\n- https://www.youtube.com/@MrBeast\n- https://www.youtube.com/channel/UCX6OQ3DkcsbYNE6H8uQQuVA\n- https://twitter.com/elonmusk\n- https://www.tiktok.com/@khaby.lame\n- https://www.facebook.com/Cristiano\n- https://www.facebook.com/81221197163\n- https://t.me/leoday\n- https://t.me/+ScL1FOCgJCbFNJK1\n- https://invite.viber.com/?g2=AQAGCOf9fAfodUjTJ2eu0bvZfPilQclFohUfrZOzfJ%2Fflf2HRk%2B5YPlYqr0HIiXj\n- https://ok.ru/piratetreasures\n- https://ok.ru/group/53008333209712\n- https://dzen.ru/tastyminute\n- https://dzen.ru/id/5e6329bdee97541f751b299a\n- https://tenchat.ru/chatgpt\n- https://rutube.ru/channel/23502473\n- https://rutube.ru/metainfo/tv/10\n- https://vc.ru/marketing\n- https://vc.ru/s/sokr\n- https://vc.ru/u/781084-masha-cepeleva",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:instagram__retrospective",
+  "title": "Instagram 数据分析 · 跟踪账号增长趋势",
+  "text": "选择时间范围，查看粉丝、发帖和互动等指标的历史变化。\n工具名称：retrospective\n必填参数：cid、from、to\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "cid": {
+        "default": "INST:17841400005463628",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "from": {
+        "default": "01.09.2022",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "to": {
+        "default": "03.09.2022",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "cid",
+      "from",
+      "to"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Returns the history of the number of subscribers, posts, interactions, likes, comments, reposts, engagement for the selected period by day and in total for the period\n\n![](https://36627.selcdn.ru/jagajam-static/000000012_1f14d181-31f7-40ea-b957-fac40f8eee6f_f.png?time=1666779218)"
+},
+{
+  "id": "mcp:instagram__search",
+  "title": "Instagram 数据分析 · 寻找品牌与达人",
+  "text": "设置筛选条件，从品牌和达人库中查找匹配账号。\n工具名称：search\n必填参数：page、perPage\n可选参数：ages、audienceAges、audienceGenders、audienceLocations、genders、isContactEmail、isVerified、locations、maxAge、maxAudienceAge、maxComments、maxER、maxFakeFollowers、maxInteractions、maxLikes、maxQualityScore、maxUsersCount、maxVideoComments、maxVideoLikes、maxVideoViews、maxViews、minAge、minAudienceAge、minAudienceAgePercent、minAudienceGendersPercent、minAudienceLocationsPercent、minComments、minER、minFakeFollowers、minInteractions、minLikes、minQualityScore、minUsersCount、minVideoComments、minVideoLikes、minVideoViews、minViews、q、socialTypes、sort、tags、trackTotal",
+  "inputSchema": {
+    "properties": {
+      "ages": {
+        "description": "Account age (for influencer)\n0_18\n18_21\n21_24\n24_27\n27_30\n30_35\n35_45\n45_100",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "audienceAges": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "audienceGenders": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "audienceLocations": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "genders": {
+        "description": "Account gender (for influencer)\nm - Male\nf - Female",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "isContactEmail": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "boolean"
+      },
+      "isVerified": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "boolean"
+      },
+      "locations": {
+        "default": "united-states",
+        "description": "Account location (country or city)\nfrom Tags",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "maxAge": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "maxAudienceAge": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "maxComments": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "maxER": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "maxFakeFollowers": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "maxInteractions": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "maxLikes": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "maxQualityScore": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "maxUsersCount": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "maxVideoComments": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "maxVideoLikes": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "maxVideoViews": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "maxViews": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minAge": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minAudienceAge": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minAudienceAgePercent": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minAudienceGendersPercent": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minAudienceLocationsPercent": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minComments": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minER": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minFakeFollowers": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minInteractions": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minLikes": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minQualityScore": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minUsersCount": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minVideoComments": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minVideoLikes": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minVideoViews": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "minViews": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "page": {
+        "default": "1",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "perPage": {
+        "default": "10",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "q": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "socialTypes": {
+        "default": "INST,FB",
+        "description": "INST - Instagram\nFB - Facebook\nTW - Twitter\nYT - YouTube\nTT - TikTok\nTG - Telegram",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "sort": {
+        "default": "-score",
+        "description": "-score - by Relevance\n-usersCount - by Followers\n-avgViews - by Views\n-avgER - by Engagement Rate\n-qualityScore - by Quality Score",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "tags": {
+        "description": "from Tags",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "trackTotal": {
+        "default": "true",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "page",
+      "perPage"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Search in the database of brands and influencers by parameters:\n- Keywords in the title, description, account link\n- Filtering by categories, account types, interests and other tags\n- Demographics of subscribers (country, city, gender, age)\n- Social network\n- Number of subscribers\n- Average Engagement per post\n- Average number of post views\n- Sort by relevance, percentage of selected audience or number of selected audience"
+},
+{
+  "id": "mcp:instagram__tags",
+  "title": "Instagram 数据分析 · 查看账号标签",
+  "text": "查看用于标记账号的标签。\n工具名称：tags\n必填参数：limit、type\n可选参数：parent、q",
+  "inputSchema": {
+    "properties": {
+      "limit": {
+        "default": "100",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "parent": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "q": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "type": {
+        "default": "location",
+        "description": "location, country, city, category, type, interest",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "limit",
+      "type"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Returns all tags with which accounts are marked.\nYou can filter the desired tags and nesting."
+}
+]

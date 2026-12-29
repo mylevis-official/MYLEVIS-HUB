@@ -1,0 +1,3624 @@
+[
+{
+  "id": "mcp:signa__get_entity_trademarks",
+  "title": "商标查询 · 查询企业旗下商标",
+  "text": "指定企业，查看跨归属局汇总的旗下商标。\n工具名称：get_entity_trademarks\n必填参数：id\n可选参数：allow_partial、application_number、attorney_firm_name、attorney_id、challenge_states、cursor、designation_date_gt、designation_date_gte、designation_date_lt、designation_date_lte、entity_group_not、entity_id_not、expiry_date_gt、expiry_date_gte、expiry_date_lt、expiry_date_lte、fields、filing_basis、filing_date_gt、filing_date_gte、filing_date_lt、filing_date_lte、filing_route、firm_id、first_use_anywhere_date_gt、first_use_anywhere_date_gte、first_use_anywhere_date_lt、first_use_anywhere_date_lte、first_use_in_commerce_date_gt、first_use_in_commerce_date_gte、first_use_in_commerce_date_lt、first_use_in_commerce_date_lte、goods_services_text、has_media、has_proceedings、highlights、include、include_family、include_timing、include_total、international_registrations、ir_number、is_madrid、is_retracted、is_series_mark、jurisdictions、limit、mark_feature_type、mark_legal_category、mark_text_contains、mark_text_ends_with、mark_text_is、mark_text_not_contains、mark_text_not_ends_with、mark_text_not_is、mark_text_not_pattern、mark_text_not_starts_with、mark_text_not_word、mark_text_pattern、mark_text_starts_with、mark_text_word、nice_classes、office、offices、opposition_closes_gte、opposition_closes_lte、opposition_status、origin_office_code、owner_country、owner_has_lei、owner_id_not、owner_lei、owner_name、owner_name_match、owner_publicly_traded、owner_ticker、priority_date_gt、priority_date_gte、priority_date_lt、priority_date_lte、publication_date_gt、publication_date_gte、publication_date_lt、publication_date_lte、q、register_type、registration_date_gt、registration_date_gte、registration_date_lt、registration_date_lte、registration_number、renewal_due_date_gt、renewal_due_date_gte、renewal_due_date_lt、renewal_due_date_lte、right_kind、scope_kind、seniority_claims、similarity、sort、status_effective_date_gt、status_effective_date_gte、status_effective_date_lt、status_effective_date_lte、status_primary、status_reason、status_stage、termination_date_gt、termination_date_gte、termination_date_lt、termination_date_lte、territory_match、trademark_ids_not、updated_at_gt、updated_at_gte、updated_at_lt、updated_at_lte、us_design_codes、vienna_codes",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Entity ID (ent_...)"
+      },
+      "q": {
+        "type": "string",
+        "description": "Search text within this entity's trademarks, ranked through the similarity channels (1-500 characters; one is enough here). One text only: a list of terms is searched with /v1/trademarks."
+      },
+      "similarity": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "embedded",
+            "fuzzy",
+            "identical",
+            "lookalike",
+            "phonetic"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Similarity channels for q, comma-separated: identical, fuzzy, embedded, phonetic, lookalike. Default identical,fuzzy,embedded,lookalike; identical is always on. Requires q."
+      },
+      "mark_text_is": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the whole mark equals the value (case, accents, punctuation, spacing and trademark notices ignored). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_word": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the value appears as a whole word (or consecutive words) of the mark. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_starts_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the mark begins with the value (case, accents, punctuation and spacing folded). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_ends_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the mark ends with the value (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_contains": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the value appears anywhere in the mark (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_pattern": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where `*` matches any run, `?` one character, `\\` escapes the next character; everything else is literal. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_is": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the whole mark equals the value (case, accents, punctuation, spacing and trademark notices ignored). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_word": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the value appears as a whole word (or consecutive words) of the mark. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_starts_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the mark begins with the value (case, accents, punctuation and spacing folded). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_ends_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the mark ends with the value (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_contains": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the value appears anywhere in the mark (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_pattern": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where `*` matches any run, `?` one character, `\\` escapes the next character; everything else is literal. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "entity_id_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks whose owners are linked to these entities (ent_...). Repeat the key for several ids."
+      },
+      "entity_group_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks linked to any entity in these entities' corporate families (ent_...). Repeat the key for several ids."
+      },
+      "owner_id_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks held by these owners (own_...). Repeat the key for several ids."
+      },
+      "trademark_ids_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude these trademarks (tm_...); on the grouped view, the family row containing them. Up to 1000. Repeat the key for several ids."
+      },
+      "allow_partial": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Return 200 with search_meta.complete=false when the engine times out or a shard fails, instead of 503. Default false."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Sort field(s), comma-separated, - prefix for desc. Default: relevance with q, mark text order with a mark_text filter and no q, otherwise -filing_date."
+      },
+      "status_primary": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "mixed",
+            "pending",
+            "unknown"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by primary status. Accepts a single value or comma-separated list. Valid values: pending, active, inactive, unknown, mixed. \"mixed\" matches grouped IR rows whose designations disagree; it applies to the grouped view only, and a request served one row per record (international_registrations=expanded, or a grouped fallback) that filters on it is a 400."
+      },
+      "status_stage": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "abandoned",
+            "allowed",
+            "cancelled",
+            "examining",
+            "expired",
+            "filed",
+            "invalidated",
+            "mixed",
+            "opposition_period",
+            "pending_cancellation",
+            "pending_issuance",
+            "pending_opposition",
+            "pending_publication",
+            "published",
+            "refused",
+            "registered",
+            "surrendered",
+            "unknown",
+            "withdrawn"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by status stage(s). \"mixed\" matches grouped IR rows whose designations disagree; it applies to the grouped view only, and a request served one row per record (international_registrations=expanded, or a grouped fallback) that filters on it is a 400."
+      },
+      "status_reason": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "abandoned",
+            "cancelled",
+            "expired",
+            "invalidated",
+            "other",
+            "refused",
+            "revoked",
+            "surrendered",
+            "withdrawn"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by status reason(s)"
+      },
+      "challenge_states": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "appeal_pending",
+            "cancellation_pending",
+            "court_pending",
+            "invalidation_pending",
+            "opposition_pending",
+            "other_pending"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by challenge state(s)"
+      },
+      "mark_feature_type": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "color",
+            "combined",
+            "figurative",
+            "hologram",
+            "motion",
+            "multimedia",
+            "other",
+            "pattern",
+            "position",
+            "scent",
+            "sound",
+            "taste",
+            "texture",
+            "three_d",
+            "unknown",
+            "word"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by mark feature type(s)"
+      },
+      "mark_legal_category": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "certification",
+            "collective",
+            "collective_membership",
+            "defensive",
+            "geographical_indication",
+            "guarantee",
+            "other",
+            "standard",
+            "unknown"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by mark legal category(s)"
+      },
+      "right_kind": {
+        "type": "string",
+        "enum": [
+          "commercial_notice",
+          "geographical_indication",
+          "other",
+          "trade_name",
+          "trademark"
+        ],
+        "description": "Filter by right kind. Valid values: trademark, trade_name, commercial_notice, geographical_indication, other."
+      },
+      "filing_route": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "direct_national",
+            "direct_regional",
+            "divisional",
+            "madrid_designation",
+            "madrid_ir",
+            "transformation",
+            "unknown"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by filing route(s)"
+      },
+      "scope_kind": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "international_registration",
+            "national",
+            "regional"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by scope kind(s)"
+      },
+      "application_number": {
+        "type": "string",
+        "description": "Application number (requires office)"
+      },
+      "registration_number": {
+        "type": "string",
+        "description": "Registration number (requires office)"
+      },
+      "ir_number": {
+        "type": "string",
+        "description": "International registration number"
+      },
+      "office": {
+        "type": "string",
+        "description": "Office code (required with application_number or registration_number)"
+      },
+      "origin_office_code": {
+        "type": "string",
+        "description": "Madrid origin office code"
+      },
+      "jurisdictions": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by jurisdiction code(s) (UK is read as GB, WIPO as WO)"
+      },
+      "territory_match": {
+        "type": "string",
+        "enum": [
+          "direct",
+          "protection"
+        ],
+        "description": "How jurisdictions filters match: protection (default - includes regional rights whose membership covers the requested territory, e.g. a EUTM for jurisdictions=FR) or direct (literal territory legs only)."
+      },
+      "offices": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by office code(s)"
+      },
+      "owner_country": {
+        "type": "string",
+        "description": "Filter by owner country code. Two-letter country code, case-insensitive. Office spellings match too: `EU` and `EM` both match records stored under either, as do `GB` and `UK` (`WIPO` is read as `WO`). Historical codes such as `DD` or `SU` are accepted; an empty value is no filter; a value that is not a two-letter code returns 400 `unknown_country_code`."
+      },
+      "nice_classes": {
+        "items": {
+          "type": "integer"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by Nice class number(s)"
+      },
+      "vienna_codes": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by Vienna code(s)"
+      },
+      "us_design_codes": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by U.S. design search code(s)"
+      },
+      "filing_basis": {
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}:[A-Z0-9]+$"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by namespaced filing basis code(s), e.g. US:1A"
+      },
+      "register_type": {
+        "type": "string",
+        "maxLength": 64,
+        "minLength": 1,
+        "description": "Filter by the office register (`register.type`), e.g. principal or supplemental (US) or the CIPO register category (CA). Case-insensitive."
+      },
+      "opposition_status": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "not_started",
+          "open",
+          "unknown"
+        ],
+        "description": "Filter by derived opposition window status: open, not_started, closed, or unknown."
+      },
+      "opposition_closes_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Opposition window closes on or after this date (YYYY-MM-DD)."
+      },
+      "opposition_closes_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Opposition window closes on or before this date (YYYY-MM-DD)."
+      },
+      "seniority_claims": {
+        "type": "string",
+        "enum": [
+          "claimed",
+          "none",
+          "unknown"
+        ],
+        "description": "Filter by seniority claim state: claimed, none, or unknown."
+      },
+      "goods_services_text": {
+        "type": "string",
+        "description": "Filter by goods/services text"
+      },
+      "filing_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filing date >= (YYYY-MM-DD)"
+      },
+      "filing_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filing date > (YYYY-MM-DD)"
+      },
+      "filing_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filing date <= (YYYY-MM-DD)"
+      },
+      "filing_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filing date < (YYYY-MM-DD)"
+      },
+      "registration_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Registration date >= (YYYY-MM-DD)"
+      },
+      "registration_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Registration date > (YYYY-MM-DD)"
+      },
+      "registration_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Registration date <= (YYYY-MM-DD)"
+      },
+      "registration_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Registration date < (YYYY-MM-DD)"
+      },
+      "expiry_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Expiry date >= (YYYY-MM-DD)"
+      },
+      "expiry_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Expiry date > (YYYY-MM-DD)"
+      },
+      "expiry_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Expiry date <= (YYYY-MM-DD)"
+      },
+      "expiry_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Expiry date < (YYYY-MM-DD)"
+      },
+      "renewal_due_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Renewal due date >= (YYYY-MM-DD)"
+      },
+      "renewal_due_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Renewal due date > (YYYY-MM-DD)"
+      },
+      "renewal_due_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Renewal due date <= (YYYY-MM-DD)"
+      },
+      "renewal_due_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Renewal due date < (YYYY-MM-DD)"
+      },
+      "publication_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Publication date >= (YYYY-MM-DD)"
+      },
+      "publication_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Publication date > (YYYY-MM-DD)"
+      },
+      "publication_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Publication date <= (YYYY-MM-DD)"
+      },
+      "publication_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Publication date < (YYYY-MM-DD)"
+      },
+      "designation_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date on or after (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "designation_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date after (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "designation_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date on or before (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "designation_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date before (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "status_effective_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Status effective date >= (YYYY-MM-DD)"
+      },
+      "status_effective_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Status effective date > (YYYY-MM-DD)"
+      },
+      "status_effective_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Status effective date <= (YYYY-MM-DD)"
+      },
+      "status_effective_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Status effective date < (YYYY-MM-DD)"
+      },
+      "priority_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Priority date >= (YYYY-MM-DD)"
+      },
+      "priority_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Priority date > (YYYY-MM-DD)"
+      },
+      "priority_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Priority date <= (YYYY-MM-DD)"
+      },
+      "priority_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Priority date < (YYYY-MM-DD)"
+      },
+      "first_use_anywhere_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use anywhere date >= (YYYY-MM-DD)"
+      },
+      "first_use_anywhere_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use anywhere date > (YYYY-MM-DD)"
+      },
+      "first_use_anywhere_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use anywhere date <= (YYYY-MM-DD)"
+      },
+      "first_use_anywhere_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use anywhere date < (YYYY-MM-DD)"
+      },
+      "first_use_in_commerce_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use in commerce date >= (YYYY-MM-DD)"
+      },
+      "first_use_in_commerce_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use in commerce date > (YYYY-MM-DD)"
+      },
+      "first_use_in_commerce_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use in commerce date <= (YYYY-MM-DD)"
+      },
+      "first_use_in_commerce_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use in commerce date < (YYYY-MM-DD)"
+      },
+      "termination_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Termination date >= (YYYY-MM-DD)"
+      },
+      "termination_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Termination date > (YYYY-MM-DD)"
+      },
+      "termination_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Termination date <= (YYYY-MM-DD)"
+      },
+      "termination_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Termination date < (YYYY-MM-DD)"
+      },
+      "updated_at_gte": {
+        "type": "string",
+        "description": "Updated at >= (YYYY-MM-DD or ISO 8601)"
+      },
+      "updated_at_gt": {
+        "type": "string",
+        "description": "Updated at > (YYYY-MM-DD or ISO 8601)"
+      },
+      "updated_at_lte": {
+        "type": "string",
+        "description": "Updated at <= (YYYY-MM-DD or ISO 8601)"
+      },
+      "updated_at_lt": {
+        "type": "string",
+        "description": "Updated at < (YYYY-MM-DD or ISO 8601)"
+      },
+      "owner_name": {
+        "type": "string",
+        "description": "Filter by owner name. Case and accents are ignored. By default every word must match, in any order, with other words allowed between them, so `KG Mobility` also matches `e-mobility ... Co. KG`. Set owner_name_match=phrase to require the words next to each other and in order. For one exact owner use owner_id."
+      },
+      "owner_name_match": {
+        "type": "string",
+        "enum": [
+          "all_words",
+          "phrase"
+        ],
+        "description": "How owner_name matches. all_words (default): every word, in any order. phrase: the words next to each other and in order within one owner name, so `KG Mobility` matches `KG Mobility Corp.` but not `e-mobility ... Co. KG`. Punctuation, case and accents are ignored. Requires owner_name."
+      },
+      "attorney_id": {
+        "type": "string",
+        "description": "Filter by attorney ID (att_...)"
+      },
+      "firm_id": {
+        "type": "string",
+        "description": "Filter by firm ID (firm_...)"
+      },
+      "attorney_firm_name": {
+        "type": "string",
+        "description": "Filter by attorney/firm name (fuzzy)"
+      },
+      "has_media": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by media presence"
+      },
+      "has_proceedings": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by proceedings presence"
+      },
+      "is_madrid": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter Madrid marks"
+      },
+      "is_retracted": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter retracted marks"
+      },
+      "is_series_mark": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter series marks"
+      },
+      "international_registrations": {
+        "type": "string",
+        "enum": [
+          "expanded",
+          "grouped"
+        ],
+        "description": "International registration presentation. Default grouped → one row per mark/IR. Use expanded for one row per Madrid designation."
+      },
+      "include": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "full_goods_services",
+            "match_details"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Comma-separated optional row projections. `full_goods_services` returns full classifications[].goods_services_text. `match_details` adds match.details (the matched lanes and the ranking factors applied) to each hit."
+      },
+      "fields": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Sparse top-level field projection. id and object are always retained. Fields you do not request are omitted, although the response schema lists every field."
+      },
+      "owner_publicly_traded": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by public trading status."
+      },
+      "owner_has_lei": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by LEI presence."
+      },
+      "owner_ticker": {
+        "type": "string",
+        "description": "Filter by exact ticker symbol (uppercased server-side)."
+      },
+      "owner_lei": {
+        "type": "string",
+        "description": "Filter by exact LEI (uppercased server-side)."
+      },
+      "include_family": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, expand the trademark set to this entity AND all of its family-tree descendants (via direct parents, falling back to nearest listed ancestry only when there is no direct parent; a bounded cycle-safe downward walk), then run the same query over the expanded entity set. Default false (this entity only). A family graph larger than the walk bounds returns 422 (family_graph_too_large)."
+      },
+      "include_total": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, returns total_count in the pagination object (exact up to 10,000, then total_count_approximate=true)."
+      },
+      "highlights": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, includes highlight snippets for a ranked q."
+      },
+      "include_timing": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, includes timing breakdown."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor from previous response"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "List an entity's trademarks (summary tier): every mark whose owner is linked to the entity, with full Appendix A filter support. Scoped exactly like GET /v1/trademarks?entity_id= (the same resolved entity ids, no member-owner cap), so both return the same set for the same entity; the difference is that a missing entity is a 404 here and an empty page there. Rate class: search.\n\nCredits: 10 per page."
+},
+{
+  "id": "mcp:signa__get_firm",
+  "title": "商标查询 · 查看律所资料",
+  "text": "指定律所，获取资料及相关统计。\n工具名称：get_firm\n必填参数：id\n可选参数：include",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Firm ID (firm_...)"
+      },
+      "include": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Comma-separated relations: attorneys"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Retrieve a single firm by ID.\n\nCredits: 1 per record."
+},
+{
+  "id": "mcp:signa__get_firm_attorneys",
+  "title": "商标查询 · 查看律所代理人",
+  "text": "指定律所，获取其代理人列表。\n工具名称：get_firm_attorneys\n必填参数：id\n可选参数：cursor、limit",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Firm ID (firm_...)"
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "List the attorneys with at least one current filing that names this firm, with per-firm counts (marks filed naming this firm), sorted by that count.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__get_firm_trademarks",
+  "title": "商标查询 · 查看律所代理商标",
+  "text": "指定律所，按状态、分类和日期等条件查询代理商标。\n工具名称：get_firm_trademarks\n必填参数：id\n可选参数：allow_partial、application_number、attorney_firm_name、attorney_id、challenge_states、cursor、designation_date_gt、designation_date_gte、designation_date_lt、designation_date_lte、entity_group_not、entity_id_not、expiry_date_gt、expiry_date_gte、expiry_date_lt、expiry_date_lte、fields、filing_basis、filing_date_gt、filing_date_gte、filing_date_lt、filing_date_lte、filing_route、first_use_anywhere_date_gt、first_use_anywhere_date_gte、first_use_anywhere_date_lt、first_use_anywhere_date_lte、first_use_in_commerce_date_gt、first_use_in_commerce_date_gte、first_use_in_commerce_date_lt、first_use_in_commerce_date_lte、goods_services_text、has_media、has_proceedings、highlights、include、include_timing、include_total、international_registrations、ir_number、is_madrid、is_retracted、is_series_mark、jurisdictions、limit、mark_feature_type、mark_legal_category、mark_text_contains、mark_text_ends_with、mark_text_is、mark_text_not_contains、mark_text_not_ends_with、mark_text_not_is、mark_text_not_pattern、mark_text_not_starts_with、mark_text_not_word、mark_text_pattern、mark_text_starts_with、mark_text_word、nice_classes、office、offices、opposition_closes_gte、opposition_closes_lte、opposition_status、origin_office_code、owner_country、owner_has_lei、owner_id、owner_id_not、owner_lei、owner_name、owner_name_match、owner_publicly_traded、owner_ticker、priority_date_gt、priority_date_gte、priority_date_lt、priority_date_lte、publication_date_gt、publication_date_gte、publication_date_lt、publication_date_lte、q、register_type、registration_date_gt、registration_date_gte、registration_date_lt、registration_date_lte、registration_number、renewal_due_date_gt、renewal_due_date_gte、renewal_due_date_lt、renewal_due_date_lte、right_kind、scope_kind、seniority_claims、similarity、sort、status_effective_date_gt、status_effective_date_gte、status_effective_date_lt、status_effective_date_lte、status_primary、status_reason、status_stage、termination_date_gt、termination_date_gte、termination_date_lt、termination_date_lte、territory_match、trademark_ids_not、updated_at_gt、updated_at_gte、updated_at_lt、updated_at_lte、us_design_codes、vienna_codes",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Firm ID (firm_...)"
+      },
+      "q": {
+        "type": "string",
+        "description": "Search text within this firm's trademarks, ranked through the similarity channels (1-500 characters; one is enough here). One text only: a list of terms is searched with /v1/trademarks."
+      },
+      "similarity": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "embedded",
+            "fuzzy",
+            "identical",
+            "lookalike",
+            "phonetic"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Similarity channels for q, comma-separated: identical, fuzzy, embedded, phonetic, lookalike. Default identical,fuzzy,embedded,lookalike; identical is always on. Requires q."
+      },
+      "mark_text_is": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the whole mark equals the value (case, accents, punctuation, spacing and trademark notices ignored). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_word": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the value appears as a whole word (or consecutive words) of the mark. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_starts_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the mark begins with the value (case, accents, punctuation and spacing folded). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_ends_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the mark ends with the value (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_contains": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the value appears anywhere in the mark (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_pattern": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where `*` matches any run, `?` one character, `\\` escapes the next character; everything else is literal. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_is": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the whole mark equals the value (case, accents, punctuation, spacing and trademark notices ignored). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_word": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the value appears as a whole word (or consecutive words) of the mark. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_starts_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the mark begins with the value (case, accents, punctuation and spacing folded). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_ends_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the mark ends with the value (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_contains": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the value appears anywhere in the mark (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_pattern": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where `*` matches any run, `?` one character, `\\` escapes the next character; everything else is literal. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "entity_id_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks whose owners are linked to these entities (ent_...). Repeat the key for several ids."
+      },
+      "entity_group_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks linked to any entity in these entities' corporate families (ent_...). Repeat the key for several ids."
+      },
+      "owner_id_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks held by these owners (own_...). Repeat the key for several ids."
+      },
+      "trademark_ids_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude these trademarks (tm_...); on the grouped view, the family row containing them. Up to 1000. Repeat the key for several ids."
+      },
+      "allow_partial": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Return 200 with search_meta.complete=false when the engine times out or a shard fails, instead of 503. Default false."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Sort field(s), comma-separated, - prefix for desc. Default: relevance with q, mark text order with a mark_text filter and no q, otherwise -filing_date."
+      },
+      "status_primary": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "mixed",
+            "pending",
+            "unknown"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by primary status. Accepts a single value or a comma-separated list (e.g. `active,pending` for live marks). Valid values: pending, active, inactive, unknown, mixed. \"mixed\" matches grouped IR rows whose designations disagree; it applies to the grouped view only, and a request served one row per record (international_registrations=expanded, or a grouped fallback) that filters on it is a 400."
+      },
+      "status_stage": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "abandoned",
+            "allowed",
+            "cancelled",
+            "examining",
+            "expired",
+            "filed",
+            "invalidated",
+            "mixed",
+            "opposition_period",
+            "pending_cancellation",
+            "pending_issuance",
+            "pending_opposition",
+            "pending_publication",
+            "published",
+            "refused",
+            "registered",
+            "surrendered",
+            "unknown",
+            "withdrawn"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by status stage(s). \"mixed\" matches grouped IR rows whose designations disagree; it applies to the grouped view only, and a request served one row per record (international_registrations=expanded, or a grouped fallback) that filters on it is a 400."
+      },
+      "status_reason": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "abandoned",
+            "cancelled",
+            "expired",
+            "invalidated",
+            "other",
+            "refused",
+            "revoked",
+            "surrendered",
+            "withdrawn"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by status reason(s)"
+      },
+      "challenge_states": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "appeal_pending",
+            "cancellation_pending",
+            "court_pending",
+            "invalidation_pending",
+            "opposition_pending",
+            "other_pending"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by challenge state(s)"
+      },
+      "mark_feature_type": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "color",
+            "combined",
+            "figurative",
+            "hologram",
+            "motion",
+            "multimedia",
+            "other",
+            "pattern",
+            "position",
+            "scent",
+            "sound",
+            "taste",
+            "texture",
+            "three_d",
+            "unknown",
+            "word"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by mark feature type(s)"
+      },
+      "mark_legal_category": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "certification",
+            "collective",
+            "collective_membership",
+            "defensive",
+            "geographical_indication",
+            "guarantee",
+            "other",
+            "standard",
+            "unknown"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by mark legal category(ies)"
+      },
+      "right_kind": {
+        "type": "string",
+        "enum": [
+          "commercial_notice",
+          "geographical_indication",
+          "other",
+          "trade_name",
+          "trademark"
+        ],
+        "description": "Filter by right kind. Valid values: trademark, trade_name, commercial_notice, geographical_indication, other."
+      },
+      "filing_route": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "direct_national",
+            "direct_regional",
+            "divisional",
+            "madrid_designation",
+            "madrid_ir",
+            "transformation",
+            "unknown"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by filing route(s)"
+      },
+      "scope_kind": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "international_registration",
+            "national",
+            "regional"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by scope kind(s)"
+      },
+      "application_number": {
+        "type": "string",
+        "description": "Application number (requires office)"
+      },
+      "registration_number": {
+        "type": "string",
+        "description": "Registration number (requires office)"
+      },
+      "ir_number": {
+        "type": "string",
+        "description": "International registration number"
+      },
+      "office": {
+        "type": "string",
+        "description": "Office code (required with application_number or registration_number)"
+      },
+      "origin_office_code": {
+        "type": "string",
+        "description": "Madrid origin office code"
+      },
+      "jurisdictions": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by jurisdiction code(s) (UK is read as GB, WIPO as WO)"
+      },
+      "territory_match": {
+        "type": "string",
+        "enum": [
+          "direct",
+          "protection"
+        ],
+        "description": "How jurisdictions filters match: protection (default - includes regional rights whose membership covers the requested territory, e.g. a EUTM for jurisdictions=FR) or direct (literal territory legs only)."
+      },
+      "offices": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by office code(s)"
+      },
+      "owner_country": {
+        "type": "string",
+        "description": "Filter by owner country code. Two-letter country code, case-insensitive. Office spellings match too: `EU` and `EM` both match records stored under either, as do `GB` and `UK` (`WIPO` is read as `WO`). Historical codes such as `DD` or `SU` are accepted; an empty value is no filter; a value that is not a two-letter code returns 400 `unknown_country_code`."
+      },
+      "nice_classes": {
+        "items": {
+          "type": "integer"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by Nice class number(s)"
+      },
+      "vienna_codes": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by Vienna code(s)"
+      },
+      "us_design_codes": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by U.S. design search code(s)"
+      },
+      "filing_basis": {
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}:[A-Z0-9]+$"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by namespaced filing basis code(s), e.g. US:1A"
+      },
+      "register_type": {
+        "type": "string",
+        "maxLength": 64,
+        "minLength": 1,
+        "description": "Filter by the office register (`register.type`), e.g. principal or supplemental (US) or the CIPO register category (CA). Case-insensitive."
+      },
+      "opposition_status": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "not_started",
+          "open",
+          "unknown"
+        ],
+        "description": "Filter by derived opposition window status: open, not_started, closed, or unknown."
+      },
+      "opposition_closes_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Opposition window closes on or after this date (YYYY-MM-DD)."
+      },
+      "opposition_closes_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Opposition window closes on or before this date (YYYY-MM-DD)."
+      },
+      "seniority_claims": {
+        "type": "string",
+        "enum": [
+          "claimed",
+          "none",
+          "unknown"
+        ],
+        "description": "Filter by seniority claim state: claimed, none, or unknown."
+      },
+      "goods_services_text": {
+        "type": "string",
+        "description": "Filter by goods/services text"
+      },
+      "filing_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filing date >= (YYYY-MM-DD)"
+      },
+      "filing_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filing date > (YYYY-MM-DD)"
+      },
+      "filing_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filing date <= (YYYY-MM-DD)"
+      },
+      "filing_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filing date < (YYYY-MM-DD)"
+      },
+      "registration_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Registration date >= (YYYY-MM-DD)"
+      },
+      "registration_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Registration date > (YYYY-MM-DD)"
+      },
+      "registration_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Registration date <= (YYYY-MM-DD)"
+      },
+      "registration_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Registration date < (YYYY-MM-DD)"
+      },
+      "expiry_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Expiry date >= (YYYY-MM-DD)"
+      },
+      "expiry_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Expiry date > (YYYY-MM-DD)"
+      },
+      "expiry_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Expiry date <= (YYYY-MM-DD)"
+      },
+      "expiry_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Expiry date < (YYYY-MM-DD)"
+      },
+      "renewal_due_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Renewal due date >= (YYYY-MM-DD)"
+      },
+      "renewal_due_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Renewal due date > (YYYY-MM-DD)"
+      },
+      "renewal_due_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Renewal due date <= (YYYY-MM-DD)"
+      },
+      "renewal_due_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Renewal due date < (YYYY-MM-DD)"
+      },
+      "publication_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Publication date >= (YYYY-MM-DD)"
+      },
+      "publication_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Publication date > (YYYY-MM-DD)"
+      },
+      "publication_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Publication date <= (YYYY-MM-DD)"
+      },
+      "publication_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Publication date < (YYYY-MM-DD)"
+      },
+      "designation_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date on or after (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "designation_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date after (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "designation_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date on or before (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "designation_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date before (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "status_effective_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Status effective date >= (YYYY-MM-DD)"
+      },
+      "status_effective_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Status effective date > (YYYY-MM-DD)"
+      },
+      "status_effective_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Status effective date <= (YYYY-MM-DD)"
+      },
+      "status_effective_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Status effective date < (YYYY-MM-DD)"
+      },
+      "priority_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Priority date >= (YYYY-MM-DD)"
+      },
+      "priority_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Priority date > (YYYY-MM-DD)"
+      },
+      "priority_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Priority date <= (YYYY-MM-DD)"
+      },
+      "priority_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Priority date < (YYYY-MM-DD)"
+      },
+      "first_use_anywhere_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use anywhere date >= (YYYY-MM-DD)"
+      },
+      "first_use_anywhere_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use anywhere date > (YYYY-MM-DD)"
+      },
+      "first_use_anywhere_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use anywhere date <= (YYYY-MM-DD)"
+      },
+      "first_use_anywhere_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use anywhere date < (YYYY-MM-DD)"
+      },
+      "first_use_in_commerce_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use in commerce date >= (YYYY-MM-DD)"
+      },
+      "first_use_in_commerce_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use in commerce date > (YYYY-MM-DD)"
+      },
+      "first_use_in_commerce_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use in commerce date <= (YYYY-MM-DD)"
+      },
+      "first_use_in_commerce_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use in commerce date < (YYYY-MM-DD)"
+      },
+      "termination_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Termination date >= (YYYY-MM-DD)"
+      },
+      "termination_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Termination date > (YYYY-MM-DD)"
+      },
+      "termination_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Termination date <= (YYYY-MM-DD)"
+      },
+      "termination_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Termination date < (YYYY-MM-DD)"
+      },
+      "updated_at_gte": {
+        "type": "string",
+        "description": "Updated at >= (YYYY-MM-DD or ISO 8601)"
+      },
+      "updated_at_gt": {
+        "type": "string",
+        "description": "Updated at > (YYYY-MM-DD or ISO 8601)"
+      },
+      "updated_at_lte": {
+        "type": "string",
+        "description": "Updated at <= (YYYY-MM-DD or ISO 8601)"
+      },
+      "updated_at_lt": {
+        "type": "string",
+        "description": "Updated at < (YYYY-MM-DD or ISO 8601)"
+      },
+      "owner_name": {
+        "type": "string",
+        "maxLength": 200,
+        "description": "Filter by owner name. Case and accents are ignored. By default every word must match, in any order, with other words allowed between them, so `KG Mobility` also matches `e-mobility ... Co. KG`. Set owner_name_match=phrase to require the words next to each other and in order. For one exact owner use owner_id."
+      },
+      "owner_name_match": {
+        "type": "string",
+        "enum": [
+          "all_words",
+          "phrase"
+        ],
+        "description": "How owner_name matches. all_words (default): every word, in any order. phrase: the words next to each other and in order within one owner name, so `KG Mobility` matches `KG Mobility Corp.` but not `e-mobility ... Co. KG`. Punctuation, case and accents are ignored. Requires owner_name."
+      },
+      "owner_id": {
+        "items": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by owner (own_...). Takes one ID or a comma-separated list of up to 100; a mark matches when any listed owner holds it. Unlike owner_name this is an exact match on the owner record. A GET URL is limited to 2 KB, which holds about 45 IDs; send a longer list with POST /v1/trademarks."
+      },
+      "attorney_id": {
+        "type": "string",
+        "description": "Filter by attorney ID (att_...)"
+      },
+      "attorney_firm_name": {
+        "type": "string",
+        "description": "Filter by attorney/firm name (fuzzy)"
+      },
+      "has_media": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by media presence"
+      },
+      "has_proceedings": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by proceedings presence"
+      },
+      "is_madrid": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter Madrid marks"
+      },
+      "is_retracted": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter retracted marks"
+      },
+      "is_series_mark": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter series marks"
+      },
+      "international_registrations": {
+        "type": "string",
+        "enum": [
+          "expanded",
+          "grouped"
+        ],
+        "description": "International registration presentation. Default grouped → one row per mark/IR. Use expanded for one row per Madrid designation."
+      },
+      "include": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "full_goods_services",
+            "match_details"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Comma-separated optional row projections. `full_goods_services` returns full classifications[].goods_services_text. `match_details` adds match.details (the matched lanes and the ranking factors applied) to each hit."
+      },
+      "fields": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Sparse top-level field projection. id and object are always retained. Fields you do not request are omitted, although the response schema lists every field."
+      },
+      "owner_publicly_traded": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by public trading status. A false/absent value means no confirmed match, NOT confirmed private — owner→company matching covers ~6% of marks."
+      },
+      "owner_has_lei": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by LEI presence. A false/absent value means no confirmed match — owner→company matching covers ~6% of marks."
+      },
+      "owner_ticker": {
+        "type": "string",
+        "description": "Filter by exact ticker symbol (uppercased server-side)."
+      },
+      "owner_lei": {
+        "type": "string",
+        "description": "Filter by exact LEI (uppercased server-side)."
+      },
+      "include_total": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, returns total_count in the pagination object (exact up to 10,000, then total_count_approximate=true)."
+      },
+      "highlights": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, includes highlight snippets for a ranked q."
+      },
+      "include_timing": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, includes timing breakdown."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "List trademarks whose filing names this firm.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__get_jurisdiction",
+  "title": "商标查询 · 查看管辖区详情",
+  "text": "输入地区代码，查看管辖区信息。\n工具名称：get_jurisdiction\n必填参数：code\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "code": {
+        "type": "string",
+        "description": "Jurisdiction code (e.g. US, EU, GB)"
+      }
+    },
+    "required": [
+      "code"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Retrieve a single jurisdiction with Madrid membership details."
+},
+{
+  "id": "mcp:signa__get_office",
+  "title": "商标查询 · 查看商标局资料",
+  "text": "输入商标局代码，查看对应机构信息。\n工具名称：get_office\n必填参数：code\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "code": {
+        "type": "string",
+        "description": "Office code as returned by `GET /v1/offices` — the WIPO ST.3 code, any case (e.g. `US`, `EM`, `WO`, `se`). Legacy internal codes (`uspto`, `euipo`, `prv`, ...) and the `EU` alias for EUIPO are accepted permanently. This is **not** the jurisdiction code — use `/v1/jurisdictions/{code}` for ISO country codes.",
+        "example": "US"
+      }
+    },
+    "required": [
+      "code"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Retrieve a single trademark office with sync metadata and connector details."
+},
+{
+  "id": "mcp:signa__get_owner",
+  "title": "商标查询 · 查看申请人资料",
+  "text": "输入申请人编号，查看名称、地址、国籍和商标数量等信息。\n工具名称：get_owner\n必填参数：id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Owner ID (own_...)"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Retrieve a single owner by ID with full detail.\n\nCredits: 1 per record."
+},
+{
+  "id": "mcp:signa__get_owner_related",
+  "title": "商标查询 · 查看关联申请人",
+  "text": "指定申请人，查询母公司、子公司等权属关系。\n工具名称：get_owner_related\n必填参数：id\n可选参数：cursor、direction、limit",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Owner ID (own_...)"
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "child",
+          "parent"
+        ],
+        "description": "Filter by relationship direction: parent or child. Omit to return both."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "List related owners via the GLEIF corporate hierarchy (parent/child relationships) of the `lei` GET /v1/owners/{id} shows: the owner's own first GLEIF LEI, else its entity's.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__get_owner_trademarks",
+  "title": "商标查询 · 查询申请人名下商标",
+  "text": "指定申请人，按状态、归属局和分类查看商标。\n工具名称：get_owner_trademarks\n必填参数：id\n可选参数：allow_partial、application_number、attorney_firm_name、attorney_id、challenge_states、cursor、designation_date_gt、designation_date_gte、designation_date_lt、designation_date_lte、entity_group_not、entity_id_not、expiry_date_gt、expiry_date_gte、expiry_date_lt、expiry_date_lte、fields、filing_basis、filing_date_gt、filing_date_gte、filing_date_lt、filing_date_lte、filing_route、firm_id、first_use_anywhere_date_gt、first_use_anywhere_date_gte、first_use_anywhere_date_lt、first_use_anywhere_date_lte、first_use_in_commerce_date_gt、first_use_in_commerce_date_gte、first_use_in_commerce_date_lt、first_use_in_commerce_date_lte、goods_services_text、has_media、has_proceedings、highlights、include、include_timing、include_total、international_registrations、ir_number、is_madrid、is_retracted、is_series_mark、jurisdictions、limit、mark_feature_type、mark_legal_category、mark_text_contains、mark_text_ends_with、mark_text_is、mark_text_not_contains、mark_text_not_ends_with、mark_text_not_is、mark_text_not_pattern、mark_text_not_starts_with、mark_text_not_word、mark_text_pattern、mark_text_starts_with、mark_text_word、nice_classes、office、offices、opposition_closes_gte、opposition_closes_lte、opposition_status、origin_office_code、owner_country、owner_has_lei、owner_id_not、owner_lei、owner_name、owner_name_match、owner_publicly_traded、owner_ticker、priority_date_gt、priority_date_gte、priority_date_lt、priority_date_lte、publication_date_gt、publication_date_gte、publication_date_lt、publication_date_lte、q、register_type、registration_date_gt、registration_date_gte、registration_date_lt、registration_date_lte、registration_number、renewal_due_date_gt、renewal_due_date_gte、renewal_due_date_lt、renewal_due_date_lte、right_kind、scope_kind、seniority_claims、similarity、sort、status_effective_date_gt、status_effective_date_gte、status_effective_date_lt、status_effective_date_lte、status_primary、status_reason、status_stage、termination_date_gt、termination_date_gte、termination_date_lt、termination_date_lte、territory_match、trademark_ids_not、updated_at_gt、updated_at_gte、updated_at_lt、updated_at_lte、us_design_codes、vienna_codes",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Owner ID (own_...)"
+      },
+      "q": {
+        "type": "string",
+        "description": "Search text within this owner's trademarks, ranked through the similarity channels (1-500 characters; one is enough here). One text only: a list of terms is searched with /v1/trademarks."
+      },
+      "similarity": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "embedded",
+            "fuzzy",
+            "identical",
+            "lookalike",
+            "phonetic"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Similarity channels for q, comma-separated: identical, fuzzy, embedded, phonetic, lookalike. Default identical,fuzzy,embedded,lookalike; identical is always on. Requires q."
+      },
+      "mark_text_is": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the whole mark equals the value (case, accents, punctuation, spacing and trademark notices ignored). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_word": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the value appears as a whole word (or consecutive words) of the mark. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_starts_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the mark begins with the value (case, accents, punctuation and spacing folded). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_ends_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the mark ends with the value (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_contains": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where the value appears anywhere in the mark (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_pattern": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Marks where `*` matches any run, `?` one character, `\\` escapes the next character; everything else is literal. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_is": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the whole mark equals the value (case, accents, punctuation, spacing and trademark notices ignored). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_word": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the value appears as a whole word (or consecutive words) of the mark. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_starts_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the mark begins with the value (case, accents, punctuation and spacing folded). Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_ends_with": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the mark ends with the value (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_contains": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where the value appears anywhere in the mark (folded like starts_with); at least 3 characters. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "mark_text_not_pattern": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks where `*` matches any run, `?` one character, `\\` escapes the next character; everything else is literal. Repeat the key for several values (any one matches). Up to 100 values of 200 characters."
+      },
+      "entity_id_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks whose owners are linked to these entities (ent_...). Repeat the key for several ids."
+      },
+      "entity_group_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks linked to any entity in these entities' corporate families (ent_...). Repeat the key for several ids."
+      },
+      "owner_id_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude marks held by these owners (own_...). Repeat the key for several ids."
+      },
+      "trademark_ids_not": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Exclude these trademarks (tm_...); on the grouped view, the family row containing them. Up to 1000. Repeat the key for several ids."
+      },
+      "allow_partial": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Return 200 with search_meta.complete=false when the engine times out or a shard fails, instead of 503. Default false."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Sort field(s), comma-separated, - prefix for desc. Default: relevance with q, mark text order with a mark_text filter and no q, otherwise -filing_date."
+      },
+      "status_primary": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "mixed",
+            "pending",
+            "unknown"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by primary status. Accepts a single value or a comma-separated list (e.g. `active,pending` for live marks). Valid values: pending, active, inactive, unknown, mixed. \"mixed\" matches grouped IR rows whose designations disagree; it applies to the grouped view only, and a request served one row per record (international_registrations=expanded, or a grouped fallback) that filters on it is a 400."
+      },
+      "status_stage": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "abandoned",
+            "allowed",
+            "cancelled",
+            "examining",
+            "expired",
+            "filed",
+            "invalidated",
+            "mixed",
+            "opposition_period",
+            "pending_cancellation",
+            "pending_issuance",
+            "pending_opposition",
+            "pending_publication",
+            "published",
+            "refused",
+            "registered",
+            "surrendered",
+            "unknown",
+            "withdrawn"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by status stage(s). \"mixed\" matches grouped IR rows whose designations disagree; it applies to the grouped view only, and a request served one row per record (international_registrations=expanded, or a grouped fallback) that filters on it is a 400."
+      },
+      "status_reason": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "abandoned",
+            "cancelled",
+            "expired",
+            "invalidated",
+            "other",
+            "refused",
+            "revoked",
+            "surrendered",
+            "withdrawn"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by status reason(s)"
+      },
+      "challenge_states": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "appeal_pending",
+            "cancellation_pending",
+            "court_pending",
+            "invalidation_pending",
+            "opposition_pending",
+            "other_pending"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by challenge state(s)"
+      },
+      "mark_feature_type": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "color",
+            "combined",
+            "figurative",
+            "hologram",
+            "motion",
+            "multimedia",
+            "other",
+            "pattern",
+            "position",
+            "scent",
+            "sound",
+            "taste",
+            "texture",
+            "three_d",
+            "unknown",
+            "word"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by mark feature type(s)"
+      },
+      "mark_legal_category": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "certification",
+            "collective",
+            "collective_membership",
+            "defensive",
+            "geographical_indication",
+            "guarantee",
+            "other",
+            "standard",
+            "unknown"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by mark legal category(s)"
+      },
+      "right_kind": {
+        "type": "string",
+        "enum": [
+          "commercial_notice",
+          "geographical_indication",
+          "other",
+          "trade_name",
+          "trademark"
+        ],
+        "description": "Filter by right kind. Valid values: trademark, trade_name, commercial_notice, geographical_indication, other."
+      },
+      "filing_route": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "direct_national",
+            "direct_regional",
+            "divisional",
+            "madrid_designation",
+            "madrid_ir",
+            "transformation",
+            "unknown"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by filing route(s)"
+      },
+      "scope_kind": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "international_registration",
+            "national",
+            "regional"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by scope kind(s)"
+      },
+      "application_number": {
+        "type": "string",
+        "description": "Application number (requires office)"
+      },
+      "registration_number": {
+        "type": "string",
+        "description": "Registration number (requires office)"
+      },
+      "ir_number": {
+        "type": "string",
+        "description": "International registration number"
+      },
+      "office": {
+        "type": "string",
+        "description": "Office code (required with application_number or registration_number)"
+      },
+      "origin_office_code": {
+        "type": "string",
+        "description": "Madrid origin office code"
+      },
+      "jurisdictions": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by jurisdiction code(s) (UK is read as GB, WIPO as WO)"
+      },
+      "territory_match": {
+        "type": "string",
+        "enum": [
+          "direct",
+          "protection"
+        ],
+        "description": "How jurisdictions filters match: protection (default - includes regional rights whose membership covers the requested territory, e.g. a EUTM for jurisdictions=FR) or direct (literal territory legs only)."
+      },
+      "offices": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by office code(s)"
+      },
+      "owner_country": {
+        "type": "string",
+        "description": "Filter by owner country code. Two-letter country code, case-insensitive. Office spellings match too: `EU` and `EM` both match records stored under either, as do `GB` and `UK` (`WIPO` is read as `WO`). Historical codes such as `DD` or `SU` are accepted; an empty value is no filter; a value that is not a two-letter code returns 400 `unknown_country_code`."
+      },
+      "nice_classes": {
+        "items": {
+          "type": "integer"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by Nice class number(s)"
+      },
+      "vienna_codes": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by Vienna code(s)"
+      },
+      "us_design_codes": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by U.S. design search code(s)"
+      },
+      "filing_basis": {
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}:[A-Z0-9]+$"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by namespaced filing basis code(s), e.g. US:1A"
+      },
+      "register_type": {
+        "type": "string",
+        "maxLength": 64,
+        "minLength": 1,
+        "description": "Filter by the office register (`register.type`), e.g. principal or supplemental (US) or the CIPO register category (CA). Case-insensitive."
+      },
+      "opposition_status": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "not_started",
+          "open",
+          "unknown"
+        ],
+        "description": "Filter by derived opposition window status: open, not_started, closed, or unknown."
+      },
+      "opposition_closes_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Opposition window closes on or after this date (YYYY-MM-DD)."
+      },
+      "opposition_closes_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Opposition window closes on or before this date (YYYY-MM-DD)."
+      },
+      "seniority_claims": {
+        "type": "string",
+        "enum": [
+          "claimed",
+          "none",
+          "unknown"
+        ],
+        "description": "Filter by seniority claim state: claimed, none, or unknown."
+      },
+      "goods_services_text": {
+        "type": "string",
+        "description": "Filter by goods/services text"
+      },
+      "filing_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filing date >= (YYYY-MM-DD)"
+      },
+      "filing_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filing date > (YYYY-MM-DD)"
+      },
+      "filing_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filing date <= (YYYY-MM-DD)"
+      },
+      "filing_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Filing date < (YYYY-MM-DD)"
+      },
+      "registration_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Registration date >= (YYYY-MM-DD)"
+      },
+      "registration_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Registration date > (YYYY-MM-DD)"
+      },
+      "registration_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Registration date <= (YYYY-MM-DD)"
+      },
+      "registration_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Registration date < (YYYY-MM-DD)"
+      },
+      "expiry_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Expiry date >= (YYYY-MM-DD)"
+      },
+      "expiry_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Expiry date > (YYYY-MM-DD)"
+      },
+      "expiry_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Expiry date <= (YYYY-MM-DD)"
+      },
+      "expiry_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Expiry date < (YYYY-MM-DD)"
+      },
+      "renewal_due_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Renewal due date >= (YYYY-MM-DD)"
+      },
+      "renewal_due_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Renewal due date > (YYYY-MM-DD)"
+      },
+      "renewal_due_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Renewal due date <= (YYYY-MM-DD)"
+      },
+      "renewal_due_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Renewal due date < (YYYY-MM-DD)"
+      },
+      "publication_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Publication date >= (YYYY-MM-DD)"
+      },
+      "publication_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Publication date > (YYYY-MM-DD)"
+      },
+      "publication_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Publication date <= (YYYY-MM-DD)"
+      },
+      "publication_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Publication date < (YYYY-MM-DD)"
+      },
+      "designation_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date on or after (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "designation_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date after (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "designation_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date on or before (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "designation_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Designation date before (YYYY-MM-DD). Date the designation was made under the Madrid Protocol (international registration date, or the subsequent-designation date). Set on Madrid designation records. Record grain only: the default grouped view falls back to one row per record with an `expanded_fallback` warning, and international_registrations=grouped returns 400."
+      },
+      "status_effective_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Status effective date >= (YYYY-MM-DD)"
+      },
+      "status_effective_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Status effective date > (YYYY-MM-DD)"
+      },
+      "status_effective_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Status effective date <= (YYYY-MM-DD)"
+      },
+      "status_effective_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Status effective date < (YYYY-MM-DD)"
+      },
+      "priority_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Priority date >= (YYYY-MM-DD)"
+      },
+      "priority_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Priority date > (YYYY-MM-DD)"
+      },
+      "priority_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Priority date <= (YYYY-MM-DD)"
+      },
+      "priority_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Priority date < (YYYY-MM-DD)"
+      },
+      "first_use_anywhere_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use anywhere date >= (YYYY-MM-DD)"
+      },
+      "first_use_anywhere_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use anywhere date > (YYYY-MM-DD)"
+      },
+      "first_use_anywhere_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use anywhere date <= (YYYY-MM-DD)"
+      },
+      "first_use_anywhere_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use anywhere date < (YYYY-MM-DD)"
+      },
+      "first_use_in_commerce_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use in commerce date >= (YYYY-MM-DD)"
+      },
+      "first_use_in_commerce_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use in commerce date > (YYYY-MM-DD)"
+      },
+      "first_use_in_commerce_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use in commerce date <= (YYYY-MM-DD)"
+      },
+      "first_use_in_commerce_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "First use in commerce date < (YYYY-MM-DD)"
+      },
+      "termination_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Termination date >= (YYYY-MM-DD)"
+      },
+      "termination_date_gt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Termination date > (YYYY-MM-DD)"
+      },
+      "termination_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Termination date <= (YYYY-MM-DD)"
+      },
+      "termination_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Termination date < (YYYY-MM-DD)"
+      },
+      "updated_at_gte": {
+        "type": "string",
+        "description": "Updated at >= (YYYY-MM-DD or ISO 8601)"
+      },
+      "updated_at_gt": {
+        "type": "string",
+        "description": "Updated at > (YYYY-MM-DD or ISO 8601)"
+      },
+      "updated_at_lte": {
+        "type": "string",
+        "description": "Updated at <= (YYYY-MM-DD or ISO 8601)"
+      },
+      "updated_at_lt": {
+        "type": "string",
+        "description": "Updated at < (YYYY-MM-DD or ISO 8601)"
+      },
+      "owner_name": {
+        "type": "string",
+        "maxLength": 200,
+        "description": "Filter by owner name. Case and accents are ignored. By default every word must match, in any order, with other words allowed between them, so `KG Mobility` also matches `e-mobility ... Co. KG`. Set owner_name_match=phrase to require the words next to each other and in order. For one exact owner use owner_id."
+      },
+      "owner_name_match": {
+        "type": "string",
+        "enum": [
+          "all_words",
+          "phrase"
+        ],
+        "description": "How owner_name matches. all_words (default): every word, in any order. phrase: the words next to each other and in order within one owner name, so `KG Mobility` matches `KG Mobility Corp.` but not `e-mobility ... Co. KG`. Punctuation, case and accents are ignored. Requires owner_name."
+      },
+      "attorney_id": {
+        "type": "string",
+        "description": "Filter by attorney ID (att_...)"
+      },
+      "firm_id": {
+        "type": "string",
+        "description": "Filter by firm ID (firm_...)"
+      },
+      "attorney_firm_name": {
+        "type": "string",
+        "description": "Filter by attorney/firm name (fuzzy)"
+      },
+      "has_media": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by media presence"
+      },
+      "has_proceedings": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by proceedings presence"
+      },
+      "is_madrid": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter Madrid marks"
+      },
+      "is_retracted": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter retracted marks"
+      },
+      "is_series_mark": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter series marks"
+      },
+      "international_registrations": {
+        "type": "string",
+        "enum": [
+          "expanded",
+          "grouped"
+        ],
+        "description": "International registration presentation. Default grouped → one row per mark/IR. Use expanded for one row per Madrid designation."
+      },
+      "include": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "full_goods_services",
+            "match_details"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Comma-separated optional row projections. `full_goods_services` returns full classifications[].goods_services_text. `match_details` adds match.details (the matched lanes and the ranking factors applied) to each hit."
+      },
+      "fields": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Sparse top-level field projection. id and object are always retained. Fields you do not request are omitted, although the response schema lists every field."
+      },
+      "owner_publicly_traded": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by public trading status. A false/absent value means no confirmed match, NOT confirmed private — owner→company matching covers ~6% of marks."
+      },
+      "owner_has_lei": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Filter by LEI presence. A false/absent value means no confirmed match — owner→company matching covers ~6% of marks."
+      },
+      "owner_ticker": {
+        "type": "string",
+        "description": "Filter by exact ticker symbol (uppercased server-side)."
+      },
+      "owner_lei": {
+        "type": "string",
+        "description": "Filter by exact LEI (uppercased server-side)."
+      },
+      "include_total": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, returns total_count in the pagination object (exact up to 10,000, then total_count_approximate=true)."
+      },
+      "highlights": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, includes highlight snippets for a ranked q."
+      },
+      "include_timing": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, includes timing breakdown."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor from previous response"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "List an owner's trademarks with full Appendix A filter support. Returns summary tier.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__get_proceeding",
+  "title": "商标查询 · 查看商标案件详情",
+  "text": "按案件编号查询案件资料和所涉及的商标。\n工具名称：get_proceeding\n必填参数：id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Proceeding ID (prc_...)"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Retrieve a single proceeding by ID, including parent trademark summary. A proceeding on a mark of an office whose `capabilities.proceedings` is not `available` is not served (404).\n\nCredits: 1 per record."
+},
+{
+  "id": "mcp:signa__get_trademark",
+  "title": "商标查询 · 查看商标详情",
+  "text": "输入商标编号，查看商标文字、状态、分类、其他登记编号和关键日期。\n工具名称：get_trademark\n必填参数：id\n可选参数：fields、include、language",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Trademark ID (tm_...)"
+      },
+      "include": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "office_extensions"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Comma-separated optional detail projections. `office_extensions` includes raw office-specific blobs."
+      },
+      "fields": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Sparse top-level field projection. Comma-separated field names; id and object are always retained. Fields you do not request are omitted, although the response schema lists every field."
+      },
+      "language": {
+        "type": "string",
+        "maxLength": 6,
+        "minLength": 2,
+        "pattern": "^[A-Za-z]{2,3}(-[A-Za-z]{2})?$",
+        "description": "Preferred goods/services language. Within each Nice class, each office class (office_class) that has rows in this language returns only those rows; one without it keeps all its rows, so a class can still return rows in other languages. Applies to records that carry per-language rows (direct and Madrid designation records). An international registration family shows one row per class and is unaffected. 2-3 letter language tag with optional 2-letter region.",
+        "example": "en"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Retrieve a single trademark by ID with full detail tier (all bounded children inline, computed deadlines, data freshness). classifications[] keeps every goods/services row the office published, English rows first within each Nice class; goods_services_language gives each row's language. Pass language to keep, within each Nice class, only the rows in that language for each office class (office_class) that has them (direct and Madrid designation records); an office class without it keeps all its rows, and an international registration family (one row per class, the English text when any designation has it) is unaffected.\n\nCredits: 1 per record."
+},
+{
+  "id": "mcp:signa__get_trademark_assignments",
+  "title": "商标查询 · 追溯商标权属变更",
+  "text": "按登记时间查看指定商标历次转让及相关当事人。\n工具名称：get_trademark_assignments\n必填参数：id\n可选参数：conveyance_type、cursor、limit、type",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Trademark ID (tm_...)"
+      },
+      "conveyance_type": {
+        "type": "string",
+        "enum": [
+          "assignment",
+          "correction",
+          "entity_conversion",
+          "license",
+          "merger",
+          "name_change",
+          "other",
+          "partial_assignment",
+          "release",
+          "security_interest"
+        ],
+        "description": "Filter by conveyance type (assignment, security_interest, release, merger, name_change, license, partial_assignment, correction, entity_conversion, other)"
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "assignment",
+          "correction",
+          "entity_conversion",
+          "license",
+          "merger",
+          "name_change",
+          "other",
+          "partial_assignment",
+          "release",
+          "security_interest"
+        ],
+        "description": "Alias for conveyance_type"
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor from previous response"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Recorded assignment chain of title for this mark. Each item includes parties[] and properties[]. Paginated, reverse chronological by recorded_date.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__get_trademark_citations",
+  "title": "商标查询 · 查询引证商标",
+  "text": "查看审查机构驳回该商标申请时引用了哪些在先商标。\n工具名称：get_trademark_citations\n必填参数：id\n可选参数：action_stage、cursor、disposition、limit",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Trademark ID (tm_...)"
+      },
+      "disposition": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "abandoned_after",
+            "citation_issued",
+            "maintained",
+            "published",
+            "withdrawn"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by disposition (citation_issued, maintained, withdrawn, abandoned_after, published). Comma-separated."
+      },
+      "action_stage": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "final",
+            "nonfinal"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by office-action stage (nonfinal, final). Comma-separated."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor from a previous response"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Examiner refusal citations issued AGAINST this mark's application — the prior marks an office cited as a bar to registration. Coverage today is USPTO §2(d) refusals; see `capabilities.citations` on `GET /v1/offices`. Paginated, ordered by `action_date` descending (undated actions last) with `id` as the final tiebreaker. Fixed order — no `sort` parameter.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__get_trademark_cited_by",
+  "title": "商标查询 · 查询商标被引记录",
+  "text": "查看审查机构在哪些后续商标申请中引用了该商标作为驳回依据。\n工具名称：get_trademark_cited_by\n必填参数：id\n可选参数：action_stage、cursor、disposition、limit",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Trademark ID (tm_...)"
+      },
+      "disposition": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "abandoned_after",
+            "citation_issued",
+            "maintained",
+            "published",
+            "withdrawn"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by disposition (citation_issued, maintained, withdrawn, abandoned_after, published). Comma-separated."
+      },
+      "action_stage": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "final",
+            "nonfinal"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by office-action stage (nonfinal, final). Comma-separated."
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor from a previous response"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Applications this mark was cited AGAINST — the refusals where this mark is the prior right. Includes citations matched by reference only (application/registration number), which carry `cited_trademark: null`. Paginated, ordered by `action_date` descending (undated actions last) with `id` as the final tiebreaker. Fixed order — no `sort` parameter.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__get_trademark_documents",
+  "title": "商标查询 · 查找商标文件",
+  "text": "查看审查意见、证书、申请表及往来函件的文件信息和链接。\n工具名称：get_trademark_documents\n必填参数：id\n可选参数：cursor、document_kind、limit、official_date_gte、official_date_lt",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Trademark ID (tm_...)"
+      },
+      "document_kind": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "certificate",
+            "correspondence",
+            "filed_form",
+            "office_action",
+            "other"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by document kind(s): office_action, certificate, correspondence, filed_form, other"
+      },
+      "official_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Official document date >= (YYYY-MM-DD)"
+      },
+      "official_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Official document date < (YYYY-MM-DD)"
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor from previous response"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Office documents for this mark, such as office actions, certificates, filed forms, and correspondence. USPTO marks are lazily metadata-fetched on first request when no document sync state exists.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__get_trademark_events",
+  "title": "商标查询 · 查看商标审查历程",
+  "text": "按时间倒序查看审查事件。国际注册还可查看有事件记录的指定地区和历史记录提示。\n工具名称：get_trademark_events\n必填参数：id\n可选参数：cursor、event_date_gte、event_date_lt、event_scope、event_type、limit",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Trademark ID (tm_...)"
+      },
+      "event_type": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by event type (comma-separated, case-insensitive): filing, examination_start, office_action, response_filed, approval, publication, opposition_filed, opposition_decided, registration, renewal, cancellation_filed, cancellation_decided, assignment, name_change, address_change, licence_recorded, limitation, correction, appeal_filed, appeal_decided, ceasing_of_effect, central_attack_notification, partial_transfer, partial_cancellation, suspension, extension_requested, extension_granted, payment_received, representative_changed, recordal_received, recordal_registered, amendment_received, revoked, litigation, other. Any other value returns 400."
+      },
+      "event_scope": {
+        "type": "string",
+        "enum": [
+          "class",
+          "designation",
+          "other",
+          "proceeding",
+          "right"
+        ],
+        "description": "Filter by event scope (right, class, designation, proceeding, other)"
+      },
+      "event_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Event date >= (YYYY-MM-DD)"
+      },
+      "event_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Event date < (YYYY-MM-DD)"
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor from previous response"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Paginated prosecution event timeline for THIS mark, reverse chronological (maps to the trademark_event table): filings, publications, registrations, status changes. This is the office-reported history of a single trademark — not the org-level `/v1/events` activity feed.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__get_trademark_proceedings",
+  "title": "商标查询 · 查看商标争议程序",
+  "text": "指定商标，查询异议、撤销、无效等相关程序。\n工具名称：get_trademark_proceedings\n必填参数：id\n可选参数：cursor、limit、proceeding_type、status、trademark_role",
+  "inputSchema": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Trademark ID (tm_...)"
+      },
+      "trademark_role": {
+        "type": "string",
+        "enum": [
+          "asserted",
+          "contested"
+        ],
+        "description": "Only proceedings where this mark is the `contested` (filed against it) or `asserted` (pleaded by the opposer / petitioner)."
+      },
+      "proceeding_type": {
+        "type": "string",
+        "enum": [
+          "appeal",
+          "cancellation",
+          "court_action",
+          "invalidity",
+          "non_use_removal",
+          "opposition",
+          "other",
+          "revocation"
+        ],
+        "description": "Filter by type (opposition, cancellation, revocation, invalidity, appeal, non_use_removal, court_action, other)"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "decided_granted",
+          "decided_rejected",
+          "other",
+          "partial",
+          "pending",
+          "settled",
+          "suspended",
+          "withdrawn"
+        ],
+        "description": "Filter by status (pending, decided_granted, decided_rejected, withdrawn, settled, suspended, partial, other)"
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor from previous response"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Proceedings involving this mark, on either side: `trademark_role` is `contested` when the proceeding targets this mark and `asserted` when this mark was pleaded by the opposer or petitioner. Each item includes a parties[] array. Paginated, reverse chronological by filed_date.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__list_assignments",
+  "title": "商标查询 · 筛选商标转让记录",
+  "text": "按指定条件查找已登记的商标权转让记录。\n工具名称：list_assignments\n必填参数：无\n可选参数：conveyance_type、cursor、entity_id、limit、owner_id、recorded_date_gte、recorded_date_lt、role、sort、trademark_id、type",
+  "inputSchema": {
+    "properties": {
+      "owner_id": {
+        "type": "string",
+        "description": "Filter by resolved owner ID (own_...)"
+      },
+      "entity_id": {
+        "type": "string",
+        "description": "Filter by resolved entity ID (ent_...) across its member owners"
+      },
+      "trademark_id": {
+        "type": "string",
+        "description": "Filter by trademark ID (tm_...)"
+      },
+      "conveyance_type": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "assignment",
+            "correction",
+            "entity_conversion",
+            "license",
+            "merger",
+            "name_change",
+            "other",
+            "partial_assignment",
+            "release",
+            "security_interest"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by conveyance type (assignment, security_interest, release, merger, name_change, license, partial_assignment, correction, entity_conversion, other)"
+      },
+      "type": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "assignment",
+            "correction",
+            "entity_conversion",
+            "license",
+            "merger",
+            "name_change",
+            "other",
+            "partial_assignment",
+            "release",
+            "security_interest"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Alias for conveyance_type"
+      },
+      "recorded_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Recorded date >= (YYYY-MM-DD)"
+      },
+      "recorded_date_lt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Recorded date < (YYYY-MM-DD)"
+      },
+      "role": {
+        "type": "string",
+        "enum": [
+          "assignee",
+          "assignor"
+        ],
+        "description": "Filter by assignment party role"
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "-recorded_date",
+          "recorded_date"
+        ],
+        "description": "Sort field with optional - prefix for descending. Default: -recorded_date"
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor from previous response"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List recorded trademark assignments. At least one filter is required.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__list_citations",
+  "title": "商标查询 · 检索商标引证记录",
+  "text": "跨商标查询驳回记录，了解申请商标与在先引证商标的对应关系。\n工具名称：list_citations\n必填参数：无\n可选参数：action_date_gte、action_date_lte、action_stage、cited_ref、cited_trademark_id、cursor、disposition、limit、offices、refusal_type、sort、trademark_id",
+  "inputSchema": {
+    "properties": {
+      "offices": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by issuing office, comma-separated (e.g. US,EM). WIPO ST.3 uppercase (e.g. US); legacy acronym slugs (uspto) and EU are also accepted. Values are OR-ed: an unknown code contributes no matches rather than erroring, so the list is empty only when NONE of the supplied codes match (`?offices=US,ZZ` still returns the US rows)."
+      },
+      "disposition": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "abandoned_after",
+            "citation_issued",
+            "maintained",
+            "published",
+            "withdrawn"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by disposition (citation_issued, maintained, withdrawn, abandoned_after, published). Comma-separated."
+      },
+      "action_stage": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "final",
+            "nonfinal"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by office-action stage (nonfinal, final). Comma-separated."
+      },
+      "refusal_type": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "2d"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ],
+        "maxItems": 100,
+        "description": "Filter by refusal ground (2d). Office-local vocabulary."
+      },
+      "trademark_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Filter by citing application (tm_...). Must not be blank."
+      },
+      "cited_trademark_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Filter by cited mark (tm_...). Must not be blank. Matches the same rows as `GET /v1/trademarks/{id}/cited-by`, which includes REFERENCE-MATCHED citations: rows whose `cited_trademark` is `null` because the cited mark was never resolved to a link, but whose `cited_ref` is this mark's application or registration number in the same office. So a returned row does not necessarily carry the id you filtered on — do not assert `cited_trademark.id === <filter>`."
+      },
+      "cited_ref": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Exact cited reference (digits; punctuation is ignored). Must not be blank. Requires `offices` — an office-less reference lookup is unindexable."
+      },
+      "action_date_gte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Office action date >= (YYYY-MM-DD)"
+      },
+      "action_date_lte": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Office action date <= (YYYY-MM-DD)"
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "-action_date",
+          "action_date"
+        ],
+        "description": "Sort field with optional - prefix for descending. Default: -action_date",
+        "default": "-action_date"
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Page size (1-100, default 20)",
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor from a previous response"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List examiner refusal citations across all marks — the prior marks an office cited against an application. Coverage today is USPTO §2(d) refusals; check `capabilities.citations` on `GET /v1/offices` for the per-office state. Extracted hourly from office actions; dispositions are refreshed daily. Ordered by `action_date` (undated actions last) with `id` as the final tiebreaker.\n\nCredits: 1 per page."
+},
+{
+  "id": "mcp:signa__list_classifications",
+  "title": "商标查询 · 浏览商标分类",
+  "text": "查看 1—45 类 NICE 分类，按商品或服务筛选。\n工具名称：list_classifications\n必填参数：无\n可选参数：cursor、limit、q、type",
+  "inputSchema": {
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "goods",
+          "services"
+        ],
+        "description": "Filter by category: goods (classes 1-34) or services (classes 35-45)"
+      },
+      "q": {
+        "type": "string",
+        "maxLength": 200,
+        "description": "Search classification titles (case-insensitive contains)"
+      },
+      "limit": {
+        "type": "integer",
+        "maximum": 500,
+        "minimum": 1,
+        "description": "Max results per page (default: 100, max: 500)",
+        "default": 100
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor — opaque value returned in `pagination.cursor` of the previous page"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "toolDescription": "List all Nice classification classes, optionally filtered by type or title search.\n\nCredits: 1 per request."
+}
+]

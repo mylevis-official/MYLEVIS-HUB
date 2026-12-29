@@ -1,0 +1,2638 @@
+[
+{
+  "id": "mcp:helium10__get_seller_feedback",
+  "title": "Helium 10 · 查看卖家公开评价",
+  "text": "根据卖家标识查询公开评价及评分。\n工具名称：get_seller_feedback\n必填参数：marketplace、seller_id\n可选参数：context、session_id、time_window",
+  "inputSchema": {
+    "properties": {
+      "seller_id": {
+        "description": "Target seller ID; can be the caller's own seller or a competitor's.",
+        "title": "Seller Id",
+        "type": "string"
+      },
+      "marketplace": {
+        "description": "Marketplace code: US, UK, DE, JP, etc.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "time_window": {
+        "default": "90d",
+        "description": "Feedback lookback window. Defaults to 90d.",
+        "enum": [
+          "30d",
+          "365d",
+          "90d",
+          "lifetime"
+        ],
+        "title": "Time Window",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "marketplace",
+      "seller_id"
+    ],
+    "title": "get_seller_feedbackArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Alerts — Brand or seller feedback rating and recent negative reviews, for reputation monitoring and competitor assessment. seller_id may be the caller's own seller or a competitor's. For an account-level rollup that also surfaces feedback notifications alongside other alert types, see get_change_rollup."
+},
+{
+  "id": "mcp:helium10__get_tiktok_product_gmv_history",
+  "title": "Helium 10 · TikTok 商品逐日成交额",
+  "text": "根据商品标识查询历史成交额变化。\n工具名称：get_tiktok_product_gmv_history\n必填参数：end_date、product_id、start_date\n可选参数：context、session_id",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "description": "The product to look up GMV history for, taken from a search_tiktok_products result's id.",
+        "title": "Product Id",
+        "type": "string"
+      },
+      "start_date": {
+        "description": "First day of the history window, inclusive, format yyyy-MM-dd. Required; span vs end_date cannot exceed 3 years.",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "title": "Start Date",
+        "type": "string"
+      },
+      "end_date": {
+        "description": "Last day of the history window, inclusive, format yyyy-MM-dd. Required; span vs start_date cannot exceed 3 years.",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "title": "End Date",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "end_date",
+      "product_id",
+      "start_date"
+    ],
+    "title": "get_tiktok_product_gmv_historyArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 TikTok Product GMV History. Given a product_id from search_tiktok_products, returns that product's GMV for each day between start_date and end_date (inclusive, both required — no default window). The range cannot exceed 3 years. Not a search tool — use search_tiktok_products to find product_id values. For units sold instead of GMV use get_tiktok_product_items_sold_history. Read-only, one point per day, no pagination.",
+  "outputType": "TikTok 商品逐日成交额",
+  "granularity": "按 product_id 查每日 GMV",
+  "limitations": [
+    "成交额不能替代日销量或用于计算售出件数集中度。"
+  ],
+  "timeScope": "start_date、end_date 均必填，含首尾，最长三年。"
+},
+{
+  "id": "mcp:helium10__get_tiktok_product_influencers",
+  "title": "Helium 10 · 查找商品带货达人",
+  "text": "指定 TikTok 商品，查看推广或销售过该商品的达人。\n工具名称：get_tiktok_product_influencers\n必填参数：product_id\n可选参数：context、cursor、end_date、last_few_days、limit、session_id、sort_asc、sort_by、start_date",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "description": "The TikTok Shop product to look up collaborating influencers for, taken from a search_tiktok_products result's id.",
+        "title": "Product Id",
+        "type": "string"
+      },
+      "last_few_days": {
+        "default": 7,
+        "description": "Time window in days used to calculate the metrics. Ignored when start_date and end_date are given.",
+        "enum": [
+          14,
+          180,
+          30,
+          7,
+          90
+        ],
+        "title": "Last Few Days",
+        "type": "integer"
+      },
+      "start_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "First day of a custom window, inclusive, format yyyy-MM-dd, no earlier than 2025-10-12. Give it together with end_date; it then replaces last_few_days.",
+        "title": "Start Date"
+      },
+      "end_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Last day of a custom window, inclusive, format yyyy-MM-dd, before today (UTC). Give it together with start_date.",
+        "title": "End Date"
+      },
+      "sort_by": {
+        "default": "itemsSold",
+        "description": "Field to sort the results by.",
+        "enum": [
+          "gmv",
+          "itemsSold"
+        ],
+        "title": "Sort By",
+        "type": "string"
+      },
+      "sort_asc": {
+        "default": false,
+        "description": "Sort ascending instead of the default descending order.",
+        "title": "Sort Asc",
+        "type": "boolean"
+      },
+      "limit": {
+        "default": 10,
+        "description": "Number of rows to return, 10-100 (default 10); out-of-range values are rejected. At most 500 rows are reachable in total for one query. When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with a small limit to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "maximum": 100,
+        "minimum": 10,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "title": "Cursor"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "title": "get_tiktok_product_influencersArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 TikTok Product Influencers. Given a product_id from search_tiktok_products, returns the TikTok creators who have promoted or sold that specific product (\"Collaborating Influencers\"), with the GMV/units-sold/video count each creator generated for that product over a selected time window — a preset (last_few_days) or a custom start_date/end_date range. Not a general influencer search — use search_tiktok_influencers for that. `limit` accepts 10-100 rows per call (default 10). At most 500 rows are reachable in total for one query; beyond that the result is truncated (truncation_reason='traversal_bound'). If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing filters over paginating through everything. Cursors expire 30 minutes after being issued and are bound to the query that issued them."
+},
+{
+  "id": "mcp:helium10__get_tiktok_product_items_sold_history",
+  "title": "Helium 10 · TikTok 商品逐日销量",
+  "text": "根据商品标识查询历史售出件数变化。\n工具名称：get_tiktok_product_items_sold_history\n必填参数：end_date、product_id、start_date\n可选参数：context、session_id",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "description": "The product to look up items-sold history for, taken from a search_tiktok_products result's id.",
+        "title": "Product Id",
+        "type": "string"
+      },
+      "start_date": {
+        "description": "First day of the history window, inclusive, format yyyy-MM-dd. Required; span vs end_date cannot exceed 3 years.",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "title": "Start Date",
+        "type": "string"
+      },
+      "end_date": {
+        "description": "Last day of the history window, inclusive, format yyyy-MM-dd. Required; span vs start_date cannot exceed 3 years.",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "title": "End Date",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "end_date",
+      "product_id",
+      "start_date"
+    ],
+    "title": "get_tiktok_product_items_sold_historyArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 TikTok Product Items-Sold History. Given a product_id from search_tiktok_products, returns that product's units-sold total for each day between start_date and end_date (inclusive, both required — no default window). The range cannot exceed 3 years. Not a search tool — use search_tiktok_products to find product_id values. For GMV instead of units sold use get_tiktok_product_gmv_history. Read-only, one point per day, no pagination.",
+  "outputType": "TikTok 商品逐日销量",
+  "granularity": "按 product_id 查每日售出件数",
+  "limitations": [
+    "核实市场、商品 ID 与日期一致，切换来源时说明统计差异。缺失日不填零。"
+  ],
+  "timeScope": "start_date、end_date 均必填，含首尾，最长三年。"
+},
+{
+  "id": "mcp:helium10__get_top_keywords",
+  "title": "Helium 10 · 寻找页面核心关键词",
+  "text": "指定一组 ASIN，查看核心词汇总及搜索量、销量等明细。\n工具名称：get_top_keywords\n必填参数：无\n可选参数：asin、competitor_asins、context、main_asin、marketplace、session_id",
+  "inputSchema": {
+    "properties": {
+      "main_asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Main Amazon ASIN whose keyword set anchors the response (10 characters). Required — the parameter is named ``main_asin`` (not ``asin``); you may also pass it via the ``asin`` alias.",
+        "title": "Main Asin"
+      },
+      "asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Alias for ``main_asin`` (accepted because callers often send ``asin``). Prefer ``main_asin``; when both are supplied ``main_asin`` wins. Leave unset if you already pass ``main_asin``.",
+        "title": "Asin"
+      },
+      "marketplace": {
+        "default": "US",
+        "description": "Optional marketplace short code where the ASIN is listed. Supported: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AE, BR, AU. Defaults to US when omitted. Case-insensitive; whitespace is trimmed.",
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "competitor_asins": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional list of up to 10 competitor ASINs (each 10 characters). When non-empty the response switches to multi mode: per-phrase rows gain shared-rank metrics and the aggregates move to summary_multi (Shared* variants). When omitted or empty the call runs in single mode.",
+        "title": "Competitor Asins"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "title": "get_top_keywordsArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Top Keywords for Listing. For an ASIN group, returns keyword data in two layers — an aggregate summary and a per-keyword detail table (search volume, keyword sales, CPR, organic rank, per-ASIN ranks) — plus a side-by-side view of which keywords competitors rank for that you don't. Summary is always returned. Field names differ by mode: single ASIN mode (no competitors) returns total_keywords, top10_keywords, total_search_volume, top10_search_volume; multi ASIN mode (with competitors) returns total_shared_keywords, shared_top10_keywords, total_shared_search_volume, shared_top10_search_volume. The response includes a mode field (\"single\" or \"multi\") so the caller knows which field set to expect. Keyword details are conditionally returned. In multi-ASIN mode, a keyword qualifies when: at least 2 ASINs share it, average competitor rank is between 1–40, at least 4 ranking competitors, and search volume > 500. In single-ASIN mode, a keyword qualifies when: word count ≥ 2, search volume > 500, and organic rank ≤ 10. When no keywords qualify, keyword_details returns an empty array [] and no_ranking_keywords is set to true. Use to see which keywords drive the most traffic, find coverage gaps versus competitors. Organic ranking signals only — paid keyword data is out of scope. Not for: general attribute comparison (use compare_listings); LQS or sales data (use get_listing_score)."
+},
+{
+  "id": "mcp:helium10__get_walmart_keywords_by_keyword",
+  "title": "Helium 10 · 扩展沃尔玛关键词",
+  "text": "从种子词查找相关的沃尔玛关键词。\n工具名称：get_walmart_keywords_by_keyword\n必填参数：seed_keyword\n可选参数：context、cursor、export_format、limit、response_format、session_id",
+  "inputSchema": {
+    "properties": {
+      "seed_keyword": {
+        "description": "Single seed keyword, e.g. 'coffee mug'.",
+        "title": "Seed Keyword",
+        "type": "string"
+      },
+      "limit": {
+        "default": 150,
+        "description": "Number of rows to return, 1-10000 (default 150); out-of-range values are rejected. Up to 1000 rows come back inline; ask for more and the window is delivered as a file instead (data.export.download_url), so size `limit` to what is actually wanted. A page can still come back shorter than `limit` when the rows are unusually large (the ~1MB inline budget); pagination.truncated says so and `cursor` continues from there. When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with a small limit to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "maximum": 10000,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "title": "Cursor"
+      },
+      "response_format": {
+        "default": "auto",
+        "description": "How results are delivered. 'auto' (default): rows are returned inline when they fit the response budget; only when they exceed it are they exported to a file and data.export.download_url returned instead — so simply request the amount of data you need via `limit`. Some tools cap their result set below that budget, so 'auto' never exports there and behaves exactly like 'inline'; each such tool says so in its own description and in its `limit` description — trust that over this generic text. 'inline': always inline, oversized pages are truncated and continue via cursor. 'download': always a downloadable file, even for small results; the file contains exactly the window selected by `limit`/`cursor`, so size `limit` to what is wanted (the tool's max for the whole dataset). Use 'download' when the user wants a file or when you need many rows for analysis (fetch the link in your execution environment instead of paging through the conversation).",
+        "enum": [
+          "auto",
+          "download",
+          "inline"
+        ],
+        "title": "Response Format",
+        "type": "string"
+      },
+      "export_format": {
+        "default": "json",
+        "description": "File format when results are delivered as a download (ignored for inline delivery). 'json' (default): gzip-compressed JSON, best for programmatic analysis. 'csv': UTF-8 CSV that opens directly in Excel/Sheets - prefer it when the user wants a spreadsheet/report file. Columns are the union of row fields; nested values stay JSON-encoded.",
+        "enum": [
+          "csv",
+          "json"
+        ],
+        "title": "Export Format",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "seed_keyword"
+    ],
+    "title": "get_walmart_keywords_by_keywordArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Keyword Research for Walmart (Walmart Magnet). Seed-keyword expansion for one keyword: returns related Walmart phrases with relationship type, Walmart search trend score (0-100 demand index, not a search count), competing products, sponsored product count, and the phrase's Amazon US search volume for cross-platform comparison. Use for: building a Walmart keyword set from one concept, Walmart Sponsored Products keyword planning, and Walmart listing keyword coverage. Not for: Amazon keywords - use get_keywords_by_keyword; reverse search from a Walmart item - use get_keywords_by_item_id; scoring a keyword list the user already has - use analyze_walmart_keywords. `limit` accepts 1-10000 rows per call (default 150); up to 1000 rows per page are returned inline and a larger ask is delivered as a downloadable file instead (data.export.download_url) — set response_format='download' when the user explicitly wants a file. If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing the query over paginating through everything — this tool can page to at most 100,000 rows for one query, past which the result is truncated (truncation_reason='traversal_bound') and only a narrower query reaches the rest. Cursors expire 30 minutes after being issued and are bound to the query that issued them."
+},
+{
+  "id": "mcp:helium10__get_walmart_search_trend_score_history",
+  "title": "Helium 10 · 查看沃尔玛搜索趋势",
+  "text": "查询沃尔玛关键词的历史搜索热度。\n工具名称：get_walmart_search_trend_score_history\n必填参数：keyword\n可选参数：context、end_date、session_id、start_date",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "description": "Required. The Walmart keyword to chart, as phrase text (e.g. 'coffee mug'). One keyword per call. Unlike the Amazon history tools, a digit-only value is treated as a keyword, not as a phrase id.",
+        "title": "Keyword",
+        "type": "string"
+      },
+      "start_date": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window start (inclusive), format yyyy-MM-dd (UTC day). A date earlier than the last 5 years is moved up to the earliest available day. If only end_date is given, start_date defaults to 30 days before it. Omit both dates for the default last 30 days.",
+        "title": "Start Date"
+      },
+      "end_date": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window end (inclusive), format yyyy-MM-dd (UTC day). A date later than today (UTC) is moved back to today. If only start_date is given, end_date defaults to today. Omit both dates for the default last 30 days.",
+        "title": "End Date"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "title": "get_walmart_search_trend_score_historyArguments",
+    "type": "object"
+  },
+  "toolDescription": "Search Trend Score history for one Walmart keyword. The score rates how popular a search term is on walmart.com, from 0 to 100: a high score means many shoppers search it - more traffic. It is a relative index, not a count of searches. History covers at most the last 5 years. Default last 30 days when both dates omitted. Dates outside the last 5 years or after today (UTC) are adjusted, not rejected; data.date_range is the window queried and data.warnings explains any adjustment. Use for: seeing whether a keyword is popular on Walmart and whether its popularity is rising or falling. Not for: Amazon search volume history - use get_keywords_search_volume_history; the keyword's current score alongside competing products and sponsored product counts - use get_walmart_keywords_by_keyword or analyze_walmart_keywords."
+},
+{
+  "id": "mcp:helium10__get_walmart_top_search_trends",
+  "title": "Helium 10 · 查看沃尔玛美国站热搜榜",
+  "text": "按周查看热搜词排名及前三名商品的点击和转化份额。\n工具名称：get_walmart_top_search_trends\n必填参数：无\n可选参数：brand、context、cursor、end_date、exclude_phrase、export_format、fields、include_phrase、item_ids、keyword、keyword_rank_from、keyword_rank_to、limit、report_date、response_format、session_id、sort_by、sort_order、start_date、top3_click_share_from、top3_click_share_to、top3_conversion_share_from、top3_conversion_share_to",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. One search term, exact match (case-insensitive, leading and trailing spaces ignored), e.g. 'air fryer'. Returns only that term. To look up one specific term use keyword, not include_phrase (which is a substring match). Search terms are raw shopper input and are not normalized: 'air fryer' and 'airfryer' are separate rows with separate ranks.",
+        "title": "Keyword"
+      },
+      "include_phrase": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. Keep only search terms that contain this text (case-insensitive). 'air fryer' also matches 'air fryer liners' and 'ninja air fryer'.",
+        "title": "Include Phrase"
+      },
+      "exclude_phrase": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. Drop search terms that contain this text (case-insensitive).",
+        "title": "Exclude Phrase"
+      },
+      "item_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. Up to 20 Walmart item IDs (digits only). Returns the search terms where any of these items is one of the top 3.",
+        "title": "Item Ids"
+      },
+      "brand": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. Exact brand name, case-insensitive (not a substring match), e.g. 'Ninja'. Returns the search terms where an item of this brand is one of the top 3; each row's matched_positions tells which position it holds.",
+        "title": "Brand"
+      },
+      "keyword_rank_from": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. Smallest keyword_rank to include (most popular end), 1 to 300,000.",
+        "title": "Keyword Rank From"
+      },
+      "keyword_rank_to": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. Largest keyword_rank to include, 1 to 300,000. For the top 1,000 terms pass keyword_rank_to=1000.",
+        "title": "Keyword Rank To"
+      },
+      "top3_click_share_from": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. Minimum combined click share of the top 3 items, as a percentage (30 means 30%).",
+        "title": "Top3 Click Share From"
+      },
+      "top3_click_share_to": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. Maximum combined click share of the top 3 items, as a percentage. Use a low value to find terms not dominated by a few items.",
+        "title": "Top3 Click Share To"
+      },
+      "top3_conversion_share_from": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. Minimum combined conversion share of the top 3 items, as a percentage.",
+        "title": "Top3 Conversion Share From"
+      },
+      "top3_conversion_share_to": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. Maximum combined conversion share of the top 3 items, as a percentage.",
+        "title": "Top3 Conversion Share To"
+      },
+      "report_date": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. YYYY-MM-DD. Returns the most recent weekly report dated on or before this date; the report date actually used is in the response. Omit for the latest report. Do not combine with start_date / end_date.",
+        "title": "Report Date"
+      },
+      "start_date": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. Start of a trend range, YYYY-MM-DD, not earlier than 2023-01-28. Pass together with end_date. Requires keyword, item_ids or brand. Returns one row per weekly report, at most 52 reports per call.",
+        "title": "Start Date"
+      },
+      "end_date": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional. End of a trend range, YYYY-MM-DD. Pass together with start_date.",
+        "title": "End Date"
+      },
+      "sort_by": {
+        "default": "keyword_rank",
+        "description": "Sort field. With a date range, rows are ordered by report_date first (oldest first), then by this field.",
+        "enum": [
+          "keyword_rank",
+          "top3_click_share_pct",
+          "top3_conversion_share_pct"
+        ],
+        "title": "Sort By",
+        "type": "string"
+      },
+      "sort_order": {
+        "anyOf": [
+          {
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Omit for the natural order: 'asc' for keyword_rank (most popular first), 'desc' for share fields.",
+        "title": "Sort Order"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Number of rows to return. Defaults to 50, max 10000; out-of-range values are clamped rather than rejected. Rows are large (~0.5KB per row), so request only what the user needs — up to 500 rows per page come back inline (slightly larger asks are truncated and continue via `cursor`); requests far above the inline budget (>1000 rows or very large payloads) are delivered as a download link (response_format=auto). When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with limit=1 to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "title": "Limit",
+        "type": "integer"
+      },
+      "cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "title": "Cursor"
+      },
+      "response_format": {
+        "default": "auto",
+        "description": "How results are delivered. 'auto' (default): rows are returned inline when they fit the response budget; only when they exceed it are they exported to a file and data.export.download_url returned instead — so simply request the amount of data you need via `limit`. Some tools cap their result set below that budget, so 'auto' never exports there and behaves exactly like 'inline'; each such tool says so in its own description and in its `limit` description — trust that over this generic text. 'inline': always inline, oversized pages are truncated and continue via cursor. 'download': always a downloadable file, even for small results; the file contains exactly the window selected by `limit`/`cursor`, so size `limit` to what is wanted (the tool's max for the whole dataset). Use 'download' when the user wants a file or when you need many rows for analysis (fetch the link in your execution environment instead of paging through the conversation).",
+        "enum": [
+          "auto",
+          "download",
+          "inline"
+        ],
+        "title": "Response Format",
+        "type": "string"
+      },
+      "export_format": {
+        "default": "json",
+        "description": "File format when results are delivered as a download (ignored for inline delivery). 'json' (default): gzip-compressed JSON, best for programmatic analysis. 'csv': UTF-8 CSV that opens directly in Excel/Sheets - prefer it when the user wants a spreadsheet/report file. Columns are the union of row fields; nested values stay JSON-encoded.",
+        "enum": [
+          "csv",
+          "json"
+        ],
+        "title": "Export Format",
+        "type": "string"
+      },
+      "fields": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string",
+              "enum": [
+                "item_1_brand",
+                "item_1_click_share_pct",
+                "item_1_conversion_share_pct",
+                "item_1_id",
+                "item_1_name",
+                "item_2_brand",
+                "item_2_click_share_pct",
+                "item_2_conversion_share_pct",
+                "item_2_id",
+                "item_2_name",
+                "item_3_brand",
+                "item_3_click_share_pct",
+                "item_3_conversion_share_pct",
+                "item_3_id",
+                "item_3_name",
+                "keyword_rank",
+                "matched_positions",
+                "report_date",
+                "search_keyword",
+                "top3_click_share_pct",
+                "top3_conversion_share_pct"
+              ]
+            },
+            "maxItems": 64,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional projection: return only these row fields, to save tokens when you need a few columns. Unknown names are ignored and reported in results_summary; when none is known the full field set is returned. Overrides detail_level when both are set. Omit for the full field set.",
+        "title": "Fields"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "title": "get_walmart_top_search_trendsArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Walmart Top Search Trends. Walmart's weekly top 300,000 search terms (US): each term's popularity rank (1 = most searched; a rank, not search volume) and its top 3 items with click and conversion share. Look up one keyword, browse with filters, or find terms where given items or a brand are top 3. Not for: a keyword's 0-100 trend score (use get_walmart_search_trend_score_history). Returns up to `limit` rows per call (default 50, max 10000); one page inlines at most ~500 rows / ~1MB, and requests far above that (>1000 rows or >~2MB) are delivered as a download link instead of inline rows. If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing filters over paginating through everything. Cursors expire 30 minutes after being issued and are bound to the query that issued them. Set response_format='download' when the user explicitly wants the data as a file."
+},
+{
+  "id": "mcp:helium10__retrieve_listing_by_asin",
+  "title": "Helium 10 · 读取当前商品页面",
+  "text": "输入 ASIN，获取当前亚马逊商品图片与页面文案。\n工具名称：retrieve_listing_by_asin\n必填参数：asin、marketplace\n可选参数：context、session_id",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "Amazon Standard Identification Number (ASIN). Must be exactly 10 alphanumeric characters, e.g. B08N5WRWNW.",
+        "maxLength": 10,
+        "minLength": 10,
+        "pattern": "(?i)^[A-Z0-9]{10}$",
+        "title": "Asin",
+        "type": "string"
+      },
+      "marketplace": {
+        "description": "Marketplace short code (case-sensitive). ASINs are marketplace-specific: the same product can have a different ASIN on another marketplace. Confirm the marketplace with the user once, before the first Listing Builder call of the session; every later Listing Builder tool reuses that same value — do NOT ask the user for it again once it is set. Supported values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, BE, BR.",
+        "enum": [
+          "AU",
+          "BE",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "title": "retrieve_listing_by_asinArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Listing Builder — fetches the current Amazon catalog images and listing text for a target ASIN. Reads the live Amazon catalog (real-time snapshot). Returns `images` (list of {url, variant}) plus the current `product_name` / `item_highlight` / `bullet_points` / `description`. Use to pull a listing's current live copy and images as the working baseline, or to check what the Amazon catalog shows for an ASIN right now. Not for: reading or scoring a listing without rewriting its copy (use get_listing_details / get_listing_score).\n"
+},
+{
+  "id": "mcp:helium10__rewrite_listing_section",
+  "title": "Helium 10 · 改写一段商品文案",
+  "text": "选择标题、单条卖点或描述，用 AI 改写指定部分。\n工具名称：rewrite_listing_section\n必填参数：bullets、marketplace、rewrite_content、target、target_keywords、title\n可选参数：brand_name、brand_voice、context、description、item_highlight、kps、max_bullet_len、min_bullet_len、optional_keywords、parent_request_id、product_name、rufus_asins、session_id、user_feedback",
+  "inputSchema": {
+    "properties": {
+      "target": {
+        "description": "Which section to rewrite: 'title', 'bullet', or 'description'.",
+        "enum": [
+          "bullet",
+          "description",
+          "title"
+        ],
+        "title": "Target",
+        "type": "string"
+      },
+      "rewrite_content": {
+        "description": "The exact text to rewrite. For 'bullet': must be one of the `bullets` array entries verbatim.",
+        "title": "Rewrite Content",
+        "type": "string"
+      },
+      "target_keywords": {
+        "description": "Exactly 3 semantically-aligned keyword rows for this section, drawn from the find_keywords_with_multi_source Keyword Bank excluding keywords already allocated in the baseline listing. Pass the rows verbatim — the `keyword` field maps to `phrase`.",
+        "items": {
+          "description": "Single keyword + metrics row.\n\nUsed as input to:\n- ``generate_listing.all_keywords``  — the full ranked candidate pool.\n- ``rewrite_listing_section.target_keywords`` — exactly 3 chosen keywords.",
+          "properties": {
+            "phrase": {
+              "description": "Keyword phrase. Accepts the `keyword` field from a Keyword Bank row verbatim.",
+              "title": "Phrase",
+              "type": "string"
+            },
+            "search_volume": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Estimated monthly Amazon search volume for the phrase.",
+              "title": "Search Volume"
+            },
+            "cps": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Competitor Performance Score (numeric, 0-10). Omit / null when unknown.",
+              "title": "Cps"
+            },
+            "starred": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Whether the user previously starred this phrase upstream.",
+              "title": "Starred"
+            },
+            "suggested": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Whether the phrase was auto-suggested rather than caller-provided.",
+              "title": "Suggested"
+            },
+            "priority_score": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Server-computed allocation-priority score for this keyword (higher = more prominent slot).",
+              "title": "Priority Score"
+            },
+            "keyword_sources": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string",
+                    "description": "Array item."
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Helium 10 sources this keyword appeared in (e.g. ['aba_converting_keywords', 'top_keywords']).",
+              "title": "Keyword Sources"
+            }
+          },
+          "required": [
+            "phrase"
+          ],
+          "title": "LbKeywordMetricInput",
+          "type": "object"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Target Keywords",
+        "type": "array"
+      },
+      "marketplace": {
+        "description": "REQUIRED. Marketplace short code (case-sensitive). Confirm the marketplace with the user once, before the first Listing Builder call of the session; every later Listing Builder tool reuses that same value — do NOT ask the user for it again once it is set. Supported values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, BE, BR.",
+        "enum": [
+          "AU",
+          "BE",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "title": {
+        "description": "REQUIRED. Current listing title. For a 'title' rewrite this is the text being rewritten (together with item_highlight); for other targets it is baseline context.",
+        "title": "Title",
+        "type": "string"
+      },
+      "bullets": {
+        "description": "REQUIRED. Current listing bullet points — pass the full list. When target is 'bullet', `rewrite_content` must match one of the entries verbatim.",
+        "items": {
+          "type": "string"
+        },
+        "title": "Bullets",
+        "type": "array"
+      },
+      "item_highlight": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Current Amazon Item Highlight. Only relevant when target is 'title' — provide the baseline so it can be rewritten together with the title in the same AI call. Ignored for 'bullet' / 'description'.",
+        "title": "Item Highlight"
+      },
+      "description": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Current listing description — include it even when it is not the target.",
+        "title": "Description"
+      },
+      "product_name": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Product name for additional context.",
+        "title": "Product Name"
+      },
+      "brand_voice": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "(Optional) Brand voice text from analyze_product_images output (the brand_voice field). Pass it to maintain brand tone in the rewrite.",
+        "title": "Brand Voice"
+      },
+      "brand_name": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "(Optional) Brand name — pass the same brand_name you supplied in product_info to generate_listing, so the rewrite references the brand consistently.",
+        "title": "Brand Name"
+      },
+      "user_feedback": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "(Optional) User refinement hint for the AI, e.g. 'make it shorter' or 'focus on durability'.",
+        "title": "User Feedback"
+      },
+      "optional_keywords": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "(Optional, description only) PASS THE ENTIRE REMAINING KEYWORD BANK HERE — typically 200+ phrases, not just a few. These are every phrase from the find_keywords_with_multi_source Keyword Bank that is NOT in target_keywords and was NOT allocated in generate_listing. Unlike target_keywords (which MUST all appear), these are weave-if-it-fits: the model includes whatever reads naturally and silently drops the rest. (e.g. ['bed guard rail', 'hospital bed rails', 'senior bed rail', ...]). Description-rewrite only; ignored for title/bullet.",
+        "title": "Optional Keywords"
+      },
+      "rufus_asins": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "(Optional, description only) Up to 2 ASINs whose Alexa for Shopping Q&A content (formerly Rufus Q&A — Amazon rebranded Rufus to Alexa for Shopping in 2026) should be fetched. Parameter name kept as `rufus_asins` for backward compatibility. Pass the same values used in generate_listing if available.",
+        "title": "Rufus Asins"
+      },
+      "max_bullet_len": {
+        "anyOf": [
+          {
+            "maximum": 700,
+            "minimum": 50,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "(Optional, bullet only) Maximum characters per bullet point (50-700). Use the same value as generate_listing if available.",
+        "title": "Max Bullet Len"
+      },
+      "min_bullet_len": {
+        "anyOf": [
+          {
+            "maximum": 700,
+            "minimum": 50,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "(Optional, bullet only) Minimum characters per bullet point (50-700). Defaults to max(50, max_bullet_len - 40) when max_bullet_len is set.",
+        "title": "Min Bullet Len"
+      },
+      "kps": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "(Optional) Keyword positioning score hint.",
+        "title": "Kps"
+      },
+      "parent_request_id": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "The request_id of the listing being iterated on (for provenance tracking).",
+        "title": "Parent Request Id"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "bullets",
+      "marketplace",
+      "rewrite_content",
+      "target",
+      "target_keywords",
+      "title"
+    ],
+    "title": "rewrite_listing_sectionArguments",
+    "type": "object",
+    "description": "Input schema for Rewrite Listing Section. Pass structured JSON arguments."
+  },
+  "toolDescription": "Helium 10 Listing Builder — rewrites ONE section of an existing listing: `target` selects the title, a single bullet, or the description. Live LLM call, non-idempotent; output language is derived server-side from `marketplace`. `title` and `item_highlight` are a matched pair — a 'title' rewrite regenerates both in the same AI call. Amazon now splits the legacy single <=200-character title into TWO fields: `title` (concise, <=75 characters) and `item_highlight` (<=125 characters). A short ~75-character title is CORRECT and compliant - do NOT lengthen it, keyword-stuff it, or treat it as incomplete; extra selling points and keywords belong in item_highlight. The two fields together replace the old long title. Use for targeted refinement: strengthen one field with fresh keywords while leaving the rest of the listing untouched. Not for: a full regeneration (use generate_listing with a revised allocation).\n"
+},
+{
+  "id": "mcp:helium10__search_amazon_influencer_videos",
+  "title": "Helium 10 · 查找亚马逊达人视频",
+  "text": "按商品或关键词查找达人发布的相关视频。\n工具名称：search_amazon_influencer_videos\n必填参数：influencer_id\n可选参数：context、cursor、export_format、fields、filters、limit、marketplace、response_format、session_id、sort_asc、sort_by",
+  "inputSchema": {
+    "properties": {
+      "influencer_id": {
+        "description": "Amazon storefront handle, i.e. the `influencer_id` returned by search_amazon_influencers (the part after https://www.amazon.com/shop/). Exact match, case-insensitive.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "filters": {
+        "additionalProperties": false,
+        "description": "Structured video / featured-product filters object. Pass an object with the documented fields; do not pass a string.",
+        "properties": {
+          "video_title_include": {
+            "description": "Words the video title must contain.",
+            "items": {
+              "type": "string",
+              "description": "Array item."
+            },
+            "maxItems": 20,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "video_title_exclude": {
+            "description": "Words the video title must not contain.",
+            "items": {
+              "type": "string",
+              "description": "Array item."
+            },
+            "maxItems": 20,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "duration_seconds_min": {
+            "description": "Min video length, seconds.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "duration_seconds_max": {
+            "description": "Max video length, seconds.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "video_likes_min": {
+            "description": "Min likes on the video.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "video_likes_max": {
+            "description": "Max likes on the video.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "position": {
+            "description": "Where the video appears on the product page: both, upper_carousel, lower_carousel, neither.",
+            "enum": [
+              "both",
+              "lower_carousel",
+              "neither",
+              "upper_carousel",
+              null
+            ],
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "product_title_include": {
+            "description": "Words the featured product's title must contain.",
+            "items": {
+              "type": "string",
+              "description": "Array item."
+            },
+            "maxItems": 20,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "product_title_exclude": {
+            "description": "Words the featured product's title must not contain.",
+            "items": {
+              "type": "string",
+              "description": "Array item."
+            },
+            "maxItems": 20,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "asin": {
+            "description": "Only videos featuring this ASIN.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "brand": {
+            "description": "Exact brand of the featured product (case-sensitive). The catalogue stores 'N/A' for products with no brand, so filtering on that value returns the brandless rows - their brand field is omitted, not echoed back.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "review_count_min": {
+            "description": "Min product review count.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_count_max": {
+            "description": "Max product review count.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_rating_min": {
+            "description": "Min product rating (0-5).",
+            "maximum": 5,
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "review_rating_max": {
+            "description": "Max product rating (0-5).",
+            "maximum": 5,
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "price_min": {
+            "description": "Min product price, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "price_max": {
+            "description": "Max product price, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "parent_monthly_revenue_min": {
+            "description": "Min monthly revenue at the parent-ASIN level, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "parent_monthly_revenue_max": {
+            "description": "Max parent-level revenue, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "parent_monthly_sales_min": {
+            "description": "Min parent-level monthly units.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "parent_monthly_sales_max": {
+            "description": "Max parent-level monthly units.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "asin_monthly_revenue_min": {
+            "description": "Min monthly revenue at the individual-ASIN level, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "asin_monthly_revenue_max": {
+            "description": "Max ASIN-level revenue, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "asin_monthly_sales_min": {
+            "description": "Min ASIN-level monthly units.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "asin_monthly_sales_max": {
+            "description": "Max ASIN-level monthly units.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "onsite_commission_rate_min": {
+            "description": "Min onsite commission rate, percent (3 means 3%).",
+            "maximum": 100,
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "onsite_commission_rate_max": {
+            "description": "Max onsite commission rate, percent.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "onsite_commission_min": {
+            "description": "Min onsite commission amount, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "onsite_commission_max": {
+            "description": "Max onsite commission amount, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "offsite_commission_rate_min": {
+            "description": "Min offsite commission rate, percent.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "offsite_commission_rate_max": {
+            "description": "Max offsite commission rate, percent.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "offsite_commission_min": {
+            "description": "Min offsite commission amount, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "offsite_commission_max": {
+            "description": "Max offsite commission amount, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "marketplace": {
+        "const": "US",
+        "default": "US",
+        "description": "Amazon marketplace. Only US is supported (defaults to US); other values are rejected.",
+        "type": "string"
+      },
+      "sort_by": {
+        "default": "video_likes",
+        "description": "Field to sort by (default video_likes).",
+        "enum": [
+          "asin_monthly_revenue",
+          "asin_monthly_sales",
+          "duration_seconds",
+          "offsite_commission",
+          "offsite_commission_rate",
+          "onsite_commission",
+          "onsite_commission_rate",
+          "parent_monthly_revenue",
+          "parent_monthly_sales",
+          "price",
+          "review_count",
+          "review_rating",
+          "video_likes"
+        ],
+        "type": "string"
+      },
+      "sort_asc": {
+        "default": false,
+        "description": "Sort ascending instead of the default descending order.",
+        "type": "boolean"
+      },
+      "limit": {
+        "default": 10,
+        "description": "Number of rows to return, 1-500 (default 10); out-of-range values are rejected. At most 100 rows come back inline per page — larger asks are truncated and continue via `cursor`. response_format='auto' never exports in this tool; to get the whole result as a file, set response_format='download' with a large limit (up to 500). When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with a small limit to learn the dataset size — every page carries the same total_count/has_more metadata.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "cursor": {
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "response_format": {
+        "default": "auto",
+        "description": "How results are delivered. 'auto' (default): rows are returned inline when they fit the response budget; only when they exceed it are they exported to a file and data.export.download_url returned instead — so simply request the amount of data you need via `limit`. Some tools cap their result set below that budget, so 'auto' never exports there and behaves exactly like 'inline'; each such tool says so in its own description and in its `limit` description — trust that over this generic text. 'inline': always inline, oversized pages are truncated and continue via cursor. 'download': always a downloadable file, even for small results; the file contains exactly the window selected by `limit`/`cursor`, so size `limit` to what is wanted (the tool's max for the whole dataset). Use 'download' when the user wants a file or when you need many rows for analysis (fetch the link in your execution environment instead of paging through the conversation).",
+        "enum": [
+          "auto",
+          "download",
+          "inline"
+        ],
+        "type": "string"
+      },
+      "export_format": {
+        "default": "json",
+        "description": "File format when results are delivered as a download (ignored for inline delivery). 'json' (default): gzip-compressed JSON, best for programmatic analysis. 'csv': UTF-8 CSV that opens directly in Excel/Sheets - prefer it when the user wants a spreadsheet/report file. Columns are the union of row fields; nested values stay JSON-encoded.",
+        "enum": [
+          "csv",
+          "json"
+        ],
+        "type": "string"
+      },
+      "fields": {
+        "description": "Optional projection: return only these row fields, to save tokens when you need a few columns. Unknown names are ignored and reported in results_summary; when none is known the full field set is returned. Overrides detail_level when both are set. Omit for the full field set.",
+        "items": {
+          "type": "string",
+          "enum": [
+            "asin",
+            "asin_monthly_revenue",
+            "asin_monthly_sales",
+            "brand",
+            "duration_seconds",
+            "offsite_commission",
+            "offsite_commission_rate",
+            "onsite_commission",
+            "onsite_commission_rate",
+            "parent_monthly_revenue",
+            "parent_monthly_sales",
+            "position",
+            "price",
+            "product_category",
+            "product_image_url",
+            "product_title",
+            "product_url",
+            "review_count",
+            "review_rating",
+            "thumbnail_url",
+            "title",
+            "video_id",
+            "video_likes",
+            "video_url"
+          ]
+        },
+        "maxItems": 64,
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "influencer_id"
+    ],
+    "type": "object",
+    "description": "Input schema for Amazon Influencer Videos. Pass structured JSON arguments."
+  },
+  "toolDescription": "Helium 10 Amazon Influencer Finder. Shoppable videos of one creator. Required: influencer_id. One row per video x featured product: ASIN, price, reviews, monthly revenue and sales, carousel, onsite/offsite commission. Most liked first. US only. Not for: who promotes an ASIN (use search_amazon_influencers with filters.asins); TikTok videos (use search_tiktok_hot_videos). `limit` accepts 1-500 rows per call (default 10); at most 100 rows are inlined per page. The data source returns at most 500 rows per query and cannot say whether more exist, so a 500-row result is reported as truncated (truncation_reason='traversal_bound', total_count null) — narrow the filters instead of assuming it is complete. If data.pagination.has_more is true, call again with `cursor` = data.pagination.next_cursor. Cursors expire 30 minutes after being issued and are bound to the query that issued them. response_format='auto' never exports here: results are capped at 500 rows, below the platform export threshold, so auto behaves like inline (100-row pages, continue via cursor). Set response_format='download' explicitly when the user wants a file (json/csv) or more than 100 rows at once; the download covers up to 500 rows."
+},
+{
+  "id": "mcp:helium10__search_amazon_influencers",
+  "title": "Helium 10 · 查找亚马逊达人",
+  "text": "按筛选条件查找达人及其公开内容表现。\n工具名称：search_amazon_influencers\n必填参数：无\n可选参数：context、cursor、detail_level、export_format、fields、filters、limit、marketplace、response_format、session_id、sort_asc、sort_by",
+  "inputSchema": {
+    "properties": {
+      "filters": {
+        "additionalProperties": false,
+        "description": "Structured Amazon influencer search filters object. Pass an object with the documented fields; do not pass a string.",
+        "properties": {
+          "asins": {
+            "description": "ASINs the influencer has promoted (max 20; asins + keywords together max 20). THIS is the product-to-influencer lookup: pass the product's ASIN(s) to find who promotes it. OR-ed with keywords, never intersected: adding keywords widens the result set, so for 'promotes this ASIN' pass asins alone.",
+            "items": {
+              "type": "string",
+              "description": "Array item."
+            },
+            "maxItems": 20,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "keywords": {
+            "description": "Terms matched against the influencer's name OR the titles of products they promoted (max 20, each ≤100 chars). Multiple terms are OR-ed: an influencer matches if ANY term matches, so pass one term for a narrow search. asins + keywords together max 20 and are OR-ed with each other too (one search box upstream): passing both returns the union, it cannot express 'promotes this ASIN AND matches this keyword'.",
+            "items": {
+              "type": "string",
+              "description": "Array item."
+            },
+            "maxItems": 20,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "influencer_id_contains": {
+            "description": "Storefront handle lookup through the search index. Matches the WHOLE handle (case-insensitive), not arbitrary substrings: 'tutoriaigeek' matches, 'tutoria' does not. For an exact handle use get_amazon_influencer_profile; for fuzzy discovery use keywords or influencer_name.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "influencer_name": {
+            "description": "Full or partial influencer display name. Several words are OR-ed, NOT matched as a phrase: 'Nicole Vincent' returns every name containing Nicole OR Vincent, so a full name pulls in unrelated people - read each row's influencer_name before telling the user you found them. One distinctive word narrows it best; use influencer_id_contains when you know the handle.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "category": {
+            "description": "Product categories associated with the influencer's content: natural-language text (e.g. \"home & kitchen\"), Amazon department names, or numeric browse node ids. Resolved internally; unrecognised entries are echoed in data.resolved_categories.unresolved and the search runs WITHOUT that category filter (web parity) — tell the user when that happens.",
+            "items": {
+              "type": "string",
+              "description": "Product category description, Amazon department name, or numeric category identifier."
+            },
+            "maxItems": 20,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "has_email": {
+            "description": "Only influencers with (true) / without (false) a contact email.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "email": {
+            "description": "Substring of the contact email. Cannot be combined with has_email=false.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "has_live_stream": {
+            "description": "Whether the influencer has done Amazon Live streams.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "top_creator_badge": {
+            "description": "Whether the influencer holds the Top Creator badge.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "social_media_link_types": {
+            "description": "Social networks linked on the influencer's profile. Multiple values are OR-ed: an influencer matches if ANY listed network is present (web parity).",
+            "items": {
+              "enum": [
+                "facebook",
+                "instagram",
+                "tiktok",
+                "youtube"
+              ],
+              "type": "string",
+              "description": "Array item."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "bio_include": {
+            "description": "Words the bio must contain.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "bio_exclude": {
+            "description": "Words the bio must not contain.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "brand": {
+            "description": "Exact brand name the influencer has previously promoted (case-sensitive).",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "videos_count_min": {
+            "description": "Min videos posted.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "videos_count_max": {
+            "description": "Max videos posted.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ideas_count_min": {
+            "description": "Min idea lists posted.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ideas_count_max": {
+            "description": "Max idea lists posted.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "photos_count_min": {
+            "description": "Min photos posted.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "photos_count_max": {
+            "description": "Max photos posted.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "upper_videos_count_min": {
+            "description": "Min videos shown in the upper carousel on product pages.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "upper_videos_count_max": {
+            "description": "Max upper-carousel videos.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "lower_videos_count_min": {
+            "description": "Min videos shown in the lower carousel on product pages.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "lower_videos_count_max": {
+            "description": "Max lower-carousel videos.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "avg_video_length_seconds_min": {
+            "description": "Min average video length, in seconds.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "avg_video_length_seconds_max": {
+            "description": "Max average video length, in seconds.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "avg_video_likes_min": {
+            "description": "Min average likes per video.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "avg_video_likes_max": {
+            "description": "Max average likes per video.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "avg_review_count_min": {
+            "description": "Min average review count of the products featured.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "avg_review_count_max": {
+            "description": "Max average review count.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "avg_review_rating_min": {
+            "description": "Min average product rating (0-5 stars).",
+            "maximum": 5,
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "avg_review_rating_max": {
+            "description": "Max average product rating.",
+            "maximum": 5,
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "avg_price_min": {
+            "description": "Min average price of the products featured, in USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "avg_price_max": {
+            "description": "Max average product price, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "avg_parent_monthly_revenue_min": {
+            "description": "Min average monthly revenue at the parent-ASIN level, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "avg_parent_monthly_revenue_max": {
+            "description": "Max parent-level revenue, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "avg_parent_monthly_sales_min": {
+            "description": "Min average monthly units sold at the parent-ASIN level.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "avg_parent_monthly_sales_max": {
+            "description": "Max parent-level units.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "avg_asin_monthly_revenue_min": {
+            "description": "Min average monthly revenue at the individual-ASIN level, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "avg_asin_monthly_revenue_max": {
+            "description": "Max ASIN-level revenue, USD.",
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "avg_asin_monthly_sales_min": {
+            "description": "Min average monthly units sold at the individual-ASIN level.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "avg_asin_monthly_sales_max": {
+            "description": "Max ASIN-level units.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "marketplace": {
+        "const": "US",
+        "default": "US",
+        "description": "Amazon marketplace. Only US is supported (defaults to US); other values are rejected.",
+        "type": "string"
+      },
+      "sort_by": {
+        "description": "Field to sort by. Omit for relevance order.",
+        "enum": [
+          "avg_asin_monthly_revenue",
+          "avg_asin_monthly_sales",
+          "avg_parent_monthly_revenue",
+          "avg_parent_monthly_sales",
+          "avg_price",
+          "avg_review_count",
+          "avg_review_rating",
+          "avg_video_length_seconds",
+          "avg_video_likes",
+          "email",
+          "first_video_date",
+          "ideas_count",
+          "lower_videos_count",
+          "photos_count",
+          "top_creator_badge",
+          "total_posts",
+          "upper_videos_count",
+          "videos_count",
+          null
+        ],
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "sort_asc": {
+        "default": false,
+        "description": "Sort ascending instead of the default descending order.",
+        "type": "boolean"
+      },
+      "limit": {
+        "default": 10,
+        "description": "Number of rows to return, 1-500 (default 10); out-of-range values are rejected. At most 100 rows come back inline per page — larger asks are truncated and continue via `cursor`. response_format='auto' never exports in this tool; to get the whole result as a file, set response_format='download' with a large limit (up to 500). When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with a small limit to learn the dataset size — every page carries the same total_count/has_more metadata.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "cursor": {
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "response_format": {
+        "default": "auto",
+        "description": "How results are delivered. 'auto' (default): rows are returned inline when they fit the response budget; only when they exceed it are they exported to a file and data.export.download_url returned instead — so simply request the amount of data you need via `limit`. Some tools cap their result set below that budget, so 'auto' never exports there and behaves exactly like 'inline'; each such tool says so in its own description and in its `limit` description — trust that over this generic text. 'inline': always inline, oversized pages are truncated and continue via cursor. 'download': always a downloadable file, even for small results; the file contains exactly the window selected by `limit`/`cursor`, so size `limit` to what is wanted (the tool's max for the whole dataset). Use 'download' when the user wants a file or when you need many rows for analysis (fetch the link in your execution environment instead of paging through the conversation).",
+        "enum": [
+          "auto",
+          "download",
+          "inline"
+        ],
+        "type": "string"
+      },
+      "export_format": {
+        "default": "json",
+        "description": "File format when results are delivered as a download (ignored for inline delivery). 'json' (default): gzip-compressed JSON, best for programmatic analysis. 'csv': UTF-8 CSV that opens directly in Excel/Sheets - prefer it when the user wants a spreadsheet/report file. Columns are the union of row fields; nested values stay JSON-encoded.",
+        "enum": [
+          "csv",
+          "json"
+        ],
+        "type": "string"
+      },
+      "detail_level": {
+        "default": "full",
+        "description": "Projection tier - request less than the full row to save tokens. 'summary' returns only: influencer_id, influencer_name, storefront_url, email, categories, top_creator_badge, videos_count, avg_video_likes, avg_price, avg_parent_monthly_revenue, avg_asin_monthly_revenue, social_links. 'full' (default) returns every field. Pick a tier ONLY when its listed fields cover the whole task - anything beyond them needs 'full' or a custom `fields` list; a tier never errors on missing fields, it just omits them.",
+        "enum": [
+          "full",
+          "summary"
+        ],
+        "type": "string"
+      },
+      "fields": {
+        "description": "Optional projection: return only these row fields, to save tokens when you need a few columns. Unknown names are ignored and reported in results_summary; when none is known the full field set is returned. Overrides detail_level when both are set. Omit for the full field set.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 64,
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "type": "object",
+    "description": "Input schema for Search Amazon Influencers. Pass structured JSON arguments."
+  },
+  "toolDescription": "Helium 10 Amazon Influencer Finder. Searches Amazon Influencer Program creators. Who promotes a product: ASINs in filters.asins. Keywords match name or product titles (OR), and are OR-ed with asins too - passing both returns the union, not the intersection. influencer_id is the storefront handle. US only. Not for: TikTok (use search_tiktok_influencers); products (use search_products); videos (use search_amazon_influencer_videos); My List (use list_amazon_influencers_in_folder). `limit` accepts 1-500 rows per call (default 10); at most 100 rows are inlined per page. The data source returns at most 500 rows per query and cannot say whether more exist, so a 500-row result is reported as truncated (truncation_reason='traversal_bound', total_count null) — narrow the filters instead of assuming it is complete. If data.pagination.has_more is true, call again with `cursor` = data.pagination.next_cursor. Cursors expire 30 minutes after being issued and are bound to the query that issued them. response_format='auto' never exports here: results are capped at 500 rows, below the platform export threshold, so auto behaves like inline (100-row pages, continue via cursor). Set response_format='download' explicitly when the user wants a file (json/csv) or more than 100 rows at once; the download covers up to 500 rows."
+},
+{
+  "id": "mcp:helium10__search_amazon_keywords",
+  "title": "Helium 10 · 筛选关键词机会",
+  "text": "按搜索量等条件查询关键词库，寻找可进一步研究的词。\n工具名称：search_amazon_keywords\n必填参数：无\n可选参数：context、cursor、fields、filters、limit、marketplace、session_id、sort_by",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "default": "US",
+        "description": "Required. Amazon marketplace code. Allowed values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, AE, BR, SA.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "type": "string"
+      },
+      "sort_by": {
+        "description": "Keywords sort field. Use default when the user does not request a specific sort. Use the bare field for ascending/smallest/lowest/A-to-Z sort, and the same field prefixed with '-' for descending/largest/highest/Z-to-A sort. Allowed fields: phrase=keyword phrase text; last_30_days_sales=sales in the last 30 days; monthly_revenue=monthly revenue; price=price; reviews_number=review count; reviews_rating=review rating; best_sellers_rank=Best Sellers Rank, where lower rank means better sales rank; sellers_number=seller count; variation_count=variation count; exact_impression_count_last_30_days=exact 30-day impression count; words_count=number of words in the phrase; results_number=number of Amazon search results; broad_reach_potential=broad reach potential.",
+        "enum": [
+          "-best_sellers_rank",
+          "-broad_reach_potential",
+          "-exact_impression_count_last_30_days",
+          "-last_30_days_sales",
+          "-monthly_revenue",
+          "-phrase",
+          "-price",
+          "-results_number",
+          "-reviews_number",
+          "-reviews_rating",
+          "-sellers_number",
+          "-variation_count",
+          "-words_count",
+          "best_sellers_rank",
+          "broad_reach_potential",
+          "default",
+          "exact_impression_count_last_30_days",
+          "last_30_days_sales",
+          "monthly_revenue",
+          "phrase",
+          "price",
+          "results_number",
+          "reviews_number",
+          "reviews_rating",
+          "sellers_number",
+          "variation_count",
+          "words_count",
+          null
+        ],
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "limit": {
+        "default": 20,
+        "description": "Number of rows to return. Defaults to 20, max 200; out-of-range values are clamped rather than rejected. request only what the user needs — up to 500 rows per page come back inline (slightly larger asks are truncated and continue via `cursor`). When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with limit=1 to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "type": "integer"
+      },
+      "cursor": {
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "fields": {
+        "description": "Optional projection: return only these row fields, to save tokens when you need a few columns. Unknown names are ignored and reported in results_summary; when none is known the full field set is returned. Overrides detail_level when both are set. Omit for the full field set.",
+        "items": {
+          "type": "string",
+          "enum": [
+            "age",
+            "age_in_months",
+            "amazon_category",
+            "best_month",
+            "best_sellers_rank",
+            "broad_impression_count_last_30_days",
+            "broad_reach_potential",
+            "density",
+            "exact_impression_count_last_30_days",
+            "exact_title_match_products_count",
+            "id",
+            "impressions_updated_at",
+            "index_updated_at",
+            "last_12_months_change",
+            "last_12_months_sales",
+            "last_30_days_sales",
+            "last_90_days_price_trend",
+            "last_90_days_sales_trend",
+            "monthly_revenue",
+            "phrase",
+            "phrase_sort",
+            "phrase_tracked_at",
+            "price",
+            "rank",
+            "results_number",
+            "results_number_over",
+            "revenue_type1",
+            "revenue_type2",
+            "revenue_type3",
+            "review_velocity",
+            "reviews_number",
+            "reviews_number_type1",
+            "reviews_number_type2",
+            "reviews_number_type3",
+            "reviews_rating",
+            "reviews_rating_type1",
+            "reviews_rating_type2",
+            "reviews_rating_type3",
+            "sales_to_reviews",
+            "sales_updated_at",
+            "seller_type",
+            "sellers_number",
+            "size_tier",
+            "variation_count",
+            "words_count"
+          ]
+        },
+        "maxItems": 64,
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "filters": {
+        "additionalProperties": false,
+        "properties": {
+          "exact_impression_count_last_30_days_from": {
+            "description": "30-day rolling window.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "exact_impression_count_last_30_days_to": {
+            "description": "30-day rolling window.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "monthly_revenue_from": {
+            "description": "Minimum monthly revenue. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "monthly_revenue_to": {
+            "description": "Maximum monthly revenue. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "price_from": {
+            "description": "Minimum price. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "price_to": {
+            "description": "Maximum price. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_number_from": {
+            "description": "Minimum review count.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_number_to": {
+            "description": "Maximum review count.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_rating_from": {
+            "description": "Minimum review rating.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_rating_to": {
+            "description": "Maximum review rating.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "words_count_from": {
+            "description": "Minimum words count.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "words_count_to": {
+            "description": "Maximum words count.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "category": {
+            "description": "Product category descriptions, such as pet supplies, home, beauty, toys, or numeric category id strings. Values are mapped to internal product database category ids for the request marketplace.",
+            "items": {
+              "type": "string",
+              "description": "Product category description, Amazon department name, or numeric category identifier."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "phrase_keyword": {
+            "description": "Phrase include keyword.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "phrase_exclude_keyword": {
+            "description": "Phrase exclude keyword.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "size_tier": {
+            "description": "Product size tier descriptions, keys, or id strings, such as small standard, large standard, oversize, envelope, parcel, or 1/2/18. Values are resolved to marketplace-specific size tier ids.",
+            "items": {
+              "type": "string",
+              "description": "Amazon shipping size tier value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "sellers_number_from": {
+            "description": "Minimum seller count.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "sellers_number_to": {
+            "description": "Maximum seller count.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "variation_count_from": {
+            "description": "Minimum variation count.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "variation_count_to": {
+            "description": "Maximum variation count.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "last_30_days_sales_from": {
+            "description": "Minimum sales in the last 30 days.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "last_30_days_sales_to": {
+            "description": "Maximum sales in the last 30 days.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "best_sellers_rank_from": {
+            "description": "Minimum Best Sellers Rank.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "best_sellers_rank_to": {
+            "description": "Maximum Best Sellers Rank.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "best_month": {
+            "description": "Best sales month in yyyy-MM format, for example 2026-05.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_type": {
+            "description": "Seller type or fulfillment descriptions, keys, or value strings, such as Amazon, Fulfilled by Amazon, fulfilled by amazon, merchant fulfilled, Merchant Fulfilled Network, merchant fulfilled, or 1/2/3. Values are resolved to seller type values.",
+            "items": {
+              "type": "string",
+              "description": "Seller or fulfillment type value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "age_from": {
+            "description": "Minimum age.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "age_to": {
+            "description": "Maximum age.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "results_number_from": {
+            "description": "Minimum results number.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "results_number_to": {
+            "description": "Maximum results number.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "exact_title_match_products_count_from": {
+            "description": "Minimum exact title match products count.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "exact_title_match_products_count_to": {
+            "description": "Maximum exact title match products count.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "broad_reach_potential_from": {
+            "description": "Minimum broad reach potential.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "broad_reach_potential_to": {
+            "description": "Maximum broad reach potential.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "revenue_type1_from": {
+            "description": "Minimum count of top-10 competing products for this keyword with estimated revenue above 2500 in the last 30 days.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "revenue_type1_to": {
+            "description": "Maximum count of top-10 competing products for this keyword with estimated revenue above 2500 in the last 30 days.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "revenue_type2_from": {
+            "description": "Minimum count of top-10 competing products for this keyword with estimated revenue above 5000 in the last 30 days.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "revenue_type2_to": {
+            "description": "Maximum count of top-10 competing products for this keyword with estimated revenue above 5000 in the last 30 days.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "revenue_type3_from": {
+            "description": "Minimum count of top-10 competing products for this keyword with estimated revenue above 10000 in the last 30 days.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "revenue_type3_to": {
+            "description": "Maximum count of top-10 competing products for this keyword with estimated revenue above 10000 in the last 30 days.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_number_type1_from": {
+            "description": "Minimum count of top-10 competing products for this keyword with fewer than 50 reviews.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_number_type1_to": {
+            "description": "Maximum count of top-10 competing products for this keyword with fewer than 50 reviews.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_number_type2_from": {
+            "description": "Minimum count of top-10 competing products for this keyword with fewer than 75 reviews.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_number_type2_to": {
+            "description": "Maximum count of top-10 competing products for this keyword with fewer than 75 reviews.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_number_type3_from": {
+            "description": "Minimum count of top-10 competing products for this keyword with fewer than 150 reviews.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_number_type3_to": {
+            "description": "Maximum count of top-10 competing products for this keyword with fewer than 150 reviews.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_rating_type1_from": {
+            "description": "Minimum count of top-10 competing products for this keyword with rating below 3.75.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_rating_type1_to": {
+            "description": "Maximum count of top-10 competing products for this keyword with rating below 3.75.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_rating_type2_from": {
+            "description": "Minimum count of top-10 competing products for this keyword with rating below 4.0.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_rating_type2_to": {
+            "description": "Maximum count of top-10 competing products for this keyword with rating below 4.0.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_rating_type3_from": {
+            "description": "Minimum count of top-10 competing products for this keyword with rating below 4.25.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_rating_type3_to": {
+            "description": "Maximum count of top-10 competing products for this keyword with rating below 4.25.",
+            "type": [
+              "null",
+              "number"
+            ]
+          }
+        },
+        "type": "object",
+        "description": "Structured keywords search filters object. Pass an object with the documented fields; do not pass a string."
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "type": "object",
+    "description": "Input schema for Keyword Database Search. Pass structured JSON arguments."
+  },
+  "toolDescription": "Helium 10 Keyword Database Search (formerly Black Box — Search Keywords). Searches the FULL Helium 10 keyword database (not one ASIN's keywords) by filters (search-volume / impression range, word count, competing products, price, monthly revenue, reviews, rating, category, density, broad reach potential, and top-10 competitor distribution buckets). Returns paginated keyword rows with demand metrics, competitive landscape, and aggregated top-10 competitor profile data. Use for market-level keyword discovery, low-competition keyword mining, niche sizing by demand, and category keyword-landscape analysis — no ASIN or seed term needed. Returns up to `limit` rows per call (default 20, max 200); one page inlines at most ~500 rows / ~1MB, and oversized pages are truncated and continue via cursor. If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing filters over paginating through everything. Cursors expire 30 minutes after being issued and are bound to the query that issued them. Not for: ABA click/conversion share & top clicked products (use search_amazon_brand_analytics); product lists (use search_products / search_inactive_products). If the user asks for historical Search Volume for returned keywords, call get_keywords_search_volume_history once per selected phrase."
+},
+{
+  "id": "mcp:helium10__search_browse_nodes",
+  "title": "Helium 10 · 查找评论分析类目",
+  "text": "输入市场和类目名称，获取最多 5 个候选类目节点。\n工具名称：search_browse_nodes\n必填参数：marketplace、query\n可选参数：context、session_id",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "Amazon marketplace code. Two-letter UPPERCASE code; supported values: US, UK, FR, IT, DE, ES, JP. Lowercase or unsupported codes are rejected with INVALID_INPUT.INVALID_MARKETPLACE.",
+        "enum": [
+          "DE",
+          "ES",
+          "FR",
+          "IT",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "query": {
+        "description": "Fuzzy Amazon category phrase in natural language (e.g. \"yoga mats\"). Must be non-empty; blank or whitespace-only values are rejected with INVALID_INPUT.INVALID_KEYWORD.",
+        "minLength": 1,
+        "title": "Query",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "marketplace",
+      "query"
+    ],
+    "title": "search_browse_nodesArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Browse Node Finder for Review Insights. Given a marketplace and a fuzzy Amazon category phrase (query), returns up to 5 candidate browse_node_id values, each paired with the official Amazon category name (displayName) and its root-to-leaf category path for disambiguating same-name categories. Use when the user names a category in natural language and does not yet have a confirmed browse node id—before calling get_category_review_analysis. Does not return Customer Feedback review or return analysis. Ask the user to confirm one browse_node_id, then call get_category_review_analysis. Not for: already-confirmed browse node ids (call get_category_review_analysis directly); ASIN-level review insights (use get_asin_review_analysis). Marketplace must be a two-letter uppercase code (e.g. US). Successful calls do not consume MCP quota."
+}
+]

@@ -1,0 +1,717 @@
+[
+{
+  "id": "mcp:keepa__keepa_best_sellers",
+  "title": "Keepa · 查看类目畅销榜",
+  "text": "选择类目，获取畅销商品的 ASIN 列表。\n工具名称：keepa_best_sellers\n必填参数：category_id\n可选参数：domain、month、range_、sublist、variations、year",
+  "inputSchema": {
+    "properties": {
+      "category_id": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "description": "分类节点 ID 或商品组名称，如 Beauty"
+      },
+      "domain": {
+        "default": "US",
+        "type": "string",
+        "description": "市场代码，默认 US"
+      },
+      "range_": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "0 表示当前排名，30/90/180 表示平均排名；不可与 month/year 或 sublist 同用"
+      },
+      "month": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "历史月份 1-12，必须与 year 同传；可查最近 36 个完整月份"
+      },
+      "year": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "历史年份，必须与 month 同传"
+      },
+      "variations": {
+        "default": false,
+        "type": "boolean",
+        "description": "True 返回变体 ASIN"
+      },
+      "sublist": {
+        "default": false,
+        "type": "boolean",
+        "description": "True 返回子分类畅销榜"
+      }
+    },
+    "required": [
+      "category_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询某分类的畅销榜（Keepa Best Sellers，ASIN 列表）。\n\n什么时候用：用户想看某个类目下最畅销的商品（如 \"电子产品畅销榜前 100\"）时调用。\ncategoryId 可从 keepa_category_search 或亚马逊分类页 URL 获取。\n返回：含 bestSellersList / asinList 的业务响应"
+},
+{
+  "id": "mcp:keepa__keepa_category_lookup",
+  "title": "Keepa · 查看商品类目",
+  "text": "输入类目编号，查看类目名称、子类目和商品数量。\n工具名称：keepa_category_lookup\n必填参数：category_id\n可选参数：domain、parents",
+  "inputSchema": {
+    "properties": {
+      "category_id": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "description": "Keepa 分类节点 id，如 16310101；0=所有根分类；\"1,2,3\"=批量"
+      },
+      "domain": {
+        "default": "US",
+        "type": "string",
+        "description": "市场代码，默认 US"
+      },
+      "parents": {
+        "default": false,
+        "type": "boolean",
+        "description": "True 时一并返回该分类的父分类链"
+      }
+    },
+    "required": [
+      "category_id"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "按 categoryId 查询亚马逊分类对象（可选含父分类树）。\n\n什么时候用：已知一个分类节点 id（如亚马逊分类页 URL 或 Keepa 官网拿到的），想看它的\n名称、子分类、商品数等元信息时调用。category_id=0 查所有根分类；逗号分隔批量（≤10）。\n返回：含原生 categories 对象的业务响应"
+},
+{
+  "id": "mcp:keepa__keepa_category_search",
+  "title": "Keepa · 搜索商品类目",
+  "text": "输入关键词，查找相关的亚马逊类目。\n工具名称：keepa_category_search\n必填参数：term\n可选参数：domain",
+  "inputSchema": {
+    "properties": {
+      "term": {
+        "type": "string",
+        "description": "分类名关键词，如 \"wireless\""
+      },
+      "domain": {
+        "default": "US",
+        "type": "string",
+        "description": "市场代码，默认 US"
+      }
+    },
+    "required": [
+      "term"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "按关键词搜索亚马逊分类名称。\n\n什么时候用：用户给一个分类名关键词（如 \"wireless\"），想找亚马逊上匹配的分类有哪些时调用。\n与 keepa_category_lookup（按 id 查）互补：本工具按名称模糊搜索，拿到 categoryId 后可再 lookup 详情。\n返回：业务响应，categories 为分类 ID 到对象的映射"
+},
+{
+  "id": "mcp:keepa__keepa_deals",
+  "title": "Keepa · 寻找降价商品",
+  "text": "按降价幅度、排名变化等条件，查找正在促销的商品。\n工具名称：keepa_deals\n必填参数：deal_parms\n可选参数：domain",
+  "inputSchema": {
+    "properties": {
+      "deal_parms": {
+        "additionalProperties": true,
+        "type": "object",
+        "description": "Keepa DealRequest 过滤条件（不含 domainId）。完整字段结构见\nhttps://keepa.com/api-docs/deals.html。"
+      },
+      "domain": {
+        "default": "US",
+        "type": "string",
+        "description": "市场代码，默认 US"
+      }
+    },
+    "required": [
+      "deal_parms"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询亚马逊促销商品（Keepa Deals，单次最多 150 个）。\n\n什么时候用：用户想\"找打折/降价的商品\"（按价格降幅、排名变化等过滤）时调用。\ndeal_parms 是 Keepa DealRequest 原生过滤条件（domainId 由工具自动注入，调用方不传）。\n返回：业务响应，deals.dr 为促销商品列表"
+},
+{
+  "id": "mcp:keepa__keepa_graph",
+  "title": "Keepa · 生成商品历史图表",
+  "text": "提供 ASIN，查看价格、排名、月销量、报价数量或评分的 PNG 历史图表。\n工具名称：keepa_graph\n必填参数：asin\n可选参数：c_background、c_font、c_monthly_sold、c_ranks、domain、height、legend、line_width、monthly_sold、range_、subranks、title、types、width、yzoom",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "type": "string",
+        "description": "商品 ASIN"
+      },
+      "domain": {
+        "default": "US",
+        "type": "string",
+        "description": "市场代码，默认 US，支持 BR"
+      },
+      "types": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "CSV 类型索引及可选六位颜色，如 \"0,1,18:ff0000\"。\n价格图可用 0/1/18 等；评分及报价数图用 11-14/16/17/34/35，不能混入价格图索引。"
+      },
+      "range_": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "最近多少天，HTTP range；默认 90"
+      },
+      "yzoom": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "是否启用纵轴放大，默认 True"
+      },
+      "width": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "宽度 300-1800 像素，默认 500；低于下限时由 Keepa 调整"
+      },
+      "height": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "高度 150-1800 像素，默认 200；低于下限时由 Keepa 调整"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "是否显示商品标题，默认 True"
+      },
+      "legend": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "是否显示图例，默认 True"
+      },
+      "line_width": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "线宽 0.5-3.0，HTTP lw，默认 1.5"
+      },
+      "subranks": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "None 不选择排名图；False 仅参考类目，True 包含其他类目，不能和 types 混用"
+      },
+      "monthly_sold": {
+        "default": false,
+        "type": "boolean",
+        "description": "排名图包含月销量，HTTP monthlysold，不能和 types 混用"
+      },
+      "c_ranks": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "排名线六位十六进制颜色，HTTP cRanks"
+      },
+      "c_monthly_sold": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "月销量线颜色，HTTP cMonthlysold"
+      },
+      "c_background": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "背景颜色，HTTP cBackground"
+      },
+      "c_font": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "字体颜色，HTTP cFont"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "生成 Keepa PNG 图表，以 MCP 图片返回，不暴露平台 API Key。\n\n每张图片 1 token；Keepa 对相同请求缓存 90 分钟，不重复消耗 token。\n返回 PNG 图片。价格、排名/销量、报价数/评分三组图不能混绘。"
+},
+{
+  "id": "mcp:keepa__keepa_lightning_deals",
+  "title": "Keepa · 查看限时抢购",
+  "text": "查看亚马逊限时抢购商品。\n工具名称：keepa_lightning_deals\n必填参数：无\n可选参数：asin、domain、state",
+  "inputSchema": {
+    "properties": {
+      "domain": {
+        "default": "US",
+        "type": "string",
+        "description": "市场代码，默认 US"
+      },
+      "asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "指定 ASIN 查单个闪电折扣；不传则返回全部"
+      },
+      "state": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "按状态过滤：AVAILABLE/WAITLIST/SOLDOUT/WAITLISTFULL/EXPIRED/SUPPRESSED"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询亚马逊限时抢购（Keepa Lightning Deals）。\n\n什么时候用：用户想看当前/已结束的闪电折扣时调用，包含过去 4 天的数据。\n指定 ASIN 消耗 1 token；全量列表通常 500 token，列表不超过 10 条时为 10 token。\n返回：含 lightningDeals 的业务响应"
+},
+{
+  "id": "mcp:keepa__keepa_product_finder",
+  "title": "Keepa · 按条件筛选商品",
+  "text": "设置价格、排名等筛选条件，查找符合要求的商品。\n工具名称：keepa_product_finder\n必填参数：selection\n可选参数：domain、stats",
+  "inputSchema": {
+    "properties": {
+      "selection": {
+        "additionalProperties": true,
+        "type": "object",
+        "description": "Keepa 原生过滤条件。常用字段（_lte/_gte 为上下界）：\n{\"rootCategory\": 16310101, \"current_SALES_lte\": 50000,\n \"current_NEW_gte\": 2000, \"current_RATING_gte\": 40,\n \"sort\": [[\"current_SALES\", \"asc\"]], \"page\": 0, \"perPage\": 100}\n价格使用站点货币的最小单位；销量筛选中的 SALES 是 BSR 排名，越小越畅销。\n数组过滤项间 OR（≤50 项），过滤项间 AND。完整字段见 Keepa 文档。"
+      },
+      "domain": {
+        "default": "US",
+        "type": "string",
+        "description": "市场代码，默认 US"
+      },
+      "stats": {
+        "default": false,
+        "type": "boolean",
+        "description": "True 返回 searchInsights（聚合 KPI：价格/卖家/品牌分布）"
+      }
+    },
+    "required": [
+      "selection"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "按多条件搜索亚马逊商品（Keepa Product Finder）。\n\n什么时候用：用户要\"找某类产品\"（按销量/价格/评分/类目等过滤）时调用。\n只返回 ASIN 列表（asinList），不返回 product 对象；可用返回的 asins 再调 keepa_product_lookup 查详情。\n返回：{\"count\", \"asins\": [...], \"totalResults\", \"searchInsights\"}，保留原生 asinList"
+},
+{
+  "id": "mcp:keepa__keepa_product_lookup",
+  "title": "Keepa · 商品详情、报价与价格历史",
+  "text": "输入 ASIN 或商品条码，查看商品资料、价格历史和报价；支持批量查询。\n工具名称：keepa_product_lookup\n必填参数：无\n可选参数：aplus、asin、buybox、code、code_limit、days、domain、history、offers、only_live_offers、past_variations、rating、stats、stock、update、videos",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "亚马逊 ASIN（10 位），如 B08N5WRWNW；批量用逗号分隔"
+      },
+      "code": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "产品代码 UPC/EAN/ISBN-13，与 asin 互斥"
+      },
+      "domain": {
+        "default": "US",
+        "type": "string",
+        "description": "市场代码，默认 US"
+      },
+      "stats": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": 30,
+        "description": "天数或逗号分隔的日期/Unix 毫秒区间，默认 30；统计中的销量为 BSR 排名"
+      },
+      "offers": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "取 20-100，拉取最新 marketplace offers（额外 token）"
+      },
+      "buybox": {
+        "default": false,
+        "type": "boolean",
+        "description": "附带 Buy Box 数据（offers 已含则忽略）"
+      },
+      "rating": {
+        "default": false,
+        "type": "boolean",
+        "description": "附带评分/评论数历史"
+      },
+      "history": {
+        "default": true,
+        "type": "boolean",
+        "description": "False 排除 csv 历史字段，减小响应"
+      },
+      "days": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "限制历史数据为最近 N 天"
+      },
+      "update": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "强制刷新阈值（小时）；0=始终拉新，-1=不更新"
+      },
+      "code_limit": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "每个产品代码最多返回的产品数（code-limit）"
+      },
+      "only_live_offers": {
+        "default": false,
+        "type": "boolean",
+        "description": "配合 offers 仅返回当前有效报价"
+      },
+      "videos": {
+        "default": false,
+        "type": "boolean",
+        "description": "包含已有视频元数据"
+      },
+      "aplus": {
+        "default": false,
+        "type": "boolean",
+        "description": "包含已有 A+ 内容"
+      },
+      "stock": {
+        "default": false,
+        "type": "boolean",
+        "description": "包含库存；有效库存数据可能额外消耗 2 token"
+      },
+      "past_variations": {
+        "default": false,
+        "type": "boolean",
+        "description": "包含历史和缺货变体（historical-variations）"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询单个/批量 ASIN 或产品代码的亚马逊商品数据与价格统计。\n\n什么时候用：用户给出 ASIN（或 UPC/EAN/ISBN-13 代码），想看标题、品牌、类目、价格历史、\noffers、Buy Box 等时调用。支持逗号分隔批量（≤100）。\n返回：含原生 products 数组的业务响应，已过滤账户额度信息",
+  "outputType": "商品详情、报价与价格历史",
+  "granularity": "ASIN 或商品条码，可批量",
+  "limitations": [
+    "商品记录及评论相关标记无法替代指定页评论正文。"
+  ],
+  "outputFields": [
+    "products"
+  ]
+},
+{
+  "id": "mcp:keepa__keepa_product_search",
+  "title": "Keepa · 按关键词找商品",
+  "text": "输入关键词，查找亚马逊商品并查看标题、品牌等资料。\n工具名称：keepa_product_search\n必填参数：term\n可选参数：asins_only、domain、history、limit、rating、stats、update",
+  "inputSchema": {
+    "properties": {
+      "term": {
+        "type": "string",
+        "description": "搜索关键词，如 \"wireless earbuds\""
+      },
+      "domain": {
+        "default": "US",
+        "type": "string",
+        "description": "市场代码，默认 US"
+      },
+      "stats": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "天数或逗号分隔的日期/Unix 毫秒区间，无额外 token"
+      },
+      "asins_only": {
+        "default": false,
+        "type": "boolean",
+        "description": "True 只返回 ASIN 列表"
+      },
+      "history": {
+        "default": true,
+        "type": "boolean",
+        "description": "False 排除 csv 历史字段"
+      },
+      "rating": {
+        "default": false,
+        "type": "boolean",
+        "description": "附带评分/评论数历史（额外 token）"
+      },
+      "update": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "强制刷新阈值（小时）；0=始终拉新"
+      },
+      "limit": {
+        "default": 10,
+        "type": "integer",
+        "description": "返回数量上限（1-20），默认 10"
+      }
+    },
+    "required": [
+      "term"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "用关键词搜索亚马逊商品，保留完整商品、统计和历史数据。\n\n什么时候用：用户给一个关键词（如 \"无线耳机\"），想看亚马逊上匹配的商品列表时调用。\n底层走 Keepa /search?type=product，一次返回最多 20 个产品（与亚马逊搜索同序，排除 sponsored）。\n与 keepa_product_finder 的区别：本工具按\"关键词\"模糊搜索返回产品详情；\nfinder 按\"结构化条件\"（价格/销量/评分区间）精确过滤，只返回 ASIN 列表。\n返回：原生响应及 count；products 保留完整商品对象。\nasins_only=True 时保留 asinList 和已有 asins 字段，结果按 limit 截取。"
+},
+{
+  "id": "mcp:keepa__keepa_seller_query",
+  "title": "Keepa · 查看卖家资料",
+  "text": "输入卖家编号，查看评分、反馈和配送方式；单个卖家可查询在售商品。\n工具名称：keepa_seller_query\n必填参数：seller_ids\n可选参数：domain、storefront",
+  "inputSchema": {
+    "properties": {
+      "seller_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "description": "卖家 id 列表，如 [\"A2L77EE7U53NWQ\"]（Amazon Warehouse Deals）"
+      },
+      "domain": {
+        "default": "US",
+        "type": "string",
+        "description": "市场代码，默认 US"
+      },
+      "storefront": {
+        "default": false,
+        "type": "boolean",
+        "description": "True 附带卖家在售 ASIN 列表；此时 seller_ids 只能 1 个"
+      }
+    },
+    "required": [
+      "seller_ids"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询亚马逊卖家信息（批量，单次最多 100 个）。\n\n什么时候用：用户给出卖家 id（可从 product_lookup 的 offers 里拿到，或亚马逊卖家\n页面 URL 的 seller 参数），想看卖家评分、反馈数、是否 FBA 等时调用。\nstorefront=True 返回卖家在售 ASIN 列表（≤100,000），但此时只能查单个卖家。\n返回：业务响应，sellers 为卖家 ID 到对象的映射"
+},
+{
+  "id": "mcp:keepa__keepa_sellerfind",
+  "title": "Keepa · 按条件筛选亚马逊卖家",
+  "text": "按地区、评分、FBA 等条件筛选卖家，支持分页查询。\n工具名称：keepa_sellerfind\n必填参数：selection\n可选参数：domain",
+  "inputSchema": {
+    "properties": {
+      "selection": {
+        "additionalProperties": true,
+        "type": "object",
+        "description": "Keepa 原生 seller query JSON，至少包含一个筛选条件。\n如 {\"addressCountry\": [\"cn\", \"hk\"], \"hasFBA\": true,\n\"currentRatingCount_gte\": 1000, \"activeOnly\": true,\n\"sort\": [[\"currentRatingCount\", \"desc\"]], \"page\": 0, \"perPage\": 100}。\n支持 search、sellerName、businessName、评分区间、品牌/类目与竞争卖家等字段。\n默认每页 50，page 从 0 起，最多取得 10000 个 ID；domainId 数组可覆盖站点。"
+      },
+      "domain": {
+        "default": "US",
+        "type": "string",
+        "description": "市场代码，默认 US，支持 BR"
+      }
+    },
+    "required": [
+      "selection"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "按条件搜索亚马逊卖家（Keepa Seller Finder），返回卖家 ID 列表。\n\n使用 /sellerquery，区别于已知卖家 ID 查详情的 keepa_seller_query。\n返回原生 sellerIdList、totalResults 和 token 桶；再用 keepa_seller_query 查询详情。\n成本为 10 token 加每 100 个返回卖家 ID 额外 1 token；不支持 Product Finder 的 stats。"
+},
+{
+  "id": "mcp:keepa__keepa_top_sellers",
+  "title": "Keepa · 查看卖家评价榜",
+  "text": "选择市场，查看获得较多评价的卖家。\n工具名称：keepa_top_sellers\n必填参数：无\n可选参数：domain",
+  "inputSchema": {
+    "properties": {
+      "domain": {
+        "default": "US",
+        "type": "string",
+        "description": "市场代码，默认 US"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "查询某市场的最多评价卖家榜。\n\n什么时候用：用户想看某个站点评价最多的卖家有哪些时调用。\n返回：含 sellerIdList 的业务响应，最多 100,000 个卖家 ID"
+}
+]

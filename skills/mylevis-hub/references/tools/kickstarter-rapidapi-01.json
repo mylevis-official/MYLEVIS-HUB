@@ -1,0 +1,179 @@
+[
+{
+  "id": "mcp:kickstarter-rapidapi__categories",
+  "title": "Kickstarter 众筹项目数据 · categories",
+  "text": "Get all kickstarter project categories\n工具名称：categories\n必填参数：无\n可选参数：无",
+  "inputSchema": {
+    "properties": {},
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:kickstarter-rapidapi__category_products",
+  "title": "Kickstarter 众筹项目数据 · category_products",
+  "text": "Get projects in a specific category\n工具名称：category_products\n必填参数：category_id\n可选参数：page、seed、sort",
+  "inputSchema": {
+    "properties": {
+      "category_id": {
+        "default": "1",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "page": {
+        "default": "1",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "seed": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "sort": {
+        "default": "newest",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "category_id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:kickstarter-rapidapi__project_comments",
+  "title": "Kickstarter 众筹项目数据 · project_comments",
+  "text": "Get all comments left by project supporters\n工具名称：project_comments\n必填参数：url\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "url": {
+        "default": "https://www.kickstarter.com/projects/pongbot/aura-the-worlds-first-ultra-light-ai-multi-sport-robot",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:kickstarter-rapidapi__project_info",
+  "title": "Kickstarter 众筹项目数据 · project_info",
+  "text": "Get a project full info using the projects URL\n工具名称：project_info\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://www.kickstarter.com/projects/pongbot/aura-the-worlds-first-ultra-light-ai-multi-sport-robot",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:kickstarter-rapidapi__project_updates",
+  "title": "Kickstarter 众筹项目数据 · project_updates",
+  "text": "Get all project updates\n工具名称：project_updates\n必填参数：url\n可选参数：cursor",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "url": {
+        "default": "https://www.kickstarter.com/projects/pongbot/aura-the-worlds-first-ultra-light-ai-multi-sport-robot",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:kickstarter-rapidapi__search",
+  "title": "Kickstarter 众筹项目数据 · search",
+  "text": "Search for products with a search query\n工具名称：search\n必填参数：term\n可选参数：page、seed",
+  "inputSchema": {
+    "properties": {
+      "page": {
+        "default": "1",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "seed": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "term": {
+        "default": "5 axis cnc",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "term"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+}
+]

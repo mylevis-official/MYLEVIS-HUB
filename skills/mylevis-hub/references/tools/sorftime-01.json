@@ -1,0 +1,3206 @@
+[
+{
+  "id": "mcp:sorftime__ali1688_category_tree",
+  "title": "Sorftime 跨境电商数据 · 浏览 1688 类目结构",
+  "text": "查看 1688 商品类目层级。\n工具名称：ali1688_category_tree\n必填参数：无\n可选参数：node_id",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Optional: if specified, returns the child categories of this node_id; if not specified, returns the top-level and second-level categories. Data type: string.",
+        "type": "string",
+        "default": ""
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Query the product category structure on the 1688 platform."
+},
+{
+  "id": "mcp:sorftime__ali1688_product_request",
+  "title": "Sorftime 跨境电商数据 · 查看 1688 商品详情",
+  "text": "提供商品编号，获取 1688 商品详细资料。\n工具名称：ali1688_product_request\n必填参数：product_id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "description": "The product ID to be queried.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the product details on the 1688 platform."
+},
+{
+  "id": "mcp:sorftime__ali1688_product_search",
+  "title": "Sorftime 跨境电商数据 · 筛选 1688 货源",
+  "text": "设置多个筛选条件，查找 1688 商品。\n工具名称：ali1688_product_search\n必填参数：无\n可选参数：cumulative_sale_count_max、cumulative_sale_count_min、dropshipping_price_range_max、dropshipping_price_range_min、node_id、online_date_range_max、online_date_range_min、page、recent_30_day_sale_max、recent_30_day_sale_min、repurchase_rate_max、repurchase_rate_min、rights、service_score_max、service_score_min、sku_count_max、sku_count_min、stock_count_max、stock_count_min、supplier_member_type、supplier_type",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Query based on a category (not limited to leaf categories); if specified, search within that category.",
+        "type": "string",
+        "default": ""
+      },
+      "supplier_type": {
+        "description": "Filter by supplier type, single choice. 1: Powerful merchant, 2: Super factory.",
+        "type": "integer",
+        "default": 0
+      },
+      "supplier_member_type": {
+        "description": "Filter by supplier member type, single choice. 1: Deep certified, 2: Non-deep certified.",
+        "type": "integer",
+        "default": 0
+      },
+      "rights": {
+        "description": "Filter by rights/benefits. Multiple choice, comma-separated, e.g. \"1,2,3\". 1: 7-day free return, 2: free shipping insurance, 3: ship within 48 hours.",
+        "type": "string",
+        "default": ""
+      },
+      "dropshipping_price_range_min": {
+        "description": "Filter products with selling price greater than or equal to this value.",
+        "type": "number",
+        "default": 0
+      },
+      "dropshipping_price_range_max": {
+        "description": "Filter products with selling price less than or equal to this value.",
+        "type": "number",
+        "default": 0
+      },
+      "cumulative_sale_count_min": {
+        "description": "Filter products with cumulative sales volume greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "cumulative_sale_count_max": {
+        "description": "Filter products with cumulative sales volume less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "recent_30_day_sale_min": {
+        "description": "Filter products with sales quantity in the last 30 days greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "recent_30_day_sale_max": {
+        "description": "Filter products with sales quantity in the last 30 days less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "repurchase_rate_min": {
+        "description": "Filter products with repurchase rate greater than or equal to this value.",
+        "type": "number",
+        "default": 0
+      },
+      "repurchase_rate_max": {
+        "description": "Filter products with repurchase rate less than or equal to this value.",
+        "type": "number",
+        "default": 0
+      },
+      "service_score_min": {
+        "description": "Filter products with overall service score greater than or equal to this value.",
+        "type": "number",
+        "default": 0
+      },
+      "service_score_max": {
+        "description": "Filter products with overall service score less than or equal to this value.",
+        "type": "number",
+        "default": 0
+      },
+      "sku_count_min": {
+        "description": "Filter products with SKU count greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "sku_count_max": {
+        "description": "Filter products with SKU count less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "stock_count_min": {
+        "description": "Filter products with stock count greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "stock_count_max": {
+        "description": "Filter products with stock count less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "online_date_range_min": {
+        "description": "Filter products by listing start date, date format yyyy-MM-dd.",
+        "type": "string",
+        "default": ""
+      },
+      "online_date_range_max": {
+        "description": "Filter products by listing end date, date format yyyy-MM-dd.",
+        "type": "string",
+        "default": ""
+      },
+      "page": {
+        "description": "Which page of data to query, defaults to page 1.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Search product information on the 1688 platform across multiple dimensions."
+},
+{
+  "id": "mcp:sorftime__ali1688_product_search_from_image",
+  "title": "Sorftime 跨境电商数据 · 以图寻找 1688 货源",
+  "text": "提供商品图片，搜索相关货源。\n工具名称：ali1688_product_search_from_image\n必填参数：image_url\n可选参数：page",
+  "inputSchema": {
+    "properties": {
+      "image_url": {
+        "description": "Image URL, required. Must pass a web image URL, and the image size must not exceed 1MB.",
+        "type": "string"
+      },
+      "page": {
+        "description": "Which page of data to query, defaults to page 1.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "image_url"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Search products on the 1688 platform by image."
+},
+{
+  "id": "mcp:sorftime__ali1688_product_variations",
+  "title": "Sorftime 跨境电商数据 · 查看 1688 商品规格",
+  "text": "提供商品编号，查看各 SKU 的规格数据。\n工具名称：ali1688_product_variations\n必填参数：product_id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "description": "The product ID to be queried.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Find the variation (SKU) data of a product on the 1688 platform by product ID."
+},
+{
+  "id": "mcp:sorftime__ali1688_similar_product",
+  "title": "Sorftime 跨境电商数据 · 寻找相似货源与供应商",
+  "text": "指定商品，查找 1688 采购或批发供应商，辅助比较采购成本。\n工具名称：ali1688_similar_product\n必填参数：search_name\n可选参数：page",
+  "inputSchema": {
+    "properties": {
+      "search_name": {
+        "description": "The product name to search for.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "search_name"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Find sourcing/wholesale suppliers for a product on the 1688 platform. Can be used to analyze the procurement cost price of a product."
+},
+{
+  "id": "mcp:sorftime__category_keywords",
+  "title": "Sorftime 跨境电商数据 · 查看类目核心关键词",
+  "text": "查看亚马逊子类目的核心词和相关词，比较搜索量、点击成本和转化率。\n工具名称：category_keywords\n必填参数：node_id\n可选参数：amz_site、keyword_category、page",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Query the specified sub-category market by nodeid; data type: string.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. ",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      },
+      "keyword_category": {
+        "description": "Optional: filter keywords by category. Values: 1=Core term, 2=Scene word, 3=Target audience term, 4=Brand term, 5=Attribute word, 6=Pain point word, 7=Comparative term, 8=Evaluation term, 9=Other. Separate multiple values with commas (e.g. 1,2,3); multiple values are combined with OR. Leave unset to apply no category filter. ",
+        "type": "string",
+        "default": ""
+      }
+    },
+    "required": [
+      "node_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the list of core keywords for an Amazon subcategory, 20 records per page, including search volume, search/click conversion rates, CPC, Top 3 ASINs/brands/categories, search trends, and ABA keyword classification. The returned results may include related keywords; they are for reference only when planning keyword layout and do not represent that all of them are precise core keywords."
+},
+{
+  "id": "mcp:sorftime__category_low_price_products",
+  "title": "Sorftime 跨境电商数据 · 查看低价商城类目商品",
+  "text": "指定亚马逊低价商城类目，分页查看商品，每次最多返回 20 个。\n工具名称：category_low_price_products\n必填参数：node_id\n可选参数：amz_site、page",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Category NodeId to query. Example: 3077038031",
+        "type": "string"
+      },
+      "page": {
+        "description": "Page index, starting from 1, default page 1.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. Low-price store only supports US.",
+        "type": "string",
+        "enum": [
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "node_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the product list under the specified category of Amazon low-price store. A maximum of 20 products are returned per call."
+},
+{
+  "id": "mcp:sorftime__category_low_price_search",
+  "title": "Sorftime 跨境电商数据 · 查看低价商城类目统计",
+  "text": "查询亚马逊低价商城的类目市场统计，每次最多返回 20 个类目。\n工具名称：category_low_price_search\n必填参数：无\n可选参数：amazon_owned_product_ratio_max、amazon_owned_product_ratio_min、amz_site、average_online_days_max、average_online_days_min、average_price_max、average_price_min、average_ratings_count_max、average_ratings_count_min、average_star_max、average_star_min、average_volume_max、average_volume_min、average_weight_max、average_weight_min、category_monthly_sale_amount_max、category_monthly_sale_amount_min、category_monthly_sale_count_max、category_monthly_sale_count_min、low_price_category_monthly_sale_amount_max、low_price_category_monthly_sale_amount_min、low_price_category_monthly_sale_count_max、low_price_category_monthly_sale_count_min、low_price_category_product_count_max、low_price_category_product_count_min、node_id、page、third_party_seller_product_ratio_max、third_party_seller_product_ratio_min、three_month_new_product_ratio_max、three_month_new_product_ratio_min、three_month_new_product_sale_ratio_max、three_month_new_product_sale_ratio_min",
+  "inputSchema": {
+    "properties": {
+      "amz_site": {
+        "description": "Amazon marketplace site.",
+        "type": "string",
+        "enum": [
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      },
+      "page": {
+        "description": "Page index for pagination, 20 records per page. Defaults to page 1. Page starts at 1, not 0.",
+        "type": "integer",
+        "default": 1
+      },
+      "node_id": {
+        "description": "Optional: category NodeID, which restricts the query scope to the specified category and its sub-categories.",
+        "type": "string",
+        "default": ""
+      },
+      "low_price_category_product_count_min": {
+        "description": "Optional: filter categories whose low-price product count is greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "low_price_category_product_count_max": {
+        "description": "Optional: filter categories whose low-price product count is less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "low_price_category_monthly_sale_count_min": {
+        "description": "Optional: filter categories whose low-price monthly sales volume is greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "low_price_category_monthly_sale_count_max": {
+        "description": "Optional: filter categories whose low-price monthly sales volume is less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "low_price_category_monthly_sale_amount_min": {
+        "description": "Optional: filter categories whose low-price monthly sales amount is greater than or equal to this value, in the smallest unit of the local currency.",
+        "type": "number",
+        "default": 0
+      },
+      "low_price_category_monthly_sale_amount_max": {
+        "description": "Optional: filter categories whose low-price monthly sales amount is less than or equal to this value, in the smallest unit of the local currency.",
+        "type": "number",
+        "default": 0
+      },
+      "category_monthly_sale_count_min": {
+        "description": "Optional: filter categories whose overall monthly sales volume is greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "category_monthly_sale_count_max": {
+        "description": "Optional: filter categories whose overall monthly sales volume is less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "category_monthly_sale_amount_min": {
+        "description": "Optional: filter categories whose overall monthly sales amount is greater than or equal to this value, in the smallest unit of the local currency.",
+        "type": "number",
+        "default": 0
+      },
+      "category_monthly_sale_amount_max": {
+        "description": "Optional: filter categories whose overall monthly sales amount is less than or equal to this value, in the smallest unit of the local currency.",
+        "type": "number",
+        "default": 0
+      },
+      "average_ratings_count_min": {
+        "description": "Optional: filter categories whose average ratings count is greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "average_ratings_count_max": {
+        "description": "Optional: filter categories whose average ratings count is less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "average_star_min": {
+        "description": "Optional: filter categories whose average star rating is greater than or equal to this value; unit is 0.1 star, e.g. 46 means 4.6 stars.",
+        "type": "integer",
+        "default": 0
+      },
+      "average_star_max": {
+        "description": "Optional: filter categories whose average star rating is less than or equal to this value; unit is 0.1 star, e.g. 46 means 4.6 stars.",
+        "type": "integer",
+        "default": 0
+      },
+      "average_price_min": {
+        "description": "Optional: filter categories whose average price is greater than or equal to this value, in the smallest unit of the local currency.",
+        "type": "number",
+        "default": 0
+      },
+      "average_price_max": {
+        "description": "Optional: filter categories whose average price is less than or equal to this value, in the smallest unit of the local currency.",
+        "type": "number",
+        "default": 0
+      },
+      "average_weight_min": {
+        "description": "Optional: filter categories whose average weight is greater than or equal to this value; unit is 0.01 pound, e.g. 44 means 0.44 pound.",
+        "type": "integer",
+        "default": 0
+      },
+      "average_weight_max": {
+        "description": "Optional: filter categories whose average weight is less than or equal to this value; unit is 0.01 pound, e.g. 44 means 0.44 pound.",
+        "type": "integer",
+        "default": 0
+      },
+      "average_volume_min": {
+        "description": "Optional: filter categories whose average volume is greater than or equal to this value; unit is 0.01 cubic inch, e.g. 3339 means 33.39.",
+        "type": "integer",
+        "default": 0
+      },
+      "average_volume_max": {
+        "description": "Optional: filter categories whose average volume is less than or equal to this value; unit is 0.01 cubic inch, e.g. 3339 means 33.39.",
+        "type": "integer",
+        "default": 0
+      },
+      "average_online_days_min": {
+        "description": "Optional: filter categories whose average online days is greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "average_online_days_max": {
+        "description": "Optional: filter categories whose average online days is less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "amazon_owned_product_ratio_min": {
+        "description": "Optional: an integer from 0 to 100 representing a percentage (e.g. 40 means 40%), decimals are not supported. Filter low-price categories whose Amazon-owned product count ratio is greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "amazon_owned_product_ratio_max": {
+        "description": "Optional: an integer from 0 to 100 representing a percentage (e.g. 40 means 40%), decimals are not supported. Filter low-price categories whose Amazon-owned product count ratio is less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "third_party_seller_product_ratio_min": {
+        "description": "Optional: an integer from 0 to 100 representing a percentage (e.g. 40 means 40%), decimals are not supported. Filter low-price categories whose third-party seller product count ratio is greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "third_party_seller_product_ratio_max": {
+        "description": "Optional: an integer from 0 to 100 representing a percentage (e.g. 40 means 40%), decimals are not supported. Filter low-price categories whose third-party seller product count ratio is less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "three_month_new_product_ratio_min": {
+        "description": "Optional: an integer from 0 to 100 representing a percentage (e.g. 40 means 40%), decimals are not supported. Filter low-price categories whose new product count ratio within 3 months is greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "three_month_new_product_ratio_max": {
+        "description": "Optional: an integer from 0 to 100 representing a percentage (e.g. 40 means 40%), decimals are not supported. Filter low-price categories whose new product count ratio within 3 months is less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "three_month_new_product_sale_ratio_min": {
+        "description": "Optional: an integer from 0 to 100 representing a percentage (e.g. 40 means 40%), decimals are not supported. Filter low-price categories whose new product sales ratio within 3 months is greater than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      },
+      "three_month_new_product_sale_ratio_max": {
+        "description": "Optional: an integer from 0 to 100 representing a percentage (e.g. 40 means 40%), decimals are not supported. Filter low-price categories whose new product sales ratio within 3 months is less than or equal to this value.",
+        "type": "integer",
+        "default": 0
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Query statistical data of Amazon low-price market categories. A maximum of 20 category records are returned per call."
+},
+{
+  "id": "mcp:sorftime__category_name_search",
+  "title": "Sorftime 跨境电商数据 · 按名称寻找亚马逊类目",
+  "text": "输入类目名称，查找相关子类目及节点编号。\n工具名称：category_name_search\n必填参数：category_name\n可选参数：amz_site",
+  "inputSchema": {
+    "properties": {
+      "category_name": {
+        "description": "The name of the category market to query.",
+        "type": "string"
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. ",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "category_name"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query Amazon sub-category markets by name, returning the NodeID and Name of matching sub-categories."
+},
+{
+  "id": "mcp:sorftime__category_products",
+  "title": "Sorftime 跨境电商数据 · 查看亚马逊类目畅销榜",
+  "text": "查看指定类目的 Best Sellers Top100 商品，了解头部商品、价格分布和上新情况。\n工具名称：category_products\n必填参数：node_id\n可选参数：amz_site、query_date、query_start",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Category NodeId",
+        "type": "string"
+      },
+      "query_start": {
+        "description": "Optional, format: yyyy-MM-dd. To combine historical Top 100 products, specify this parameter as the query start time. The longest available range is the last 2 years; valid day span range is 3 - 40 days. Must be specified together with query_date; returns an empty result if provided alone. Not supported on IN, AU, SA. Example:2026-08-01",
+        "type": "string",
+        "default": ""
+      },
+      "query_date": {
+        "description": "Optional, format: yyyy-MM-dd. To combine historical Top 100 products, specify this parameter as the query end time. The most recent available is 2 days before the current date; valid day span range is 3 - 40 days. Must be specified together with query_start; returns an empty result if provided alone. Not supported on IN, AU, SA. Cost: 10 requests per call for real-time queries; for historical queries, 10 requests per 3-day span (rounded up), capped at 50 requests per call. Example:2026-08-10",
+        "type": "string",
+        "default": ""
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "node_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the Amazon category BestSeller Top100 product list. Based on the category's Top100 products. For AI agents to analyze the market pattern of top products in the category, price band distribution and new product launch rhythm. For more complete category data and long-tail category analysis, use category_products_extended."
+},
+{
+  "id": "mcp:sorftime__category_products_extended",
+  "title": "Sorftime 跨境电商数据 · 查看亚马逊类目商品池",
+  "text": "分页查询类目的实时商品列表，研究头部商品与长尾市场。\n工具名称：category_products_extended\n必填参数：node_id\n可选参数：amz_site、page",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Category NodeId.",
+        "type": "string"
+      },
+      "page": {
+        "description": "Page number, starting from 1. If pageSize is not provided, each page has a fixed 100 items.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "node_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Amazon category products. This is real-time product data. Returns the product list of a category, for analyzing both the overall category market and its long-tail market."
+},
+{
+  "id": "mcp:sorftime__category_products_extended_report",
+  "title": "Sorftime 跨境电商数据 · 查看类目与长尾市场快照",
+  "text": "查看每周更新的类目商品池汇总，包含畅销榜 Top100 及月销量超过 10 的商品，并按销量分层统计。\n工具名称：category_products_extended_report\n必填参数：node_id\n可选参数：amz_site、rank_range",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Category NodeId",
+        "type": "string"
+      },
+      "rank_range": {
+        "description": "Monthly-sales tier to report. Allowed: 1 = 1-100, 2 = 101-200, 3 = 201-400, 4 = 401+, 5 = 1-400, 6 = all (the whole product pool). Example:1",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. Allowed: US、GB、DE.",
+        "type": "string",
+        "enum": [
+          "DE",
+          "GB",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "node_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Amazon category market overview. This is a snapshot, not real-time product data. The snapshot is generated by aggregating the category product pool (Best Sellers Top100 plus all listings with monthly sales volume above 10) into monthly-sales tiers and storing the result. The snapshot is updated weekly, and the tool returns the latest one. Use it to analyze both the overall category market and its long-tail market.\r\n"
+},
+{
+  "id": "mcp:sorftime__category_report",
+  "title": "Sorftime 跨境电商数据 · 查看亚马逊类目畅销报告",
+  "text": "指定子类目，查看当前销量前 100 名商品的数据报告。\n工具名称：category_report\n必填参数：node_id\n可选参数：amz_site、query_date、query_start",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Category NodeId. Example:7073960011",
+        "type": "string"
+      },
+      "query_start": {
+        "description": "Query start date, format yyyy-MM-dd. Optional. Combine historical Top100 products, maximum available for nearly 2 years. Valid span: 3-40 days. Example:2026-08-01",
+        "type": "string",
+        "default": ""
+      },
+      "query_date": {
+        "description": "Query end date, format yyyy-MM-dd. Optional. Combine historical Top100 products, latest available up to 2 days before current date. Valid span: 3-40 days. Example:2026-08-10",
+        "type": "string",
+        "default": ""
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "node_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query Amazon category market statistics report. Based on the category's Top100 products. For AI agents to evaluate whether the category market is worth entering, whether it is overly monopolized, and whether there is a high return risk. For more complete category data and long-tail category analysis, use category_products_extended_report."
+},
+{
+  "id": "mcp:sorftime__category_search_from_product_name",
+  "title": "Sorftime 跨境电商数据 · 按商品寻找亚马逊市场",
+  "text": "输入商品类型名称，查找相关子类目并按销量排序。\n工具名称：category_search_from_product_name\n必填参数：product_name\n可选参数：amazon_owned_sales_share_max、amazon_owned_sales_share_min、amz_site、month_sales_volume_max、month_sales_volume_min、newproduct_sales_share_max、newproduct_sales_share_min、page、price_max、price_min、ratings_count_max、ratings_count_min、ratings_max、ratings_min、seasonal_popular_product、top100_top400_sales_share_max、top100_top400_sales_share_min、top3_product_sales_share_max、top3_product_sales_share_min",
+  "inputSchema": {
+    "properties": {
+      "product_name": {
+        "description": "Required: the product category name to search (e.g. air fryer, phone power bank).",
+        "type": "string"
+      },
+      "month_sales_volume_min": {
+        "description": "Optional: filter sub-category markets whose monthly sales volume is greater than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "month_sales_volume_max": {
+        "description": "Optional: filter sub-category markets whose monthly sales volume is less than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "ratings_min": {
+        "description": "Optional: filter sub-category markets whose rating is greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "ratings_max": {
+        "description": "Optional: filter sub-category markets whose rating is less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "ratings_count_min": {
+        "description": "Optional: filter sub-category markets whose ratings count is greater than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "ratings_count_max": {
+        "description": "Optional: filter sub-category markets whose ratings count is less than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "price_min": {
+        "description": "Optional: filter sub-category markets whose average price (in local currency) is greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "price_max": {
+        "description": "Optional: filter sub-category markets whose average price (in local currency) is less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "seasonal_popular_product": {
+        "description": "Optional: filter sub-categories whose peak season is the specified month. Allowed values: Both, January, February, March, April, May, June, July, August, September, October, November, December; defaults to Both.",
+        "type": "string",
+        "enum": [
+          "April",
+          "August",
+          "Both",
+          "December",
+          "February",
+          "January",
+          "July",
+          "June",
+          "March",
+          "May",
+          "November",
+          "October",
+          "September"
+        ],
+        "default": "Both"
+      },
+      "top3_product_sales_share_min": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose Top-3 product sales share (sales concentration) among Top-100 products is greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "top3_product_sales_share_max": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose Top-3 product sales share among Top-100 products is less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "amazon_owned_sales_share_min": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose Amazon-owned sales share (seller concentration) among Top-100 products is greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "amazon_owned_sales_share_max": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose Amazon-owned sales share among Top-100 products is less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "top100_top400_sales_share_min": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose Top-100 product sales as a share of Top-400 product sales (the lower the value, the deeper the long tail) is greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "top100_top400_sales_share_max": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose Top-100 product sales as a share of Top-400 product sales is less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "newproduct_sales_share_min": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose new products launched within 3 months account for a share of Top-100 product sales greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "newproduct_sales_share_max": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose new products launched within 3 months account for a share of Top-100 product sales less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. ",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "product_name"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Search Amazon sub-category markets related to a given product category name (e.g. air fryer, phone power bank); returns data sorted by sales volume in descending order."
+},
+{
+  "id": "mcp:sorftime__category_search_from_top_node",
+  "title": "Sorftime 跨境电商数据 · 在大类中寻找细分市场",
+  "text": "指定大类，查找下属子类目并按销量排序。\n工具名称：category_search_from_top_node\n必填参数：top_node\n可选参数：amazon_owned_sales_share_max、amazon_owned_sales_share_min、amz_site、month_sales_volume_max、month_sales_volume_min、newproduct_sales_share_max、newproduct_sales_share_min、page、price_max、price_min、ratings_count_max、ratings_count_min、ratings_max、ratings_min、seasonal_popular_product、top100_top400_sales_share_max、top100_top400_sales_share_min、top3_product_sales_share_max、top3_product_sales_share_min",
+  "inputSchema": {
+    "properties": {
+      "top_node": {
+        "description": "Required: the top-level category to search (e.g. automotive, home & kitchen); the top-level node id or name must first be obtained via category_tree.",
+        "type": "string"
+      },
+      "month_sales_volume_min": {
+        "description": "Optional: filter sub-category markets whose monthly sales volume is greater than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "month_sales_volume_max": {
+        "description": "Optional: filter sub-category markets whose monthly sales volume is less than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "ratings_min": {
+        "description": "Optional: filter sub-category markets whose rating is greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "ratings_max": {
+        "description": "Optional: filter sub-category markets whose rating is less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "ratings_count_min": {
+        "description": "Optional: filter sub-category markets whose ratings count is greater than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "ratings_count_max": {
+        "description": "Optional: filter sub-category markets whose ratings count is less than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "price_min": {
+        "description": "Optional: filter sub-category markets whose average price (in local currency, e.g. USD for the US site, EUR for the FR site) is greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "price_max": {
+        "description": "Optional: filter sub-category markets whose average price (in local currency) is less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "seasonal_popular_product": {
+        "description": "Optional: filter sub-categories whose peak season is the specified month. Allowed values: Both, January, February, March, April, May, June, July, August, September, October, November, December; defaults to Both.",
+        "type": "string",
+        "enum": [
+          "April",
+          "August",
+          "Both",
+          "December",
+          "February",
+          "January",
+          "July",
+          "June",
+          "March",
+          "May",
+          "November",
+          "October",
+          "September"
+        ],
+        "default": "Both"
+      },
+      "top3_product_sales_share_min": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose Top-3 product sales share (sales concentration) among Top-100 products is greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "top3_product_sales_share_max": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose Top-3 product sales share among Top-100 products is less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "amazon_owned_sales_share_min": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose Amazon-owned sales share (seller concentration) among Top-100 products is greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "amazon_owned_sales_share_max": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose Amazon-owned sales share among Top-100 products is less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "top100_top400_sales_share_min": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose Top-100 product sales as a share of Top-400 product sales (the lower the value, the deeper the long tail) is greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "top100_top400_sales_share_max": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose Top-100 product sales as a share of Top-400 product sales is less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "newproduct_sales_share_min": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose new products launched within 3 months account for a share of Top-100 product sales greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "newproduct_sales_share_max": {
+        "description": "Optional: expressed as a percentage from 0 to 100 (e.g. 40 means 40%). Filter sub-category markets whose new products launched within 3 months account for a share of Top-100 product sales less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. ",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "top_node"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Search Amazon sub-category markets under a given top-level category (e.g. automotive, home & kitchen); returns data sorted by sales volume in descending order."
+},
+{
+  "id": "mcp:sorftime__category_tree",
+  "title": "Sorftime 跨境电商数据 · 浏览亚马逊类目结构",
+  "text": "查看亚马逊商品类目层级。\n工具名称：category_tree\n必填参数：无\n可选参数：amz_site、node_id",
+  "inputSchema": {
+    "properties": {
+      "amz_site": {
+        "description": "Amazon marketplace site. ",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      },
+      "node_id": {
+        "description": "Optional: if specified, returns the child categories of this node_id; if not specified, returns the top-level and second-level categories. Data type: string.",
+        "type": "string",
+        "default": ""
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Query the product category structure on the Amazon platform."
+},
+{
+  "id": "mcp:sorftime__category_trend",
+  "title": "Sorftime 跨境电商数据 · 跟踪亚马逊类目趋势",
+  "text": "指定子类目，查看基于头部 100 个商品统计的市场变化。\n工具名称：category_trend\n必填参数：无\n可选参数：amz_site、node_id、trend_index",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Subcategory node_id to query; data type: string. [Required]",
+        "type": "string",
+        "default": ""
+      },
+      "trend_index": {
+        "description": "Trend type, integer enum 0~40, default 0 (sales volume trend). See the trend_index value specification table below for full values.",
+        "type": "integer",
+        "default": 0
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. Allowed: US, GB, DE, FR, IN, CA, JP, ES, IT, MX, AE, AU, BR, SA. Default: US",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "US"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Query historical trend data for a specified Amazon category. Based on the Top100 products of the category, returns monthly trend metrics for the past 2 years, including sales volume, brand count, seller count, average price, monopoly ratio, new product metrics and other dimensions. Supports 41 trend types. Used for market cycle analysis, seasonal peak & trough identification, competition intensity assessment and new product entry difficulty evaluation."
+},
+{
+  "id": "mcp:sorftime__category_voc",
+  "title": "Sorftime 跨境电商数据 · 查看类目 VOC 分析指南",
+  "text": "获取买家声音分析说明，结合 category_voc_basedata 的基础数据分析痛点、满意因素与使用场景。\n工具名称：category_voc\n必填参数：无\n可选参数：amz_site",
+  "inputSchema": {
+    "properties": {
+      "amz_site": {
+        "description": "Amazon marketplace site. ",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Analyze buyer voice (VOC) for an Amazon category: identify what buyers discuss, pain points, satisfaction drivers, usage scenarios, and category-level comparisons. Pair it with `category_voc_basedata`, which provides the category VOC base data."
+},
+{
+  "id": "mcp:sorftime__category_voc_basedata",
+  "title": "Sorftime 跨境电商数据 · 获取类目 VOC 基础数据",
+  "text": "获取指定类目月销量 Top200 商品的买家声音分析基础数据，配合类目 VOC 分析指南使用。\n工具名称：category_voc_basedata\n必填参数：node_id\n可选参数：amz_site",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Category NodeId. Example:7073960011",
+        "type": "string"
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. ",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "node_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Fetch the base data for a category-level VOC analysis on Amazon. Returns the node's top 200 products by monthly sales, in the input contract of the sorftime-voc analysis. Use it together with the `category_voc` tool: call `category_voc` for the VOC analysis instructions, then run the VOC analysis on this data."
+},
+{
+  "id": "mcp:sorftime__competitor_product_keywords",
+  "title": "Sorftime 跨境电商数据 · 比较竞品自然曝光位置",
+  "text": "查看商品竞品在核心关键词下的自然搜索曝光位置，不含广告。\n工具名称：competitor_product_keywords\n必填参数：asin\n可选参数：keyword_support_site、page",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "Product ASIN.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      },
+      "keyword_support_site": {
+        "description": "Amazon marketplace site.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the organic exposure positions of a specified ASIN's competitor products under core keywords, counting only organic exposure and excluding ad exposure. Used to analyze a competitor's traffic-capturing capability: if the competitor ranks high under high-search-volume core keywords, it indicates strong traffic acquisition ability; otherwise, there is room for optimization. Difference from product_traffic_terms: this tool looks at competitors, while \r\nproduct_traffic_terms\r\n looks at the product itself."
+},
+{
+  "id": "mcp:sorftime__consumer_demand_market_search",
+  "title": "Sorftime 跨境电商数据 · 按市场指标筛选消费者需求",
+  "text": "按搜索量、销量、竞争集中度等条件筛选亚马逊市场，查看匹配的消费者需求和市场指标。\n工具名称：consumer_demand_market_search\n必填参数：无\n可选参数：advertising_product_ratio_max、advertising_product_ratio_min、amz_site、avg_product_sales_amount_360d_max、avg_product_sales_amount_360d_min、avg_product_sales_volume_360d_max、avg_product_sales_volume_360d_min、avg_search_conversion_rate_max、avg_search_conversion_rate_min、earliest_listing_date_end、earliest_listing_date_start、latest_listing_date_end、latest_listing_date_start、monopoly_top3_brand_sales_share_max、monopoly_top3_brand_sales_share_min、monopoly_top3_product_sales_share_max、monopoly_top3_product_sales_share_min、monopoly_top3_seller_sales_share_max、monopoly_top3_seller_sales_share_min、new_product_3m_avg_price_max、new_product_3m_avg_price_min、new_product_3m_avg_review_count_max、new_product_3m_avg_review_count_min、new_product_3m_avg_star_rating_max、new_product_3m_avg_star_rating_min、new_product_3m_count_max、new_product_3m_count_min、new_product_3m_listing_monthly_sales_amount_max、new_product_3m_listing_monthly_sales_amount_min、new_product_3m_listing_monthly_sales_volume_max、new_product_3m_listing_monthly_sales_volume_min、node_id、page、product_count_max、product_count_min、product_count_ratio_max、product_count_ratio_min、sales_ratio_max、sales_ratio_min、search_volume_90d_max、search_volume_90d_min、top100_avg_price_max、top100_avg_price_min、top100_avg_review_count_max、top100_avg_review_count_min、top100_avg_star_rating_max、top100_avg_star_rating_min、top100_brand_count_max、top100_brand_count_min、top100_product_count_max、top100_product_count_min、top10_keyword_search_conversion_rate_max、top10_keyword_search_conversion_rate_min、top20_keyword_search_conversion_rate_max、top20_keyword_search_conversion_rate_min、top3_product_click_share_max、top3_product_click_share_min、top3_product_sales_share_max、top3_product_sales_share_min、top5_keyword_search_conversion_rate_max、top5_keyword_search_conversion_rate_min",
+  "inputSchema": {
+    "properties": {
+      "node_id": {
+        "description": "Category NodeId, optional; filter under this demand and its children, empty for cross-category.",
+        "type": "string",
+        "default": ""
+      },
+      "avg_product_sales_volume_360d_min": {
+        "description": "Min of average product sales volume in recent 360d.",
+        "type": "integer",
+        "default": 0
+      },
+      "avg_product_sales_volume_360d_max": {
+        "description": "Max of average product sales volume in recent 360d.",
+        "type": "integer",
+        "default": 0
+      },
+      "avg_product_sales_amount_360d_min": {
+        "description": "Min of average product sales amount in recent 360d (USD).",
+        "type": "number",
+        "default": 0
+      },
+      "avg_product_sales_amount_360d_max": {
+        "description": "Max of average product sales amount in recent 360d (USD).",
+        "type": "number",
+        "default": 0
+      },
+      "search_volume_90d_min": {
+        "description": "Min of search volume in recent 90d.",
+        "type": "integer",
+        "default": 0
+      },
+      "search_volume_90d_max": {
+        "description": "Max of search volume in recent 90d.",
+        "type": "integer",
+        "default": 0
+      },
+      "advertising_product_ratio_min": {
+        "description": "Min of advertising product ratio (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "advertising_product_ratio_max": {
+        "description": "Max of advertising product ratio (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "product_count_min": {
+        "description": "Min of total product count.",
+        "type": "integer",
+        "default": 0
+      },
+      "product_count_max": {
+        "description": "Max of total product count.",
+        "type": "integer",
+        "default": 0
+      },
+      "product_count_ratio_min": {
+        "description": "Min of product count ratio (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "product_count_ratio_max": {
+        "description": "Max of product count ratio (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "sales_ratio_min": {
+        "description": "Min of sales ratio (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "sales_ratio_max": {
+        "description": "Max of sales ratio (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "new_product_3m_count_min": {
+        "description": "Min of 3-month new product count.",
+        "type": "integer",
+        "default": 0
+      },
+      "new_product_3m_count_max": {
+        "description": "Max of 3-month new product count.",
+        "type": "integer",
+        "default": 0
+      },
+      "new_product_3m_listing_monthly_sales_volume_min": {
+        "description": "Min of 3-month new product listing monthly sales volume.",
+        "type": "integer",
+        "default": 0
+      },
+      "new_product_3m_listing_monthly_sales_volume_max": {
+        "description": "Max of 3-month new product listing monthly sales volume.",
+        "type": "integer",
+        "default": 0
+      },
+      "new_product_3m_listing_monthly_sales_amount_min": {
+        "description": "Min of 3-month new product listing monthly sales amount (USD).",
+        "type": "number",
+        "default": 0
+      },
+      "new_product_3m_listing_monthly_sales_amount_max": {
+        "description": "Max of 3-month new product listing monthly sales amount (USD).",
+        "type": "number",
+        "default": 0
+      },
+      "new_product_3m_avg_price_min": {
+        "description": "Min of 3-month new product average price (USD).",
+        "type": "number",
+        "default": 0
+      },
+      "new_product_3m_avg_price_max": {
+        "description": "Max of 3-month new product average price (USD).",
+        "type": "number",
+        "default": 0
+      },
+      "new_product_3m_avg_review_count_min": {
+        "description": "Min of 3-month new product average review count.",
+        "type": "number",
+        "default": 0
+      },
+      "new_product_3m_avg_review_count_max": {
+        "description": "Max of 3-month new product average review count.",
+        "type": "number",
+        "default": 0
+      },
+      "new_product_3m_avg_star_rating_min": {
+        "description": "Min of 3-month new product average star rating.",
+        "type": "number",
+        "default": 0
+      },
+      "new_product_3m_avg_star_rating_max": {
+        "description": "Max of 3-month new product average star rating.",
+        "type": "number",
+        "default": 0
+      },
+      "earliest_listing_date_start": {
+        "description": "Start of earliest listing date, yyyy-MM-dd.",
+        "type": "string",
+        "default": ""
+      },
+      "earliest_listing_date_end": {
+        "description": "End of earliest listing date, yyyy-MM-dd.",
+        "type": "string",
+        "default": ""
+      },
+      "latest_listing_date_start": {
+        "description": "Start of latest listing date, yyyy-MM-dd.",
+        "type": "string",
+        "default": ""
+      },
+      "latest_listing_date_end": {
+        "description": "End of latest listing date, yyyy-MM-dd.",
+        "type": "string",
+        "default": ""
+      },
+      "top100_product_count_min": {
+        "description": "Min count of top100 products by click.",
+        "type": "integer",
+        "default": 0
+      },
+      "top100_product_count_max": {
+        "description": "Max count of top100 products by click, max 100.",
+        "type": "integer",
+        "default": 0
+      },
+      "top100_avg_price_min": {
+        "description": "Min average price of top100 (USD).",
+        "type": "number",
+        "default": 0
+      },
+      "top100_avg_price_max": {
+        "description": "Max average price of top100 (USD).",
+        "type": "number",
+        "default": 0
+      },
+      "top100_brand_count_min": {
+        "description": "Min brand count in top100.",
+        "type": "integer",
+        "default": 0
+      },
+      "top100_brand_count_max": {
+        "description": "Max brand count in top100.",
+        "type": "integer",
+        "default": 0
+      },
+      "top100_avg_review_count_min": {
+        "description": "Min average review count of top100.",
+        "type": "number",
+        "default": 0
+      },
+      "top100_avg_review_count_max": {
+        "description": "Max average review count of top100.",
+        "type": "number",
+        "default": 0
+      },
+      "top100_avg_star_rating_min": {
+        "description": "Min average star rating of top100.",
+        "type": "number",
+        "default": 0
+      },
+      "top100_avg_star_rating_max": {
+        "description": "Max average star rating of top100.",
+        "type": "number",
+        "default": 0
+      },
+      "top3_product_click_share_min": {
+        "description": "Min click share of top3 product (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "top3_product_click_share_max": {
+        "description": "Max click share of top3 product (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "top3_product_sales_share_min": {
+        "description": "Min sales share of top3 product (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "top3_product_sales_share_max": {
+        "description": "Max sales share of top3 product (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "avg_search_conversion_rate_min": {
+        "description": "Min average search conversion rate (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "avg_search_conversion_rate_max": {
+        "description": "Max average search conversion rate (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "top5_keyword_search_conversion_rate_min": {
+        "description": "Min conversion rate of top5 keyword (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "top5_keyword_search_conversion_rate_max": {
+        "description": "Max conversion rate of top5 keyword (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "top10_keyword_search_conversion_rate_min": {
+        "description": "Min conversion rate of top10 keyword (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "top10_keyword_search_conversion_rate_max": {
+        "description": "Max conversion rate of top10 keyword (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "top20_keyword_search_conversion_rate_min": {
+        "description": "Min conversion rate of top20 keyword (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "top20_keyword_search_conversion_rate_max": {
+        "description": "Max conversion rate of top20 keyword (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "monopoly_top3_product_sales_share_min": {
+        "description": "Min monopoly sales share of top3 product (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "monopoly_top3_product_sales_share_max": {
+        "description": "Max monopoly sales share of top3 product (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "monopoly_top3_brand_sales_share_min": {
+        "description": "Min monopoly sales share of top3 brand (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "monopoly_top3_brand_sales_share_max": {
+        "description": "Max monopoly sales share of top3 brand (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "monopoly_top3_seller_sales_share_min": {
+        "description": "Min monopoly sales share of top3 seller (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "monopoly_top3_seller_sales_share_max": {
+        "description": "Max monopoly sales share of top3 seller (0~100 %).",
+        "type": "number",
+        "default": 0
+      },
+      "page": {
+        "description": "Page index, start from 1, default 1, page size fixed 20.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site",
+        "type": "string",
+        "enum": [
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Amazon consumer demand market search. Filter market by multi metrics, return demand & market indicators. Consume 5 points per call."
+},
+{
+  "id": "mcp:sorftime__consumer_demand_product_request",
+  "title": "Sorftime 跨境电商数据 · 查看需求下的高点击商品",
+  "text": "输入消费者需求编号，查看该需求下点击量靠前的亚马逊商品。\n工具名称：consumer_demand_product_request\n必填参数：demand_id\n可选参数：amz_site、page",
+  "inputSchema": {
+    "properties": {
+      "demand_id": {
+        "description": "Consumer demand ID, obtained from consumer_demand_market_search or consumer_demand_search.",
+        "type": "string"
+      },
+      "page": {
+        "description": "Page number, default 1, page size fixed 20.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site",
+        "type": "string",
+        "enum": [
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "demand_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the product list with the highest click volume under the specified consumer demand. Consume 5 points per call."
+},
+{
+  "id": "mcp:sorftime__consumer_demand_search",
+  "title": "Sorftime 跨境电商数据 · 查找亚马逊消费者需求",
+  "text": "按类目、ASIN 或关键词搜索消费者需求，获取需求名称和编号。\n工具名称：consumer_demand_search\n必填参数：name、query_type\n可选参数：amz_site、page",
+  "inputSchema": {
+    "properties": {
+      "query_type": {
+        "description": "Query type: 1 = by NodeId, 2 = by ASIN, 3 = by keyword.",
+        "type": "integer"
+      },
+      "name": {
+        "description": "Query value. If query_type=1: category NodeId, multiple separated by comma, max 10; query_type=2: ASIN, multiple separated by comma, max 10; query_type=3: English keyword.",
+        "type": "string"
+      },
+      "page": {
+        "description": "Page number, default 1, page size fixed 20.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site",
+        "type": "string",
+        "enum": [
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "name",
+      "query_type"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query Amazon consumer demands by category node, ASIN or keyword and return consumer demand list. Consume 2 points per call."
+},
+{
+  "id": "mcp:sorftime__global_consumer_preference_analysis",
+  "title": "Sorftime 跨境电商数据 · 查看全球消费偏好分析指南",
+  "text": "输入品类和使用场景，获取对比亚马逊与 Shopee 各站点买家偏好的分析步骤。\n工具名称：global_consumer_preference_analysis\n必填参数：product_definition、product_name\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "product_name": {
+        "description": "Product category name to analyze. Use the common category name, not a single model number. Example: power bank、air fryer ",
+        "type": "string"
+      },
+      "product_definition": {
+        "description": "What kind of product or scenario the product is used in. ",
+        "type": "string"
+      }
+    },
+    "required": [
+      "product_definition",
+      "product_name"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Returns an analysis guide. In the template, {{product_name}} and {{product_definition}} refer to the supplied inputs. Global Consumer Preference Analysis — use it when asked how to sell a product category in global markets , how consumer preferences differ by market, where the product opportunities are, or what the innovation points are. It gathers product, review and social-media evidence for one product category across Amazon and Shopee sites, then compares and summarizes by region the preferences and differences in culture, aesthetics, lifestyle, usage scenarios, product features, materials and compliance requirements that shape purchase decisions."
+},
+{
+  "id": "mcp:sorftime__keyword_detail",
+  "title": "Sorftime 跨境电商数据 · 查看亚马逊热搜词详情",
+  "text": "查看亚马逊 ABA 关键词的搜索量、点击成本、近 90 天转化情况和首页竞争情况。\n工具名称：keyword_detail\n必填参数：keyword\n可选参数：keyword_support_site",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "description": "Keyword, only support ABA keyword. Example: power bank",
+        "type": "string"
+      },
+      "keyword_support_site": {
+        "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query Amazon ABA keyword details, returning search volume, CPC, 90-day conversion data, Top 3 brands/categories/sellers, search results page product statistics, and first-page competition structure. Provided for AI agents to assess keyword competitiveness, click-through conversion rates, and the competition status of first-page slots."
+},
+{
+  "id": "mcp:sorftime__keyword_extends",
+  "title": "Sorftime 跨境电商数据 · 拓展亚马逊相关关键词",
+  "text": "输入热搜词，寻找关联词、长尾词和潜在机会词。\n工具名称：keyword_extends\n必填参数：keyword\n可选参数：keyword_support_site、page",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "description": "The keyword to query.",
+        "type": "string"
+      },
+      "keyword_support_site": {
+        "description": "Amazon marketplace site.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the extended keywords of a trending keyword on the Amazon platform; useful for sellers to find related keywords, discover long-tail terms, or mine personalized demand."
+},
+{
+  "id": "mcp:sorftime__keyword_list",
+  "title": "Sorftime 跨境电商数据 · 浏览亚马逊实时热搜词",
+  "text": "查看实时热搜词列表，按周搜索量排序。\n工具名称：keyword_list\n必填参数：无\n可选参数：keyword_category、keyword_support_site、page、rank_max、rank_min、search_volume_max、search_volume_min",
+  "inputSchema": {
+    "properties": {
+      "keyword_category": {
+        "description": " Optional: filter keywords by category. Values: 1=Core term, 2=Scene word, 3=Target audience term, 4=Brand term, 5=Attribute word, 6=Pain point word, 7=Comparative term, 8=Evaluation term, 9=Other. Separate multiple values with commas (e.g. 1,2,3); multiple values are combined with OR. Leave unset to apply no category filter.",
+        "type": "string",
+        "default": ""
+      },
+      "keyword_support_site": {
+        "description": "Amazon marketplace site.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      },
+      "rank_min": {
+        "description": "Optional: filter keywords whose weekly search-volume rank is greater than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "rank_max": {
+        "description": "Optional: filter keywords whose weekly search-volume rank is less than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "search_volume_min": {
+        "description": "Optional: filter keywords whose monthly search volume is greater than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "search_volume_max": {
+        "description": "Optional: filter keywords whose monthly search volume is less than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Query the real-time trending keyword list on the Amazon platform, sorted by weekly search volume. This list is Amazon's official ABA keyword ranking, updated weekly."
+},
+{
+  "id": "mcp:sorftime__keyword_list_from_history",
+  "title": "Sorftime 跨境电商数据 · 回看亚马逊历史热搜词",
+  "text": "选择历史日期，查看热搜词列表。\n工具名称：keyword_list_from_history\n必填参数：date\n可选参数：keyword_category、keyword_support_site、page、rank_max、rank_min、search_volume_max、search_volume_min",
+  "inputSchema": {
+    "properties": {
+      "date": {
+        "description": "The queried date, in yyyy-MM-dd format; the earliest supported date is 2025-03-04.",
+        "type": "string"
+      },
+      "keyword_support_site": {
+        "description": "Amazon marketplace site.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      },
+      "rank_min": {
+        "description": "Optional: filter keywords whose weekly search-volume rank is greater than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "rank_max": {
+        "description": "Optional: filter keywords whose weekly search-volume rank is less than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "search_volume_min": {
+        "description": "Optional: filter keywords whose monthly search volume is greater than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "search_volume_max": {
+        "description": "Optional: filter keywords whose monthly search volume is less than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "keyword_category": {
+        "description": " Optional: filter keywords by category. Values: 1=Core term, 2=Scene word, 3=Target audience term, 4=Brand term, 5=Attribute word, 6=Pain point word, 7=Comparative term, 8=Evaluation term, 9=Other. Separate multiple values with commas (e.g. 1,2,3); multiple values are combined with OR. Leave unset to apply no category filter.",
+        "type": "string",
+        "default": ""
+      }
+    },
+    "required": [
+      "date"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the historical-date trending keyword list on the Amazon platform, sorted by weekly search volume. This list is the historical Amazon ABA keyword ranking. "
+},
+{
+  "id": "mcp:sorftime__keyword_search_from_name",
+  "title": "Sorftime 跨境电商数据 · 按自然语言查找关键词",
+  "text": "输入商品或类目名称，每次查询 20 个亚马逊关键词及搜索量、CPC 等指标；部分非美国站指标可能缺失。\n工具名称：keyword_search_from_name\n必填参数：无\n可选参数：keyword_category、keyword_support_site、name、page",
+  "inputSchema": {
+    "properties": {
+      "keyword_support_site": {
+        "description": "Amazon marketplace site. Allowed: US, GB, DE, FR, CA, JP, ES, IT, MX, AE, AU, BR, SA. Default: US",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "US"
+      },
+      "name": {
+        "description": "Keyword or category name to search, support natural language. Example: Baby Toys [Required]",
+        "type": "string",
+        "default": ""
+      },
+      "page": {
+        "description": "Page index, default 1, 20 records per page.",
+        "type": "integer",
+        "default": 1
+      },
+      "keyword_category": {
+        "description": " Optional: filter keywords by category. Values: 1=Core term, 2=Scene word, 3=Target audience term, 4=Brand term, 5=Attribute word, 6=Pain point word, 7=Comparative term, 8=Evaluation term, 9=Other. Separate multiple values with commas (e.g. 1,2,3); multiple values are combined with OR. Leave unset to apply no category filter.",
+        "type": "string",
+        "default": ""
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Natural-language keyword search and batch related-keyword research: search Amazon keywords by natural-language name or category name and return 20 candidate keywords per call, each with search volume, CPC, conversion rate, competition and other core metrics; the US site additionally supports 90-day clicks/purchases and search/click conversion rates. Use it for keyword screening, related-keyword expansion and PPC planning; some fields return -1 on non-US sites."
+},
+{
+  "id": "mcp:sorftime__keyword_search_results",
+  "title": "Sorftime 跨境电商数据 · 查看关键词自然搜索商品",
+  "text": "指定亚马逊热搜词，查看自然搜索位置中的商品。\n工具名称：keyword_search_results\n必填参数：keyword\n可选参数：keyword_support_site、page、position_type",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "description": "The keyword to query.",
+        "type": "string"
+      },
+      "keyword_support_site": {
+        "description": "Amazon marketplace site.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      },
+      "position_type": {
+        "description": "Exposure position type. 0: all, 1: organic only (default), 2: ads only.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the organic-position product list of a trending keyword's search results on the Amazon platform."
+},
+{
+  "id": "mcp:sorftime__keyword_trend",
+  "title": "Sorftime 跨境电商数据 · 跟踪亚马逊关键词变化",
+  "text": "指定关键词，查看搜索量、搜索排名和点击成本趋势。\n工具名称：keyword_trend\n必填参数：keyword\n可选参数：keyword_support_site、type",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "description": "The keyword to query.",
+        "type": "string"
+      },
+      "type": {
+        "description": "Granularity:1=Weekly(consume 10, no CPC trend);2=Monthly(consume5, default). Note:MCP type reversed vs API(API:1=month,2=week). MCP will auto map.",
+        "type": "integer",
+        "default": 2
+      },
+      "keyword_support_site": {
+        "description": "Amazon marketplace site.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query historical trends of Amazon hot keywords, supporting search volume, search rank and CPC bid trends."
+},
+{
+  "id": "mcp:sorftime__mercado_product_search_from_keyword",
+  "title": "Sorftime 跨境电商数据 · 搜索美客多巴西站商品",
+  "text": "输入关键词，实时查询美客多巴西站商品，每页最多返回 20 个。\n工具名称：mercado_product_search_from_keyword\n必填参数：keyword\n可选参数：page、site",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "description": "Keyword to search products. Example: fone de ouvido bluetooth ",
+        "type": "string"
+      },
+      "page": {
+        "description": "Pagination. Defaults to page 1 (page index starts from 1, not 0).",
+        "type": "integer",
+        "default": 1
+      },
+      "site": {
+        "description": "Mercado site.",
+        "type": "string",
+        "enum": [
+          "BR",
+          "Unknown"
+        ],
+        "default": "Unknown"
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Search products on MercadoLibre by keyword and return a product list, 20 items per page. Brazil site only (site=401). Data is queried in real time."
+},
+{
+  "id": "mcp:sorftime__patent_search_from_image",
+  "title": "Sorftime 跨境电商数据 · 按图片搜索外观专利",
+  "text": "上传商品图片或提供图片链接，检索相关外观专利；可按地区、分类、法律状态等筛选，最多返回 100 项。\n工具名称：patent_search_from_image\n必填参数：image、query_mode\n可选参数：applicant、country、legal_status、loc_class_no、product_keyword",
+  "inputSchema": {
+    "properties": {
+      "image": {
+        "description": "Product image for retrieval. Supports URL and Base64. Recommended product proportion >80% with clean background; jpg/png, less than 4M. Judge input type by prefix:1. Starts with http:// or https:// -> image url, download for search;2. Starts with data:image/ -> Base64 with data URI prefix, extract part after ;base64, for decoding;3.Others -> raw Base64 directly decoded. Example: https://xxx/product.jpg",
+        "type": "string"
+      },
+      "query_mode": {
+        "description": "Retrieval mode. 1: Intelligent Association(Recommended). Analyze image and extract feature elements for comprehensive design patent search. Suitable for noisy/complex background, focus on outline, retrieve line drawings from physical photos. 2: Search This Image. Retrieve design patents based on the pattern, shape and color of the image itself. Suitable for full image information matching(pattern,shape,color). Example:1",
+        "type": "integer"
+      },
+      "country": {
+        "description": "Patent issuing authority code, multiple selection. Leave blank for no restriction. Issuing authority receives, processes patent applications, conducts classification/examination, grants/rejects patents and maintains patents after grant, with regional jurisdiction. Examples:WO WIPO;EP EPO;CN China;EM EUIPO;JP Japan;KR South Korea;US United States. Example:[\"CN\",\"US\"]",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": null
+      },
+      "loc_class_no": {
+        "description": "LOC classification, international classification system for design patents managed by WIPO for design categorization. Example:[\"07-01\",\"10-01\"]",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": null
+      },
+      "legal_status": {
+        "description": "Legal status, multiple selection. Leave blank for no restriction. 1:Expired;2:Active;3:Pending;4:PCT Expiry;5:PCT Pending;6:Unconfirmed. Example:[2,3]",
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "default": null
+      },
+      "product_keyword": {
+        "description": "Product keywords, separate multiple keywords with comma. Example:cup,bottle",
+        "type": "string",
+        "default": null
+      },
+      "applicant": {
+        "description": "Applicant: individual or organization who submits patent application and holds the patent right. Example:Zhejiang Feiyang Cup Industry Co., Ltd.",
+        "type": "string",
+        "default": null
+      }
+    },
+    "required": [
+      "image",
+      "query_mode"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Search design patents by product image. Supports two retrieval modes: intelligent association and search by this image. Filterable by patent jurisdiction, LOC classification, legal status, product keywords and applicant. Help sellers check appearance infringement risks before listing. Max 100 related patents. Cost:450"
+},
+{
+  "id": "mcp:sorftime__patent_search_from_keyword",
+  "title": "Sorftime 跨境电商数据 · 按关键词搜索专利",
+  "text": "按关键词、企业、人员或专利编号检索，结合专利类型、地区和法律状态等条件筛选，最多返回 30 项。\n工具名称：patent_search_from_keyword\n必填参数：keyword\n可选参数：applicant、application_no、class_no、class_type、country、legal_status、page_index、patent_type、publication_no",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "description": "Query content including patent keywords, company name, person name, patent publication/application number. Example: Bento box",
+        "type": "string"
+      },
+      "patent_type": {
+        "description": "Patent type, multiple selection. Leave blank for no restriction. 1: Invention-Pending; 2: Invention-Granted; 3: Utility Model; 4: Design Patent. Example:[1,2,3,4]",
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "default": null
+      },
+      "legal_status": {
+        "description": "Legal status, multiple selection. Leave blank for no restriction. 1:Expired;2:Active;3:Pending;4:PCT Expiry;5:PCT Pending;6:Unconfirmed. Example:[2,3]",
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "default": null
+      },
+      "country": {
+        "description": "Patent issuing authority code, multiple selection. Leave blank for no restriction. Issuing authority receives, processes patent applications, conducts classification/examination, grants/rejects patents and maintains patents after grant, with regional jurisdiction. Examples:WO WIPO;EP EPO;CN China;EM EUIPO;JP Japan;KR South Korea;US United States. Example:[\"CN\",\"US\"]",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": null
+      },
+      "applicant": {
+        "description": "Applicant: individual or organization who submits patent application and holds the patent right. Example:Zhejiang Feiyang Cup Industry Co., Ltd.",
+        "type": "string",
+        "default": null
+      },
+      "publication_no": {
+        "description": "Patent publication number, available after patent publication or grant. Example:USD990417S1",
+        "type": "string",
+        "default": null
+      },
+      "application_no": {
+        "description": "Patent application number, unique identifier assigned by patent office to identify and track patent application, used during application phase. Example:29/639271",
+        "type": "string",
+        "default": null
+      },
+      "class_type": {
+        "description": "Patent classification type, used together with class_no. Leave blank for no restriction. 1:LOC Locarno, international classification for design patents managed by WIPO; 2:IPC International Patent Classification, global standard managed by WIPO; 3:CPC Cooperative Patent Classification, jointly developed by EPO and USPTO with finer granularity and IPC compatible; 4:GBC Industrial Classification, mapping between patent and national economic industry. Example:1",
+        "type": "integer",
+        "default": 0
+      },
+      "class_no": {
+        "description": "Patent classification number, used together with class_type. Example:[\"07-01\",\"10-01\"]",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": null
+      },
+      "page_index": {
+        "description": "Page index. Default 1, maximum 30 records per page. Example:1",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Search patents by keyword. Retrieve by keyword, company name, person name, publication/application number. Filterable by patent type, legal status, jurisdiction, applicant, publication number, application number and patent classification. Help sellers analyze competitor patent portfolio and infringement risks. Max 30 related patents. Cost:60"
+},
+{
+  "id": "mcp:sorftime__potential_product",
+  "title": "Sorftime 跨境电商数据 · 筛选亚马逊潜力商品",
+  "text": "按隐赚指数等筛选条件，查找有潜力的商品。\n工具名称：potential_product\n必填参数：无\n可选参数：amz_site、delivery_type、month_sales_volume_max、month_sales_volume_min、page、price_max、price_min、search_name",
+  "inputSchema": {
+    "properties": {
+      "search_name": {
+        "description": "Optional: search related products by this name.",
+        "type": "string",
+        "default": ""
+      },
+      "price_min": {
+        "description": "Optional: filter products with selling price greater than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "price_max": {
+        "description": "Optional: filter products with selling price less than or equal to this value.",
+        "type": "number",
+        "default": -9999
+      },
+      "month_sales_volume_min": {
+        "description": "Optional: filter products with monthly sales volume greater than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "month_sales_volume_max": {
+        "description": "Optional: filter products with monthly sales volume less than or equal to this value.",
+        "type": "integer",
+        "default": -9999
+      },
+      "delivery_type": {
+        "description": "Optional: filter products by fulfillment method. Allowed values: `Both` (default, no filter), `FBM` (seller-fulfilled), `FBA` (any product using Amazon FBA, including seller-shipped and third-party like 1688), `AmzFBA` (third-party seller using Amazon FBA, e.g. 1688).",
+        "type": "string",
+        "enum": [
+          "AmzFBA",
+          "Both",
+          "FBA",
+          "FBM"
+        ],
+        "default": "Both"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site.",
+        "type": "string",
+        "enum": [
+          "DE",
+          "GB",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "(隐赚指数选品) Search for potential products on the Amazon platform. "
+},
+{
+  "id": "mcp:sorftime__product_content",
+  "title": "Sorftime 跨境电商数据 · 查看亚马逊商品内容素材",
+  "text": "输入 ASIN，查看商品图片、五点描述、属性和 A+ 素材；标题、价格、销量等基础资料需另行查询。\n工具名称：product_content\n必填参数：asin\n可选参数：amz_site",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "Product ASIN. Example: B0CVM8TXHP",
+        "type": "string"
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query Amazon product assets by ASIN, returning the main image, five bullet points, attribute table, buyer concern ratings, A+ images, and product information blocks. Used for product feature analysis, Listing copy rewriting, and A+ content analysis, helping AI agents extract selling points, attributes, and buyer concerns to guide copywriting. If you need basic profile data such as sales volume, price, rating, and seller, please call \r\nproduct_detail\r\n."
+},
+{
+  "id": "mcp:sorftime__product_customers_say",
+  "title": "Sorftime 跨境电商数据 · 亚马逊买家评价摘要",
+  "text": "指定商品，查看 Amazon 从用户评论汇总的“买家怎么说”内容。\n工具名称：product_customers_say\n必填参数：asin\n可选参数：site",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "The product ASIN to query.",
+        "type": "string"
+      },
+      "site": {
+        "description": "Amazon marketplace site.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IT",
+          "JP",
+          "MX",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the Amazon \"Customers Say\" content summarized from the product's user reviews.",
+  "outputType": "亚马逊买家评价摘要",
+  "granularity": "单个商品的评论汇总",
+  "limitations": [
+    "不提供指定页逐条原文，不能按独立买家评论计数。"
+  ]
+},
+{
+  "id": "mcp:sorftime__product_detail",
+  "title": "Sorftime 跨境电商数据 · 查看亚马逊商品详情",
+  "text": "指定商品，获取亚马逊商品详细资料。\n工具名称：product_detail\n必填参数：asin\n可选参数：amz_site",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "Product ASIN. Example: B0CVM8TXHP",
+        "type": "string"
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the basic profile fields of an Amazon product by ASIN, including core information such as product identifier, title, subtitle, brand, price, rating, sales volume, seller, category, and launch date. Trend data, main images, descriptions and other material fields are excluded. A moderate amount of data is returned in a single call, suitable for AI agents to evaluate the basic status of products."
+},
+{
+  "id": "mcp:sorftime__product_financial_analysis",
+  "title": "Sorftime 跨境电商数据 · 查看产品财务测算指南",
+  "text": "获取成本、运费、平台费用、利润和现金流的测算说明，结合商品数据完成分析。\n工具名称：product_financial_analysis\n必填参数：product_name\n可选参数：site",
+  "inputSchema": {
+    "properties": {
+      "product_name": {
+        "description": "Product name or title to analyze. Example:portable power bank",
+        "type": "string"
+      },
+      "site": {
+        "description": "Amazon marketplace site.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "product_name"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Run a financial analysis for an Amazon product: estimate BOM, one-time investment, first-mile and last-mile shipping, platform fees, advertising, returns, unit margin, break-even volume, payback period, ROI, and 24-month cash flow. Pair it with the Sorftime product-data tools (category_search_from_product_name / product_search_from_name / product_customers_say / category_report) for the underlying data."
+},
+{
+  "id": "mcp:sorftime__product_ranking_trend_by_keyword",
+  "title": "Sorftime 跨境电商数据 · 跟踪商品关键词曝光排名",
+  "text": "指定商品与关键词，查看曝光排名的历史变化。\n工具名称：product_ranking_trend_by_keyword\n必填参数：asin、keyword\n可选参数：amz_site、page",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "Product ASIN.",
+        "type": "string"
+      },
+      "keyword": {
+        "description": "The keyword.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. ",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "asin",
+      "keyword"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Exposure ranking trend of a product under a given keyword on the Amazon platform, sorted by exposure time in descending order."
+},
+{
+  "id": "mcp:sorftime__product_reviews",
+  "title": "Sorftime 跨境电商数据 · 亚马逊评论原文与星级（按页）",
+  "text": "按 ASIN 分页查看买家评论，可按星级和起始日期筛选，每页最多 100 条。\n工具名称：product_reviews\n必填参数：asin、page\n可选参数：amz_site、query_startdt、review_type、star",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "ASIN (variant ASIN) of the product to query.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns at most 100 reviews.",
+        "type": "integer"
+      },
+      "star": {
+        "description": "Star rating filter. 1/2/3/4/5 correspond to 1–5 stars; 10 = negative (1–3 stars); 11 = positive (4–5 stars); separate multiple values with commas, e.g. 1,2,3; omit to return all.",
+        "type": "string",
+        "default": ""
+      },
+      "query_startdt": {
+        "description": "Review start time, format yyyy-MM-dd; if not provided, the start time is not limited.",
+        "type": "string",
+        "default": ""
+      },
+      "review_type": {
+        "description": "Review sentiment to query. Defaults to Both.",
+        "type": "string",
+        "enum": [
+          "Both",
+          "Negative",
+          "Positive"
+        ],
+        "default": "Both"
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. ",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "asin",
+      "page"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query Amazon product reviews by ASIN, up to 100 per page, with pagination, and support filtering by review time and star rating. Returns the review date, star rating, title, content, variation, reviewer, whether it is a verified purchase, and helpful vote count. Provided for AI agents to analyze buyer feedback, reasons for negative reviews, and directions for product improvement.",
+  "outputType": "亚马逊评论原文与星级（按页）",
+  "granularity": "指定站点和子 ASIN，按页返回评论，可核对日期、星级、正文及变体。",
+  "limitations": [
+    "每页最多 100 条。页码、排序和筛选条件共同决定样本，不把不同来源的第一页合并统计。",
+    "star 是星级筛选，review_type 是另一项筛选。用同义星级写法再次查询不会扩大覆盖。"
+  ],
+  "emptyResultMeaning": "无可用样本时无法统计独立评论数或归纳高频问题，不能推断商品没有低星评论。",
+  "equivalentParams": {
+    "star": [
+      "10",
+      "1,2,3"
+    ]
+  }
+},
+{
+  "id": "mcp:sorftime__product_search",
+  "title": "Sorftime 跨境电商数据 · 筛选亚马逊在售商品",
+  "text": "按条件搜索当前商品数据，默认按月销量排序。\n工具名称：product_search\n必填参数：无\n可选参数：amz_site、asin、attribute_name、brand、category_rank_range_max、category_rank_range_min、comment_count_range_max、comment_count_range_min、keyword、month_sale_volume_range_max、month_sale_volume_range_min、node_id、online_date_range_max、online_date_range_min、page、peak_selling_season、price_range_max、price_range_min、seller_id、seller_name、shipping_type、star_range_max、star_range_min、sub_category_rank_range_max、sub_category_rank_range_min、variation_count_range_max、variation_count_range_min",
+  "inputSchema": {
+    "properties": {
+      "amz_site": {
+        "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      },
+      "keyword": {
+        "description": "Search hot-selling products by ABA keywords (ABA keywords only for now). Example: Power Bank",
+        "type": "string",
+        "default": ""
+      },
+      "price_range_min": {
+        "description": "Minimum selling price filter (val >= set value). Example: 20.00",
+        "type": "number",
+        "default": 0
+      },
+      "price_range_max": {
+        "description": "Maximum selling price filter (val <= set value). Example: 50.00",
+        "type": "number",
+        "default": 0
+      },
+      "page": {
+        "description": "Pagination query, 20 items per page, default value 1 (pagination starts at 1, not 0).",
+        "type": "integer",
+        "default": 1
+      },
+      "asin": {
+        "description": "Query similar products based on ASIN (Note: this does NOT query only this ASIN. Call product_detail if you need this single product). Example: B0CVM8TXHP",
+        "type": "string",
+        "default": ""
+      },
+      "node_id": {
+        "description": "Query based on category (not limited to subcategories). Example: 3743561",
+        "type": "string",
+        "default": ""
+      },
+      "brand": {
+        "description": "Search hot-selling products by brand. Example: Anker",
+        "type": "string",
+        "default": ""
+      },
+      "seller_name": {
+        "description": "Search hot-selling products by seller name. Example: AnkerDirect",
+        "type": "string",
+        "default": ""
+      },
+      "seller_id": {
+        "description": "Search hot-selling products by seller SellerId. Example: A294P4X9EWVXLJ",
+        "type": "string",
+        "default": ""
+      },
+      "attribute_name": {
+        "description": "Search products containing specified terms in product title or attributes (matches products with target words in title or product attributes). Example: 10000mAh",
+        "type": "string",
+        "default": ""
+      },
+      "peak_selling_season": {
+        "description": "Filter seasonal products, only return products whose peak selling season includes the specified months. Separate multiple months with commas. Example: 2,3,4",
+        "type": "string",
+        "default": ""
+      },
+      "shipping_type": {
+        "description": "Filter products by fulfillment method. Example: FBA",
+        "type": "string",
+        "default": ""
+      },
+      "month_sale_volume_range_min": {
+        "description": "Minimum monthly sales volume filter (val >= set value). Example: 500",
+        "type": "integer",
+        "default": 0
+      },
+      "month_sale_volume_range_max": {
+        "description": "Maximum monthly sales volume filter (val <= set value). Example: 1000",
+        "type": "integer",
+        "default": 0
+      },
+      "online_date_range_min": {
+        "description": "Lower bound of product launch date. Date format: yyyy-MM-dd. Example: 2025-01-01",
+        "type": "string",
+        "default": ""
+      },
+      "online_date_range_max": {
+        "description": "Upper bound of product launch date. Date format: yyyy-MM-dd. Example: 2026-01-01",
+        "type": "string",
+        "default": ""
+      },
+      "star_range_min": {
+        "description": "Minimum star rating filter. Example: 4.0",
+        "type": "number",
+        "default": 0
+      },
+      "star_range_max": {
+        "description": "Maximum star rating filter. Example: 4.8",
+        "type": "number",
+        "default": 0
+      },
+      "comment_count_range_min": {
+        "description": "Minimum review count filter. Example: 50",
+        "type": "integer",
+        "default": 0
+      },
+      "comment_count_range_max": {
+        "description": "Maximum review count filter. Example: 500",
+        "type": "integer",
+        "default": 0
+      },
+      "sub_category_rank_range_min": {
+        "description": "Minimum subcategory rank filter (actual rank, rank #1 = value 1). Example: 1",
+        "type": "integer",
+        "default": 0
+      },
+      "sub_category_rank_range_max": {
+        "description": "Maximum subcategory rank filter (actual rank, rank #100 = value 100). Example: 100",
+        "type": "integer",
+        "default": 0
+      },
+      "variation_count_range_min": {
+        "description": "Minimum variant count filter. Example: 1",
+        "type": "integer",
+        "default": 0
+      },
+      "variation_count_range_max": {
+        "description": "Maximum variant count filter. Example: 10",
+        "type": "integer",
+        "default": 0
+      },
+      "category_rank_range_min": {
+        "description": "Minimum main category rank filter (actual rank, rank #1 = value 1). Example: 1",
+        "type": "integer",
+        "default": 0
+      },
+      "category_rank_range_max": {
+        "description": "Maximum main category rank filter (actual rank, rank #100 = value 100). Example: 100",
+        "type": "integer",
+        "default": 0
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Multi-dimensional filtering for Amazon products. Supports combined filtering by similar product (ASIN), category, brand, seller, ABA keywords, attribute terms, peak season months, fulfillment type, price range, monthly sales volume range, launch date range, star rating, review count, subcategory rank, variation count, top category rank and other conditions. Returns 26-field product objects with 20 items per page. Suitable for precise product research, competitor benchmarking and bulk product analysis."
+},
+{
+  "id": "mcp:sorftime__product_search_from_history",
+  "title": "Sorftime 跨境电商数据 · 回看历史热销商品",
+  "text": "选择历史时段，查看当时的商品数据与销售表现。\n工具名称：product_search_from_history\n必填参数：无\n可选参数：amz_site、asin、attribute_name、brand、category_rank_range_max、category_rank_range_min、comment_count_range_max、comment_count_range_min、keyword、month_sale_volume_range_max、month_sale_volume_range_min、node_id、online_date_range_max、online_date_range_min、page、peak_selling_season、price_range_max、price_range_min、search_time、seller_id、seller_name、shipping_type、star_range_max、star_range_min、sub_category_rank_range_max、sub_category_rank_range_min、variation_count_range_max、variation_count_range_min",
+  "inputSchema": {
+    "properties": {
+      "search_time": {
+        "description": "Historical month for snapshot lookup, format yyyy-MM. Max 2 years retrospective starting at 2024-01. Example:2026-08",
+        "type": "string",
+        "default": ""
+      },
+      "page": {
+        "description": "Pagination query, 20 items per page, default value 1 (pagination starts at 1, not 0).",
+        "type": "integer",
+        "default": 1
+      },
+      "asin": {
+        "description": "Query similar products based on ASIN (Note: this does NOT query only this ASIN). Example: B0CVM8TXHP",
+        "type": "string",
+        "default": ""
+      },
+      "node_id": {
+        "description": "Query based on category (not limited to subcategories). Example: 3743561",
+        "type": "string",
+        "default": ""
+      },
+      "brand": {
+        "description": "Search hot-selling products by brand. Example: Anker",
+        "type": "string",
+        "default": ""
+      },
+      "seller_name": {
+        "description": "Search hot-selling products by seller name. Example: AnkerDirect",
+        "type": "string",
+        "default": ""
+      },
+      "seller_id": {
+        "description": "Search hot-selling products by seller SellerId. Example: A294P4X9EWVXLJ",
+        "type": "string",
+        "default": ""
+      },
+      "keyword": {
+        "description": "Search hot-selling products by ABA keywords (ABA keywords only for now). Example: Power Bank",
+        "type": "string",
+        "default": ""
+      },
+      "attribute_name": {
+        "description": "Search products containing specified terms in product title or attributes. Example:10000mAh",
+        "type": "string",
+        "default": ""
+      },
+      "peak_selling_season": {
+        "description": "Filter seasonal products, multiple months separated by comma. Example:2,3,4",
+        "type": "string",
+        "default": ""
+      },
+      "shipping_type": {
+        "description": "Filter products by fulfillment method. Example:FBA",
+        "type": "string",
+        "default": ""
+      },
+      "price_range_min": {
+        "description": "Minimum selling price filter (val >= set value). Example:20.00",
+        "type": "number",
+        "default": 0
+      },
+      "price_range_max": {
+        "description": "Maximum selling price filter (val <= set value). Example:50.00",
+        "type": "number",
+        "default": 0
+      },
+      "month_sale_volume_range_min": {
+        "description": "Minimum monthly sales volume filter (val >= set value). Example:500",
+        "type": "integer",
+        "default": 0
+      },
+      "month_sale_volume_range_max": {
+        "description": "Maximum monthly sales volume filter (val <= set value). Example:1000",
+        "type": "integer",
+        "default": 0
+      },
+      "online_date_range_min": {
+        "description": "Lower bound of product launch date. Date format yyyy-MM-dd. Example:2025-01-01",
+        "type": "string",
+        "default": ""
+      },
+      "online_date_range_max": {
+        "description": "Upper bound of product launch date. Date format yyyy-MM-dd. Example:2026-01-01",
+        "type": "string",
+        "default": ""
+      },
+      "star_range_min": {
+        "description": "Minimum star rating filter. Example:4.0",
+        "type": "number",
+        "default": 0
+      },
+      "star_range_max": {
+        "description": "Maximum star rating filter. Example:4.8",
+        "type": "number",
+        "default": 0
+      },
+      "comment_count_range_min": {
+        "description": "Minimum review count filter. Example:50",
+        "type": "integer",
+        "default": 0
+      },
+      "comment_count_range_max": {
+        "description": "Maximum review count filter. Example:500",
+        "type": "integer",
+        "default": 0
+      },
+      "sub_category_rank_range_min": {
+        "description": "Minimum subcategory rank filter (actual rank). Example:1",
+        "type": "integer",
+        "default": 0
+      },
+      "sub_category_rank_range_max": {
+        "description": "Maximum subcategory rank filter (actual rank). Example:100",
+        "type": "integer",
+        "default": 0
+      },
+      "variation_count_range_min": {
+        "description": "Minimum variant count filter. Example:1",
+        "type": "integer",
+        "default": 0
+      },
+      "variation_count_range_max": {
+        "description": "Maximum variant count filter. Example:10",
+        "type": "integer",
+        "default": 0
+      },
+      "category_rank_range_min": {
+        "description": "Minimum main category rank filter (actual rank). Example:1",
+        "type": "integer",
+        "default": 0
+      },
+      "category_rank_range_max": {
+        "description": "Maximum main category rank filter (actual rank). Example:100",
+        "type": "integer",
+        "default": 0
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Query monthly historical snapshots of Amazon products (supports up to nearly 2 years retrospective view starting from January 2024). Supports all filter conditions of product_search, locked to the specified historical month. Returns 26-field product objects with 20 items per page."
+},
+{
+  "id": "mcp:sorftime__product_search_from_name",
+  "title": "Sorftime 跨境电商数据 · 按名称寻找亚马逊商品",
+  "text": "输入商品名称，每次获取最多 20 个相关商品。\n工具名称：product_search_from_name\n必填参数：name\n可选参数：amz_site、page、query_type",
+  "inputSchema": {
+    "properties": {
+      "name": {
+        "description": "The product name to search for.",
+        "type": "string"
+      },
+      "query_type": {
+        "description": "Query type, default value 1. 1=Search products by name; 2=Search products by inclusive keywords (all keywords must match); 3=Search products by brand; 4=Search products by seller",
+        "type": "integer",
+        "default": 1
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. ",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Search Amazon products by name. A maximum of 20 products are returned per call."
+},
+{
+  "id": "mcp:sorftime__product_sp_ad_structure",
+  "title": "Sorftime 跨境电商数据 · 研究竞品 SP 广告结构",
+  "text": "输入 ASIN，查看观察到的竞品及其变体的广告活动、广告组和关键词结构；美国站覆盖近一年，其他支持站点覆盖近 30 天。\n工具名称：product_sp_ad_structure\n必填参数：asin\n可选参数：site",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "The product ASIN to query. Its other child variants are queried at the same time.",
+        "type": "string"
+      },
+      "site": {
+        "description": "Amazon marketplace site. Keyword-capable sites only. Data window: US = latest 1 year; other sites = latest 30 days.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the SP (Sponsored Products) ad structure of a competitor's Amazon product by ASIN, so you can reconstruct how they organize their ads. Returns campaigns, ad groups and the keywords in each ad group run by the ASIN, and queries the ad structures of the product's other child variants at the same time; each ad group carries the first and last time it was recorded. The data window is the latest 1 year on the US site and the latest 30 days on all other supported sites. If no data is found, returns \"No SP ad structure data was found for this product (or its child variants) in the last year on the US site or the last 30 days on other sites."
+},
+{
+  "id": "mcp:sorftime__product_traffic_terms",
+  "title": "Sorftime 跨境电商数据 · 搜索前三页的商品流量词与曝光位置",
+  "text": "指定商品，查看近期让它出现在搜索结果前 3 页的词。\n工具名称：product_traffic_terms\n必填参数：asin\n可选参数：amz_site、page",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "Product ASIN.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. ",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Reverse lookup keywords for a specified Amazon ASIN that appear within the first 3 pages of search results. Returns each keyword's organic traffic share, ad traffic share, exposure traffic share and latest exposure position contributed to this ASIN.",
+  "outputType": "搜索前三页的商品流量词与曝光位置",
+  "granularity": "指定站点的 ASIN 在搜索结果前三页出现的词",
+  "limitations": [
+    "覆盖范围限搜索前三页，未提供可指定的滚动 30 天窗口。"
+  ]
+},
+{
+  "id": "mcp:sorftime__product_trend",
+  "title": "Sorftime 跨境电商数据 · 跟踪亚马逊商品趋势",
+  "text": "指定商品，查看月销量、销售额、价格和类目排名等历史变化。\n工具名称：product_trend\n必填参数：asin\n可选参数：amz_site、period、query_end、query_start、type",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "Product ASIN. Example: B0CVM8TXHP",
+        "type": "string"
+      },
+      "type": {
+        "description": "Trend dimension, default 1. Enum: 1=SalesVolume: Monthly sales volume trend (when period=Daily: trailing-30-day sales volume trend); 2=SalesAmount: Monthly sales amount trend (when period=Daily: trailing-30-day sales amount trend); 3=Price: Price Trend; 4=ListPrice: Original list price trend; 5=Rank: Main category monthly rank trend; 6=BsrRank: Subcategory BSR daily rank trend; 7=ReviewCount: Review count trend; 8=DailySalesVolume: Daily sales volume of the ASIN on the corresponding date; 9=DailySalesAmount: Daily sales amount of the ASIN on the corresponding date. default：1 ",
+        "type": "string",
+        "enum": [
+          "BsrRank",
+          "DailySalesAmount",
+          "DailySalesVolume",
+          "ListPrice",
+          "Price",
+          "Rank",
+          "ReviewCount",
+          "SalesAmount",
+          "SalesVolume"
+        ],
+        "default": "SalesVolume"
+      },
+      "period": {
+        "description": "Trend granularity, default 1. Enum: 1=Monthly: aggregate by calendar month, one point per month; 2=Daily: one point per day. default: 1",
+        "type": "string",
+        "enum": [
+          "Daily",
+          "Monthly"
+        ],
+        "default": "Monthly"
+      },
+      "query_start": {
+        "description": "Query start date, inclusive, format yyyy-MM-dd. The earliest supported date is 24 months before the current date. For period=1, the calendar month containing this date is included. When omitted, defaults to the latest 24 months for period=1 and the latest 180 days for period=2. Example: 2025-12-01",
+        "type": "string",
+        "default": ""
+      },
+      "query_end": {
+        "description": "Query end date, inclusive, format yyyy-MM-dd. When omitted, the latest available data date is used. Must be later than or equal to query_start. Example: 2026-12-01",
+        "type": "string",
+        "default": ""
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query Amazon product (ASIN) historical trend data. Select the trend dimension via `type`: sales volume, sales revenue, price, original price, main category rank, subcategory BSR rank, review count, star rating, ASIN-level monthly sales volume. Return a flat key-value array for the AI agent to analyze product sales curves, price fluctuations, rank changes and review accumulation trends."
+},
+{
+  "id": "mcp:sorftime__product_variations",
+  "title": "Sorftime 跨境电商数据 · 查看亚马逊商品变体",
+  "text": "指定商品，查看子 ASIN 的详细信息。\n工具名称：product_variations\n必填参数：asin\n可选参数：amz_site、page",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "Product ASIN, single-ASIN query only.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      },
+      "amz_site": {
+        "description": "Amazon marketplace site. ",
+        "type": "string",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "SA",
+          "US",
+          "Unknow"
+        ],
+        "default": "Unknow"
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the variation (child ASIN) details of a product on the Amazon platform."
+},
+{
+  "id": "mcp:sorftime__quora_answer_request",
+  "title": "Sorftime 跨境电商数据 · 查看 Quora 问题回答",
+  "text": "按点赞数从高到低，分页查看指定问题的回答，每次最多返回 20 条。\n工具名称：quora_answer_request\n必填参数：quora_id\n可选参数：page",
+  "inputSchema": {
+    "properties": {
+      "quora_id": {
+        "description": "Question ID (pure numbers, no prefix).",
+        "type": "string"
+      },
+      "page": {
+        "description": "Pagination query for the answer list, defaults to page 1 (page numbers start from 1, not 0), returns 20 answers per page, sorted by like count in descending order.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "quora_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the answer list under a specified Quora question, returned in descending order by like count with pagination, each call returns 20 items."
+},
+{
+  "id": "mcp:sorftime__quora_question_request",
+  "title": "Sorftime 跨境电商数据 · 查看 Quora 问题内容",
+  "text": "获取指定 Quora 问题的完整内容。\n工具名称：quora_question_request\n必填参数：quora_id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "quora_id": {
+        "description": "Question ID (pure numbers, no prefix).",
+        "type": "string"
+      }
+    },
+    "required": [
+      "quora_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the complete content of a specified Quora question."
+},
+{
+  "id": "mcp:sorftime__quora_question_search",
+  "title": "Sorftime 跨境电商数据 · 搜索 Quora 相关问题",
+  "text": "输入商品或关键词，查找相关用户问题；默认搜索近一年内容，每次最多返回 20 条。\n工具名称：quora_question_search\n必填参数：search_name\n可选参数：main_sentiment、page、post_type",
+  "inputSchema": {
+    "properties": {
+      "search_name": {
+        "description": "Search keyword, supports both Chinese and English. Can be a brand name (e.g., Whirlpool), a category term (e.g., \"Ice Maker\"), or a problem description (e.g., \"What to do if the ice maker leaks\").",
+        "type": "string"
+      },
+      "post_type": {
+        "description": "Problem type filter, multiple values separated by English commas. Optional values: 1=Help Request, 2=Purchase Consultation, 3=Complaint, 4=Experience Sharing, 5=Discussion, 6=Innovation, 7=Other.",
+        "type": "string",
+        "default": ""
+      },
+      "main_sentiment": {
+        "description": "Main post sentiment filter. Optional values: 1=Positive, 2=Neutral, 3=Negative.",
+        "type": "integer",
+        "default": 0
+      },
+      "page": {
+        "description": "Pagination query, defaults to page 1 (page numbers start from 1, not 0), returns 20 items per page.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "search_name"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Search Quora for questions related to a specified product or keyword, to understand users' real questions, purchase concerns, and usage complaints. By default, only questions published within the past year are searched, each call returns 20 items."
+},
+{
+  "id": "mcp:sorftime__reddit_comment_request",
+  "title": "Sorftime 跨境电商数据 · 查看 Reddit 帖子评论",
+  "text": "提供带 t3_ 前缀的帖子编号，分页获取评论，每页 20 条。\n工具名称：reddit_comment_request\n必填参数：reddit_id\n可选参数：page",
+  "inputSchema": {
+    "properties": {
+      "reddit_id": {
+        "description": "The ID of the Reddit post, which must be prefixed with t3_. This value can be retrieved from the social_media_search endpoint.",
+        "type": "string"
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "reddit_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query Best Seller products under a Reddit category market, which can be used for category data analysis."
+},
+{
+  "id": "mcp:sorftime__reddit_post_request",
+  "title": "Sorftime 跨境电商数据 · 查看 Reddit 帖子全文",
+  "text": "指定帖子，查看标题、正文及附带图片或视频。\n工具名称：reddit_post_request\n必填参数：reddit_id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "reddit_id": {
+        "description": "The ID of the Reddit post, which must be prefixed with t3_. This value can be retrieved from the social_media_search endpoint.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "reddit_id"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Query the complete main post content of a specified Reddit post, including the title, full text of the post body, and attached multimedia (images, videos, etc.)."
+},
+{
+  "id": "mcp:sorftime__reddit_post_search",
+  "title": "Sorftime 跨境电商数据 · 寻找 Reddit 用户讨论",
+  "text": "输入商品或关键词，查找相关帖子，了解评价、问题与使用讨论。\n工具名称：reddit_post_search\n必填参数：search_name\n可选参数：main_sentiment、page、post_type",
+  "inputSchema": {
+    "properties": {
+      "search_name": {
+        "description": "Search keyword, supports both Chinese and English. Can be a brand name (e.g., Whirlpool), a category term (e.g., \"Ice Maker\"), or a problem description (e.g., \"What to do if the ice maker leaks\").",
+        "type": "string"
+      },
+      "post_type": {
+        "description": "Filter by post type, multiple values separated by commas. Allowed: 1=Question/Help, 2=Purchase Advice, 3=Complaint, 4=Experience Sharing, 5=Discussion, 6=Innovation, 7=Other.",
+        "type": "string",
+        "default": ""
+      },
+      "main_sentiment": {
+        "description": "Filter by main post sentiment. Allowed: 1=Positive, 2=Neutral, 3=Negative.",
+        "type": "integer",
+        "default": 0
+      },
+      "page": {
+        "description": "The page index of the query result. Defaults to page 1. Each page returns 20 records.",
+        "type": "integer",
+        "default": 1
+      }
+    },
+    "required": [
+      "search_name"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Search social media posts related to a specified product or keyword to learn what users really say — complaints, reviews, and usage discussions; returns up to 20 posts per call."
+}
+]

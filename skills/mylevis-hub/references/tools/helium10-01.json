@@ -1,0 +1,2262 @@
+[
+{
+  "id": "mcp:helium10__analyze_keywords",
+  "title": "Helium 10 · 批量分析关键词",
+  "text": "输入 1—200 个关键词，比较搜索量、点击成本和 ABA 点击、转化指标。\n工具名称：analyze_keywords\n必填参数：keywords、marketplace\n可选参数：context、session_id",
+  "inputSchema": {
+    "properties": {
+      "keywords": {
+        "description": "Explicit list of candidate phrases. Max 200 per call — split larger lists.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 200,
+        "minItems": 1,
+        "title": "Keywords",
+        "type": "array"
+      },
+      "marketplace": {
+        "description": "Marketplace code: US, UK, DE, JP, etc.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "keywords",
+      "marketplace"
+    ],
+    "title": "magnet_analyze_keywordsArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Keyword Research (formerly Magnet). Batch enrichment for an explicit list of 1–200 keywords: one row per keyword with search volume, CPC, ABA top-3 click/conversion share, and H10 metrics (CPR, IQ score, title density, competing products). Use when the user already has a candidate-keyword set to score, rank, structure into ad groups, or cross-compare. Not for: deriving new terms from one seed (use get_keywords_by_keyword); reverse search on an ASIN (use get_keywords_by_asin). Note: output order does NOT match input order — match results by the phrase field."
+},
+{
+  "id": "mcp:helium10__analyze_product_images",
+  "title": "Helium 10 · 从图片提取商品信息",
+  "text": "提供 1—5 张商品图，提取名称、品牌、特点与目标受众等信息。\n工具名称：analyze_product_images\n必填参数：marketplace\n可选参数：context、image_refs、image_urls、session_id",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "REQUIRED. Marketplace short code (case-sensitive). Confirm the marketplace with the user once, before the first Listing Builder call of the session; every later Listing Builder tool reuses that same value — do NOT ask the user for it again once it is set. The output language for generated attributes is derived server-side from this value (e.g. 'JP' → Japanese). Supported values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, BE, BR.",
+        "enum": [
+          "AU",
+          "BE",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "image_urls": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Mixable with image_refs; combined at most 5. Each element MUST match EXACTLY ONE of: (a) HTTPS URL ending in .jpg/.jpeg/.png whose host resolves to a public IP (http and internal / private / link-local hosts are rejected as SSRF); (b) data URL 'data:image/<jpg|jpeg|png>;base64,<BASE64>' with a valid JPEG (FF D8 FF) or PNG (89 50 4E 47 0D 0A 1A 0A) magic header. Bare base64 (no 'data:' prefix), .webp, .gif are REJECTED. Catalog images from `retrieve_listing_by_asin` arrive here via `images[].url`. Do NOT base64 a local file into a data URL — it wastes conversation tokens and may be rejected; use request_image_upload_url + image_refs instead.",
+        "title": "Image Urls"
+      },
+      "image_refs": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Mixable with image_urls; combined at most 5. Each element is an opaque upload reference returned by request_image_upload_url AFTER the file was uploaded (channel 1 curl PUT, or channel 2 browser upload page). This is the REQUIRED path for local files.",
+        "title": "Image Refs"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "marketplace"
+    ],
+    "title": "analyze_product_imagesArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Listing Builder — extracts structured product attributes (product_name, brand_name, category, description, key_features, brand_voice, target_audience) from 1-5 product images. Live multimodal call, non-idempotent: re-running the same images may vary the attributes. Two input channels, mixable up to 5 combined — `image_urls` for catalog or public URLs, `image_refs` for LOCAL files, which come from request_image_upload_url rather than base64-ing a file into a data URL. Use to turn product photos into a structured product profile: copywriting attributes, brand voice, and target audience. Not for: pure OCR / screenshot text extraction (use a generic vision tool — this one is purpose-built for ecommerce attribute extraction).\n"
+},
+{
+  "id": "mcp:helium10__analyze_walmart_keywords",
+  "title": "Helium 10 · 分析沃尔玛关键词",
+  "text": "批量查看沃尔玛关键词的搜索和竞争指标。\n工具名称：analyze_walmart_keywords\n必填参数：keywords\n可选参数：context、session_id",
+  "inputSchema": {
+    "properties": {
+      "keywords": {
+        "description": "Explicit list of candidate phrases. Max 200 per call — split larger lists.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 200,
+        "minItems": 1,
+        "title": "Keywords",
+        "type": "array"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "keywords"
+    ],
+    "title": "analyze_walmart_keywordsArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Keyword Research for Walmart (Walmart Magnet). Batch enrichment for an explicit list of 1-200 Walmart keywords: returns one result per keyword you pass, each with its Walmart search trend score (0-100 demand index, not a search count), competing products, sponsored product count, and the phrase's Amazon US search volume for cross-platform comparison. Use for: scoring or ranking a Walmart candidate-keyword set the user already has, sizing demand before a Walmart listing or ad build, and checking whether a phrase is bigger on Walmart or on Amazon. Not for: Amazon keywords - use analyze_keywords instead. Deriving new phrases from one seed - use get_walmart_keywords_by_keyword."
+},
+{
+  "id": "mcp:helium10__check_asin_keyword_index",
+  "title": "Helium 10 · 检查商品关键词收录",
+  "text": "指定商品和关键词，检查搜索收录情况。\n工具名称：check_asin_keyword_index\n必填参数：asin、keywords、marketplace\n可选参数：context、seller_id、session_id",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "Amazon marketplace code. Must be a supported uppercase enum value per platform MCP spec (e.g. US). Lowercase or mixed case is rejected.",
+        "oneOf": [
+          {
+            "const": "US",
+            "description": "US marketplace (NA, www.amazon.com, USD)",
+            "title": "US"
+          },
+          {
+            "const": "CA",
+            "description": "CA marketplace (NA, www.amazon.ca, CAD)",
+            "title": "CA"
+          },
+          {
+            "const": "MX",
+            "description": "MX marketplace (NA, www.amazon.com.mx, MXN)",
+            "title": "MX"
+          },
+          {
+            "const": "BR",
+            "description": "BR marketplace (NA, www.amazon.com.br, BRL)",
+            "title": "BR"
+          },
+          {
+            "const": "DE",
+            "description": "DE marketplace (EU, www.amazon.de, EUR)",
+            "title": "DE"
+          },
+          {
+            "const": "ES",
+            "description": "ES marketplace (EU, www.amazon.es, EUR)",
+            "title": "ES"
+          },
+          {
+            "const": "FR",
+            "description": "FR marketplace (EU, www.amazon.fr, EUR)",
+            "title": "FR"
+          },
+          {
+            "const": "IT",
+            "description": "IT marketplace (EU, www.amazon.it, EUR)",
+            "title": "IT"
+          },
+          {
+            "const": "UK",
+            "description": "UK marketplace (EU, www.amazon.co.uk, GBP)",
+            "title": "UK"
+          },
+          {
+            "const": "NL",
+            "description": "NL marketplace (EU, www.amazon.nl, EUR)",
+            "title": "NL"
+          },
+          {
+            "const": "TR",
+            "description": "TR marketplace (EU, www.amazon.com.tr, TRY)",
+            "title": "TR"
+          },
+          {
+            "const": "IN",
+            "description": "IN marketplace (EU, www.amazon.in, INR)",
+            "title": "IN"
+          },
+          {
+            "const": "AE",
+            "description": "AE marketplace (EU, www.amazon.ae, AED)",
+            "title": "AE"
+          },
+          {
+            "const": "EG",
+            "description": "EG marketplace (EU, www.amazon.eg, EGP)",
+            "title": "EG"
+          },
+          {
+            "const": "SA",
+            "description": "SA marketplace (EU, www.amazon.sa, SAR)",
+            "title": "SA"
+          },
+          {
+            "const": "SE",
+            "description": "SE marketplace (EU, www.amazon.se, SEK)",
+            "title": "SE"
+          },
+          {
+            "const": "PL",
+            "description": "PL marketplace (EU, www.amazon.pl, PLN)",
+            "title": "PL"
+          },
+          {
+            "const": "JP",
+            "description": "JP marketplace (FE, www.amazon.co.jp, JPY)",
+            "title": "JP"
+          },
+          {
+            "const": "AU",
+            "description": "AU marketplace (FE, www.amazon.com.au, AUD)",
+            "title": "AU"
+          },
+          {
+            "const": "SG",
+            "description": "SG marketplace (FE, www.amazon.sg, SGD)",
+            "title": "SG"
+          },
+          {
+            "const": "CN",
+            "description": "CN marketplace (CN, www.amazon.cn, CNY)",
+            "title": "CN"
+          },
+          {
+            "const": "BE",
+            "description": "BE marketplace (EU, www.amazon.com.be, EUR)",
+            "title": "BE"
+          },
+          {
+            "const": "ZA",
+            "description": "ZA marketplace (EU, www.amazon.co.za, ZAR)",
+            "title": "ZA"
+          },
+          {
+            "const": "IE",
+            "description": "IE marketplace (EU, www.amazon.ie, EUR)",
+            "title": "IE"
+          }
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "asin": {
+        "description": "ASIN to check. Exactly 10 alphanumeric characters; uppercase and lowercase accepted. Server normalizes to uppercase for processing and echo.",
+        "maxLength": 10,
+        "minLength": 10,
+        "pattern": "^[A-Za-z0-9]{10}$",
+        "title": "Asin",
+        "type": "string"
+      },
+      "keywords": {
+        "description": "Keywords to check for this ASIN. Prefer unique values. Duplicates are accepted and deduplicated server-side. One batch per call; Agent splits larger sets. Max 50.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 50,
+        "minItems": 1,
+        "title": "Keywords",
+        "type": "array"
+      },
+      "seller_id": {
+        "default": null,
+        "description": "Optional Seller ID. When provided, Storefront Index is included. Length must be 10-21 characters.",
+        "maxLength": 21,
+        "minLength": 10,
+        "title": "Seller Id",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "asin",
+      "keywords",
+      "marketplace"
+    ],
+    "title": "check_asin_keyword_indexArguments",
+    "type": "object"
+  },
+  "toolDescription": "Checks whether one Amazon ASIN is indexed for one or more keywords on a marketplace using Helium 10 Index Checker paths. Returns Traditional Index, Field-ASIN Index, Storefront Index when Seller ID is provided, and Cumulative as true or false on Completed rows (true if any applicable check is positive, else false if any applicable check is negative). If all applicable checks are null, treat the keyword as Check Failed and summarize it in additionalMessage instead of returning a result row. Without Seller ID, checks Traditional and Field-ASIN; with Seller ID, includes Storefront. Call for indexed / not indexed / keyword index / Index Checker questions—even without saying \"index checker.\" Use for tracked Keyword Tracker ASINs (one call per ASIN) or ad-hoc ASIN + keywords + marketplace. Ask once if marketplace, ASIN, or keywords are missing; ask Seller ID only for Storefront. One ASIN per call; batch larger sets. Prefer unique keywords; duplicates are deduplicated and counted in the summary. Completed keywords return as rows; failures are summarized by count in additionalMessage."
+},
+{
+  "id": "mcp:helium10__compare_asin_keywords",
+  "title": "Helium 10 · 比较亚马逊竞品关键词",
+  "text": "指定主 ASIN 与 1—10 个竞品，比较自然搜索关键词。\n工具名称：compare_asin_keywords\n必填参数：competitor_asins、main_asin、marketplace\n可选参数：context、cursor、exclude_variations、export_format、limit、response_format、session_id",
+  "inputSchema": {
+    "properties": {
+      "main_asin": {
+        "description": "Primary ASIN under analysis (the user's product), 10-char alphanumeric (e.g. B09F9C3KFS).",
+        "title": "Main Asin",
+        "type": "string"
+      },
+      "competitor_asins": {
+        "description": "1 to 10 competitor ASINs (must NOT include main_asin). Each ASIN is 10-char alphanumeric.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "minItems": 1,
+        "title": "Competitor Asins",
+        "type": "array"
+      },
+      "marketplace": {
+        "description": "Marketplace code: US, UK, DE, JP, etc. Must be in the Cerebro allowlist.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "exclude_variations": {
+        "default": false,
+        "description": "Optional. Default false: the search covers each ASIN's parent and all child variations (main and every competitor). Pass true to cover only the exact ASINs given.",
+        "title": "Exclude Variations",
+        "type": "boolean"
+      },
+      "limit": {
+        "default": 150,
+        "description": "Number of rows to return, 1-10000 (default 150); out-of-range values are rejected. Up to 1000 rows come back inline; ask for more and the window is delivered as a file instead (data.export.download_url), so size `limit` to what is actually wanted. A page can still come back shorter than `limit` when the rows are unusually large (the ~1MB inline budget); pagination.truncated says so and `cursor` continues from there. When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with a small limit to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "maximum": 10000,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "title": "Cursor"
+      },
+      "response_format": {
+        "default": "auto",
+        "description": "How results are delivered. 'auto' (default): rows are returned inline when they fit the response budget; only when they exceed it are they exported to a file and data.export.download_url returned instead — so simply request the amount of data you need via `limit`. Some tools cap their result set below that budget, so 'auto' never exports there and behaves exactly like 'inline'; each such tool says so in its own description and in its `limit` description — trust that over this generic text. 'inline': always inline, oversized pages are truncated and continue via cursor. 'download': always a downloadable file, even for small results; the file contains exactly the window selected by `limit`/`cursor`, so size `limit` to what is wanted (the tool's max for the whole dataset). Use 'download' when the user wants a file or when you need many rows for analysis (fetch the link in your execution environment instead of paging through the conversation).",
+        "enum": [
+          "auto",
+          "download",
+          "inline"
+        ],
+        "title": "Response Format",
+        "type": "string"
+      },
+      "export_format": {
+        "default": "json",
+        "description": "File format when results are delivered as a download (ignored for inline delivery). 'json' (default): gzip-compressed JSON, best for programmatic analysis. 'csv': UTF-8 CSV that opens directly in Excel/Sheets - prefer it when the user wants a spreadsheet/report file. Columns are the union of row fields; nested values stay JSON-encoded.",
+        "enum": [
+          "csv",
+          "json"
+        ],
+        "title": "Export Format",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "competitor_asins",
+      "main_asin",
+      "marketplace"
+    ],
+    "title": "compare_asin_keywordsArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Keyword Research (Cerebro). Multi-ASIN keyword comparison for one main ASIN vs 1–10 competitors: returns the compare scope (union of organic phrases from the main ASIN and each competitor — not intersection only) with each phrase's CPS, search volume, main organic rank, competitor coverage, and competitive average rank; the scope includes main-only keywords (cps = 0), gap/opportunity keywords, and shared competitive keywords.\n\nWhen to use: call when the user's question — across multiple ASINs — involves keyword competition, shared keywords, competitor organic ranking, competitive pressure, CPS, or gap/opportunity keywords, even if they never say \"CPS\". Complement with get_keywords_by_asin as needed for richer per-ASIN metrics.\n\nNot for: single-ASIN questions with no compare intent.\n\nEdge case: the main ASIN may return no Cerebro rows — still call; results are then driven by the competitor side (rows where the main ASIN does not rank organically omit main_organic_rank).\n\n`limit` accepts 1-10000 rows per call (default 150); up to 1000 rows per page are returned inline and a larger ask is delivered as a downloadable file instead (data.export.download_url) — set response_format='download' when the user explicitly wants a file. If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing the query over paginating through everything — this tool can page to at most 100,000 rows for one query, past which the result is truncated (truncation_reason='traversal_bound') and only a narrower query reaches the rest. Cursors expire 30 minutes after being issued and are bound to the query that issued them."
+},
+{
+  "id": "mcp:helium10__compare_item_keywords",
+  "title": "Helium 10 · 比较 Walmart 竞品关键词",
+  "text": "指定主商品与 1—10 个竞品，比较搜索关键词覆盖。\n工具名称：compare_item_keywords\n必填参数：competitor_item_ids、main_item_id\n可选参数：context、cursor、exclude_variations、export_format、limit、response_format、session_id",
+  "inputSchema": {
+    "properties": {
+      "main_item_id": {
+        "description": "Primary Walmart item under analysis (the user's product), all digits (e.g. 10450114). It is the numeric segment at the end of a walmart.com product URL. Amazon ASINs are not accepted here - use compare_asin_keywords for Amazon.",
+        "title": "Main Item Id",
+        "type": "string"
+      },
+      "competitor_item_ids": {
+        "description": "1 to 10 competitor Walmart item IDs (must NOT include main_item_id). Each is all digits. De-duplicated server-side; the resulting count is total_competitors, the CPS coverage denominator.",
+        "items": {
+          "type": "string"
+        },
+        "title": "Competitor Item Ids",
+        "type": "array"
+      },
+      "exclude_variations": {
+        "default": false,
+        "description": "Optional. Default false: the search aggregates each item and all its variants (main and every competitor). Pass true to cover only the exact item IDs given.",
+        "title": "Exclude Variations",
+        "type": "boolean"
+      },
+      "limit": {
+        "default": 150,
+        "description": "Number of rows to return, 1-10000 (default 150); out-of-range values are rejected. Up to 1000 rows come back inline; ask for more and the window is delivered as a file instead (data.export.download_url), so size `limit` to what is actually wanted. A page can still come back shorter than `limit` when the rows are unusually large (the ~1MB inline budget); pagination.truncated says so and `cursor` continues from there. When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with a small limit to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "maximum": 10000,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "title": "Cursor"
+      },
+      "response_format": {
+        "default": "auto",
+        "description": "How results are delivered. 'auto' (default): rows are returned inline when they fit the response budget, otherwise they are exported to a file and data.export.download_url is returned instead — so simply request the amount of data you need via `limit`. 'inline': always inline, oversized pages are truncated and continue via cursor. 'download': always a downloadable file, even for small results; the file contains exactly the window selected by `limit`/`cursor`, so size `limit` to what is wanted (the tool's max for the whole dataset). Use 'download' when the user wants a file or when you need many rows for analysis (fetch the link in your execution environment instead of paging through the conversation).",
+        "enum": [
+          "auto",
+          "download",
+          "inline"
+        ],
+        "title": "Response Format",
+        "type": "string"
+      },
+      "export_format": {
+        "default": "json",
+        "description": "File format when results are delivered as a download (ignored for inline delivery). 'json' (default): gzip-compressed JSON, best for programmatic analysis. 'csv': UTF-8 CSV that opens directly in Excel/Sheets - prefer it when the user wants a spreadsheet/report file. Columns are the union of row fields; nested values stay JSON-encoded.",
+        "enum": [
+          "csv",
+          "json"
+        ],
+        "title": "Export Format",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "competitor_item_ids",
+      "main_item_id"
+    ],
+    "title": "compare_item_keywordsArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Keyword Research for Walmart (Walmart Cerebro). Multi-item keyword comparison for one main Walmart item vs 1-10 competitors: returns the compare scope (union of the phrases the main item and each competitor rank on, not intersection only) with each phrase's CPS, Walmart search trend score, the main item's organic rank, competitor coverage, and competitive average rank. The scope includes main-only keywords (cps = 0), gap keywords the competitors rank on but the main item does not, and shared competitive keywords. Use for: keyword competition, shared keywords, competitor organic ranking, competitive pressure, CPS, or gap/opportunity keywords across several Walmart items - even if the user never says \"CPS\". If which item is the main one is unclear, ask once before calling. Single-item questions with no compare intent - use get_keywords_by_item_id. Not for: Amazon products - use compare_asin_keywords instead. Edge case: the main item may return no rows of its own - still call; results are then driven by the competitor side, and rows where the main item does not rank organically omit main_organic_rank. `limit` accepts 1-10000 rows per call (default 150); up to 1000 rows per page are returned inline and a larger ask is delivered as a downloadable file instead (data.export.download_url) — set response_format='download' when the user explicitly wants a file. If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing the query over paginating through everything — this tool can page to at most 100,000 rows for one query, past which the result is truncated (truncation_reason='traversal_bound') and only a narrower query reaches the rest. Cursors expire 30 minutes after being issued and are bound to the query that issued them."
+},
+{
+  "id": "mcp:helium10__compare_listings",
+  "title": "Helium 10 · 比较商品页面指标",
+  "text": "指定对比中的商品，查看主商品与竞品的页面关键指标。\n工具名称：compare_listings\n必填参数：competitor_asins\n可选参数：asin、context、main_asin、marketplace、session_id",
+  "inputSchema": {
+    "properties": {
+      "competitor_asins": {
+        "description": "Up to 10 competitor ASINs (each 10 characters). Required: ``compare_listings`` only returns rows in multi-ASIN mode. Empty / blank entries are dropped before the upstream call.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "minItems": 1,
+        "title": "Competitor Asins",
+        "type": "array"
+      },
+      "main_asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Main Amazon ASIN (10 characters). Always emitted as the first row of ``asins`` with ``is_main: true``. Required — the parameter is named ``main_asin`` (not ``asin``); you may also pass it via the ``asin`` alias.",
+        "title": "Main Asin"
+      },
+      "asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Alias for ``main_asin`` (accepted because callers often send ``asin``). Prefer ``main_asin``; when both are supplied ``main_asin`` wins. Leave unset if you already pass ``main_asin``.",
+        "title": "Asin"
+      },
+      "marketplace": {
+        "default": "US",
+        "description": "Optional marketplace short code where the ASINs are listed. Supported: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AE, BR, AU. Defaults to US when omitted. Case-insensitive; whitespace is trimmed.",
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "competitor_asins"
+    ],
+    "title": "compare_listingsArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Listing Comparison. Returns the field set from Compare Key Metrics for every ASIN in the session — the main ASIN plus all competitor ASINs — as an array of objects under asins, each with its promotion_info. The main ASIN is always first, flagged with is_main: true. Maps to the Compare Key Metrics Across ASINs table in the LA UI. Use to benchmark your listing against multiple competitors at once, see where you're ahead or behind on content and sales, and build a prioritized improvement list. Competitor ASINs that are valid 10-char codes but can't be resolved upstream are not returned as empty rows — they are split out into failed_asins as {asin, error} so the asins rows always carry real data. Not for: a single-ASIN lookup (use get_listing_details); keyword comparison (use get_top_keywords); the LQS checklist (use get_listing_score). Use it to compare Deal / Discount / Coupon / Subscribe & Save across listings as shown on their pages right now. promotion_info: the Deal / Discount / Coupon / Subscribe & Save shown on the live product page when the analysis runs (parsed in real time, not the hourly Black Box crawl, so it can differ from search_products), for every supported marketplace. Amounts are in major currency units (19.99 = $19.99). deal: price, type, base_price (struck-through reference price) with base_price_type (LIST_PRICE, TYPICAL_PRICE or LOWEST_PRICE_30_DAYS), discount percent; base_price and discount are null when the page shows only a deal badge without a reference price (the badge percent is in search_products). discount: price, type (Prime Exclusive Discount = Prime members only; Price Discount = price shown with a struck-through List Price / Typical price, which includes ordinary price drops), base_price, base_price_label, discount_off and discount_off_format, same as the Black Box discount without updated_at. coupon: price after the coupon, type (One-time / Subscribe & Save), base_price with base_price_type (DEAL_PRICE, CAPTURE_PRICE = page price, SUBSCRIBE_AND_SAVE_PRICE), discount_base_price, discount and discount_format; a Percent coupon's price = base_price - discount_base_price x discount / 100 (a Subscribe & Save coupon percent is taken on the one-time price). subscribe_and_save: price, discount_percent. A null member means the page did not show that promotion; a variation parent page with no child selected has no price or promotions."
+},
+{
+  "id": "mcp:helium10__find_keywords_with_multi_source",
+  "title": "Helium 10 · 汇总页面关键词库",
+  "text": "指定主商品或竞品，从公共关键词来源汇总并去重关键词。\n工具名称：find_keywords_with_multi_source\n必填参数：marketplace、sources\n可选参数：asin、competitor_asins、context、filters、session_id",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "REQUIRED. Marketplace short code (case-sensitive). Confirm the marketplace with the user once, before the first Listing Builder call of the session; every later Listing Builder tool reuses that same value — do NOT ask the user for it again once it is set. Supported values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, BE, BR.",
+        "enum": [
+          "AU",
+          "BE",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "sources": {
+        "description": "One or more public keyword sources. Use top_keywords when no source is preferred. Sources provide top terms, ranking gaps, historical terms, or top organic and sponsored terms.",
+        "items": {
+          "enum": [
+            "historical_top_keywords",
+            "opportunity_keywords",
+            "top_keywords",
+            "top_performing_organic_keywords",
+            "top_performing_sponsored_keywords"
+          ],
+          "type": "string"
+        },
+        "minItems": 1,
+        "title": "Sources",
+        "type": "array"
+      },
+      "asin": {
+        "anyOf": [
+          {
+            "pattern": "(?i)^[A-Z0-9]{10}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Main ASIN (10-character alphanumeric Amazon Standard Identification Number). OPTIONAL — provide at least one of asin / competitor_asins.",
+        "title": "Asin"
+      },
+      "competitor_asins": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 9,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Competitor ASINs (up to 9). OPTIONAL — provide at least one of asin / competitor_asins; supplying BOTH is strongly recommended. CPS / competitor-advantage sources and ranking metrics rely on competitor data, so include competitors whenever available.",
+        "title": "Competitor Asins"
+      },
+      "filters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Reserved for future use — accepted but IGNORED in this release.",
+        "title": "Filters"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "marketplace",
+      "sources"
+    ],
+    "title": "find_keywords_with_multi_sourceArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Listing Builder — builds a Keyword Bank: fetches keywords from one or more Helium 10 sources for the main ASIN and/or its competitors and returns a merged, deduplicated, ranked list (up to 300 rows), each row carrying a priority_score. `asin` and `competitor_asins` are each optional but at least one is required; both together give the best coverage. Live multi-source fetch. Use to build the keyword pool for a listing draft — multiple Helium 10 sources merged into one deduplicated list, each phrase scored for allocation priority. Not for: single-source keyword lookups (get_keywords_by_asin / get_keywords_by_keyword / search_amazon_keywords) — this tool is the multi-source aggregator, and only its merged rows carry the tiering fields Listing Builder needs, so single-source output cannot be substituted.\n"
+},
+{
+  "id": "mcp:helium10__get_amazon_influencer_profile",
+  "title": "Helium 10 · 查看亚马逊达人资料",
+  "text": "根据达人标识查询公开主页及内容表现。\n工具名称：get_amazon_influencer_profile\n必填参数：influencer_id\n可选参数：context、marketplace、session_id",
+  "inputSchema": {
+    "properties": {
+      "influencer_id": {
+        "description": "Amazon storefront handle, i.e. the `influencer_id` returned by search_amazon_influencers (the part after https://www.amazon.com/shop/). Exact match, case-insensitive.",
+        "minLength": 1,
+        "title": "Influencer Id",
+        "type": "string"
+      },
+      "marketplace": {
+        "const": "US",
+        "default": "US",
+        "description": "Amazon marketplace. Only US is supported (defaults to US); other values are rejected.",
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "influencer_id"
+    ],
+    "title": "get_amazon_influencer_profileArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Amazon Influencer Finder. Full profile of one creator by storefront handle (influencer_id after amazon.com/shop/), including the browse nodes its content falls under (each with node_id and, when known, node_name). Required: influencer_id. Exact lookup, US only. Unknown handle: use search_amazon_influencers (keywords / influencer_name). Not for: searching many creators (use search_amazon_influencers)."
+},
+{
+  "id": "mcp:helium10__get_asin_bsr_history",
+  "title": "Helium 10 · 查看商品排名历史",
+  "text": "输入 ASIN，查看大类与子类的畅销排名变化。\n工具名称：get_asin_bsr_history\n必填参数：asin、marketplace\n可选参数：context、end_date、session_id、start_date",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "Required. Amazon marketplace code. Allowed values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, AE, BR, SA.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "asin": {
+        "description": "Required. ASIN to query, 10-char alphanumeric (e.g. B01LR5S6HK).",
+        "title": "Asin",
+        "type": "string"
+      },
+      "start_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window start (inclusive), format yyyy-MM-dd (UTC day). A date earlier than the last 3 years is moved up to the earliest available day. If only end_date is given, start_date defaults to 30 days before it. Omit both dates for the default last 30 days.",
+        "title": "Start Date"
+      },
+      "end_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window end (inclusive), format yyyy-MM-dd (UTC day). A date later than today (UTC) is moved back to today. If only start_date is given, end_date defaults to today. Omit both dates for the default last 30 days.",
+        "title": "End Date"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "title": "get_asin_bsr_historyArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 ASIN BSR history. Returns Best Sellers Rank history for one ASIN (asin): main-category constant-rank segments (start / end / bsr) plus per-subcategory daily points (date / bsr) when available. Default last 30 days when both dates omitted. Dates outside the last 3 years or after today (UTC) are adjusted, not rejected; data.date_range is the window queried and data.warnings explains any adjustment. Use when the user explicitly asks for BSR history or rank trend. Not for price (use get_asin_price_history), reviews/rating (use get_asin_reviews_history), keyword ranking (use Keyword Tracker), batch multi-ASIN, or discovery."
+},
+{
+  "id": "mcp:helium10__get_asin_price_history",
+  "title": "Helium 10 · 查看商品价格历史",
+  "text": "输入 ASIN 和日期范围，查看历史价格区间。\n工具名称：get_asin_price_history\n必填参数：asin、marketplace\n可选参数：context、end_date、session_id、start_date",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "Required. Amazon marketplace code. Allowed values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, AE, BR, SA.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "asin": {
+        "description": "Required. ASIN to query, 10-char alphanumeric (e.g. B01LR5S6HK).",
+        "title": "Asin",
+        "type": "string"
+      },
+      "start_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window start (inclusive), format yyyy-MM-dd (UTC day). A date earlier than the last 3 years is moved up to the earliest available day. If only end_date is given, start_date defaults to 30 days before it. Omit both dates for the default last 30 days.",
+        "title": "Start Date"
+      },
+      "end_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window end (inclusive), format yyyy-MM-dd (UTC day). A date later than today (UTC) is moved back to today. If only start_date is given, end_date defaults to today. Omit both dates for the default last 30 days.",
+        "title": "End Date"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "title": "get_asin_price_historyArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 ASIN price history. Returns price segments (start / end / price) for one ASIN (asin); identical values may merge. list_price_segments gives the brand list price (catalog list_price, not the page's strikethrough price) in the same layout. Also returns daily Deal, Discount, Coupon and Subscribe & Save history (deal_segments / discount_segments / coupon_segments / subscribe_and_save_segments, lowest price active per UTC day) for US, CA, DE, FR, UK, JP, AU, IN and NL; null elsewhere. A day counts as a deal day if the deal was seen that day, so a deal_segments entry ending today does not alone mean the deal is still running; search_products promotion_info shows whether it is current. Coupons and Subscribe & Save only cover ASINs seen in tracked keyword search results, and crawls can miss promotions, so no data does not mean no promotion. discount_segments are Prime Exclusive Discount / Price Discount seen on product pages (crawled about once a week per ASIN); Price Discount includes ordinary price drops. A coupon's base_price is the price the coupon applies to, not a list or struck-through price: base_price_type DEAL_PRICE (current deal price), CAPTURE_PRICE (price seen together with the coupon, can differ from the listing price) or SUBSCRIBE_AND_SAVE_PRICE. A Percent coupon's price = base_price - discount_base_price x discount / 100 (a Subscribe & Save coupon percent is taken on the one-time price); an Amount coupon's price = base_price - discount. Default last 30 days when both dates omitted. Dates outside the last 3 years or after today (UTC) are adjusted, not rejected; data.date_range is the window queried and data.warnings explains any adjustment. Use when the user explicitly asks for price history or trend. Not for BSR (use get_asin_bsr_history), reviews/rating (use get_asin_reviews_history), search volume (use get_keywords_search_volume_history), sales history, batch multi-ASIN, or product discovery."
+},
+{
+  "id": "mcp:helium10__get_asin_review_analysis",
+  "title": "Helium 10 · ASIN 正负面评论主题与提及次数",
+  "text": "指定市场和一个 ASIN，查看 Amazon 客户反馈洞察。\n工具名称：get_asin_review_analysis\n必填参数：asin、marketplace\n可选参数：context、session_id",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "Amazon marketplace code. Two-letter UPPERCASE code; supported values: US, UK, FR, IT, DE, ES, JP. Lowercase or unsupported codes are rejected with INVALID_INPUT.INVALID_MARKETPLACE.",
+        "enum": [
+          "DE",
+          "ES",
+          "FR",
+          "IT",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "asin": {
+        "description": "Amazon ASIN to analyze (child, parent, or standalone). Exactly ONE ASIN per call, exactly 10 alphanumeric characters. More than one ASIN is rejected with INVALID_INPUT.INVALID_ASIN_FORMAT — input is never silently truncated.",
+        "maxLength": 10,
+        "minLength": 10,
+        "pattern": "^[A-Za-z0-9]{10}$",
+        "title": "Asin",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "title": "get_asin_review_analysisArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 ASIN Review Insights (HCE Review Insights Phase 1) via Amazon Customer Feedback. Given one marketplace and exactly one Amazon ASIN (child, parent, or standalone), returns positive/negative review topics sorted by mentions and by star-rating impact, plus topic trends (~6 months) for that ASIN. Use for product research, listing optimization, and competitor review-theme comparison. For multi-variation comparison, call get_listing_details then invoke this tool once per selected ASIN. Not for: category-level returns or browse-node analysis (use get_category_review_analysis); more than one ASIN per call (split calls; do not rely on silent truncation). Marketplace must be uppercase (e.g. US). Read-only. A successful call consumes one MCP quota unit even when topic payloads are empty/null after omit-null.",
+  "outputType": "ASIN 正负面评论主题与提及次数",
+  "granularity": "单个市场、单个 ASIN 的评论主题和评分影响",
+  "limitations": [
+    "不能按指定页及星级找逐条原文。主题提及次数不能直接当作独立评论数。"
+  ],
+  "timeScope": "主题趋势约六个月",
+  "emptyResultMeaning": "若仅回显站点与 ASIN，未取得主题证据，无法推断没有差评。",
+  "billingNote": "主题为空仍可能消耗上游额度。Hub 积分另按实时报价与回执核实。"
+},
+{
+  "id": "mcp:helium10__get_asin_reviews_history",
+  "title": "Helium 10 · ASIN 每日评分与评论数量",
+  "text": "输入 ASIN，查看每日评分和评论数量变化。\n工具名称：get_asin_reviews_history\n必填参数：asin、marketplace\n可选参数：context、end_date、session_id、start_date",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "Required. Amazon marketplace code. Allowed values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, AE, BR, SA.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "asin": {
+        "description": "Required. ASIN to query, 10-char alphanumeric (e.g. B01LR5S6HK).",
+        "title": "Asin",
+        "type": "string"
+      },
+      "start_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window start (inclusive), format yyyy-MM-dd (UTC day). A date earlier than the last 3 years is moved up to the earliest available day. If only end_date is given, start_date defaults to 30 days before it. Omit both dates for the default last 30 days.",
+        "title": "Start Date"
+      },
+      "end_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window end (inclusive), format yyyy-MM-dd (UTC day). A date later than today (UTC) is moved back to today. If only start_date is given, end_date defaults to today. Omit both dates for the default last 30 days.",
+        "title": "End Date"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "title": "get_asin_reviews_historyArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 ASIN reviews history. Returns Review Count and Rating for one ASIN (asin) in one call, as daily points (date / review_count / rating). Default last 30 days when both dates omitted. Dates outside the last 3 years or after today (UTC) are adjusted, not rejected; data.date_range is the window queried and data.warnings explains any adjustment. Use when the user explicitly asks for reviews or rating history/trend. Not for price (use get_asin_price_history), BSR (use get_asin_bsr_history), search volume, batch multi-ASIN, or product discovery.",
+  "outputType": "ASIN 每日评分与评论数量",
+  "granularity": "单 ASIN 按日统计",
+  "limitations": [
+    "不提供逐条评论原文或指定星级的第一页样本。"
+  ],
+  "outputFields": [
+    "date",
+    "review_count",
+    "rating"
+  ],
+  "timeScope": "未传两个日期时默认近 30 天。核对 data.date_range 和 data.warnings 中的日期调整。"
+},
+{
+  "id": "mcp:helium10__get_bought_together_history",
+  "title": "Helium 10 · 查看关联购买历史",
+  "text": "输入商品，查看“经常一起购买”位置的历史观察记录。\n工具名称：get_bought_together_history\n必填参数：product_id\n可选参数：context、cursor、end_date、export_format、fields、limit、marketplace、response_format、session_id、start_date",
+  "inputSchema": {
+    "properties": {
+      "product_id": {
+        "description": "Required. Marketplace-specific product ID to query — the ASIN on Amazon, 10-char alphanumeric (e.g. B01LR5S6HK).",
+        "title": "Product Id",
+        "type": "string"
+      },
+      "marketplace": {
+        "default": "US",
+        "description": "Amazon marketplace code, default US. Allowed values: US, CA, MX, BR, DE, ES, FR, IT, UK, NL, TR, IN, AE, EG, SA, SE, PL, JP, AU, SG, CN, BE, ZA, IE.",
+        "enum": [
+          "AE",
+          "AU",
+          "BE",
+          "BR",
+          "CA",
+          "CN",
+          "DE",
+          "EG",
+          "ES",
+          "FR",
+          "IE",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "PL",
+          "SA",
+          "SE",
+          "SG",
+          "TR",
+          "UK",
+          "US",
+          "ZA"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "start_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window start (inclusive), format yyyy-MM-dd (UTC day). A date earlier than the last 3 years is moved up to the earliest available day. If only end_date is given, start_date defaults to 30 days before it. Omit both dates for the default last 30 days.",
+        "title": "Start Date"
+      },
+      "end_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window end (inclusive), format yyyy-MM-dd (UTC day). A date later than today (UTC) is moved back to today. If only start_date is given, end_date defaults to today. Omit both dates for the default last 30 days.",
+        "title": "End Date"
+      },
+      "limit": {
+        "default": 100,
+        "description": "Number of rows to return. Defaults to 100, max 10000; out-of-range values are clamped rather than rejected. Rows are large (~90B per row), so request only what the user needs — up to 500 rows per page come back inline (slightly larger asks are truncated and continue via `cursor`); requests far above the inline budget (>1000 rows or very large payloads) are delivered as a download link (response_format=auto). When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with limit=1 to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "title": "Limit",
+        "type": "integer"
+      },
+      "cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "title": "Cursor"
+      },
+      "response_format": {
+        "default": "auto",
+        "description": "How results are delivered. 'auto' (default): rows are returned inline when they fit the response budget; only when they exceed it are they exported to a file and data.export.download_url returned instead — so simply request the amount of data you need via `limit`. Some tools cap their result set below that budget, so 'auto' never exports there and behaves exactly like 'inline'; each such tool says so in its own description and in its `limit` description — trust that over this generic text. 'inline': always inline, oversized pages are truncated and continue via cursor. 'download': always a downloadable file, even for small results; the file contains exactly the window selected by `limit`/`cursor`, so size `limit` to what is wanted (the tool's max for the whole dataset). Use 'download' when the user wants a file or when you need many rows for analysis (fetch the link in your execution environment instead of paging through the conversation).",
+        "enum": [
+          "auto",
+          "download",
+          "inline"
+        ],
+        "title": "Response Format",
+        "type": "string"
+      },
+      "export_format": {
+        "default": "json",
+        "description": "File format when results are delivered as a download (ignored for inline delivery). 'json' (default): gzip-compressed JSON, best for programmatic analysis. 'csv': UTF-8 CSV that opens directly in Excel/Sheets - prefer it when the user wants a spreadsheet/report file. Columns are the union of row fields; nested values stay JSON-encoded.",
+        "enum": [
+          "csv",
+          "json"
+        ],
+        "title": "Export Format",
+        "type": "string"
+      },
+      "fields": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional projection: return only these row fields, to save tokens when you need a few columns. Unknown names are ignored and reported in results_summary; when none is known the full field set is returned. Overrides detail_level when both are set. Omit for the full field set.",
+        "title": "Fields"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "product_id"
+    ],
+    "title": "get_bought_together_historyArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Frequently Bought Together history. Returns raw daily observation records of the given product's \"Frequently Bought Together\" slot: each record is (event_date, product_id, bought_with), meaning the bought-with product was observed in this product's FBT slot on that date. IDs are marketplace-specific product IDs (ASIN on Amazon); the bought_with value can be passed directly to other tools' asin parameters. Daily snapshot data, not order counts. Default last 30 days when both dates omitted. Dates outside the last 3 years or after today (UTC) are adjusted, not rejected; data.date_range is the window queried and data.warnings explains any adjustment. Use when the user asks for \"bought together\", \"FBT\", bundle, or cross-sell partners of a product. Returns up to `limit` rows per call (default 100, max 10000); one page inlines at most ~500 rows / ~1MB, and requests far above that (>1000 rows or >~2MB) are delivered as a download link instead of inline rows. If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing filters over paginating through everything. Cursors expire 30 minutes after being issued and are bound to the query that issued them. Set response_format='download' when the user explicitly wants the data as a file. Not for: similar/competing listings (use search_competitors_by_asin); product targeting ads data (use search_product_targets_by_asin); product details like title/price (use get_listing_details per ASIN)."
+},
+{
+  "id": "mcp:helium10__get_category_review_analysis",
+  "title": "Helium 10 · 分析类目评论与退货反馈",
+  "text": "指定市场和已确认的类目节点，查看类目客户反馈及退货洞察。\n工具名称：get_category_review_analysis\n必填参数：browse_node_id、marketplace\n可选参数：context、session_id",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "Amazon marketplace code. Two-letter UPPERCASE code; supported values: US, UK, FR, IT, DE, ES, JP. Lowercase or unsupported codes are rejected with INVALID_INPUT.INVALID_MARKETPLACE.",
+        "enum": [
+          "DE",
+          "ES",
+          "FR",
+          "IT",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "browse_node_id": {
+        "description": "Confirmed numeric Amazon browse node id (from search_browse_nodes after user confirmation), e.g. \"3733721\". Exactly ONE browse node id per call; multiple ids, category names, or any other non-numeric value are rejected with INVALID_INPUT.INVALID_BROWSE_NODE — input is never silently truncated.",
+        "maxLength": 20,
+        "minLength": 1,
+        "pattern": "^\\d{1,20}$",
+        "title": "Browse Node Id",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "browse_node_id",
+      "marketplace"
+    ],
+    "title": "get_category_review_analysisArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Category Review Insights (HCE Review Insights Phase 2, including Returns) via Amazon Customer Feedback. Given one marketplace and exactly one confirmed browse_node_id, returns category review topics (by mentions and by star-rating impact), review trends, and return topics/trends (~6 months). Use for category feedback research, return-risk checks, and category trend monitoring. Requires a confirmed browse node id—not a fuzzy category name. If the user only has a phrase, call search_browse_nodes and confirm one id first—never pass unresolved candidate sets. Not for: ASIN-level returns; ASIN-level review topics (use get_asin_review_analysis); more than one browse node per call. Marketplace must be uppercase (e.g. US). Read-only. A successful call consumes one MCP quota unit even when payloads are empty after omit-null."
+},
+{
+  "id": "mcp:helium10__get_competitor_overview",
+  "title": "Helium 10 · 比较商品与竞品表现",
+  "text": "指定主商品和最多 10 个竞品，比较销量、销售额、价格、排名与评论等指标。\n工具名称：get_competitor_overview\n必填参数：无\n可选参数：asin、competitor_asins、context、main_asin、marketplace、session_id",
+  "inputSchema": {
+    "properties": {
+      "main_asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Main Amazon ASIN to benchmark (10 characters). Always the anchor of the competitor comparison. Required — the parameter is named ``main_asin`` (not ``asin``); you may also pass it via the ``asin`` alias.",
+        "title": "Main Asin"
+      },
+      "asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Alias for ``main_asin`` (accepted because callers often send ``asin``). Prefer ``main_asin``; when both are supplied ``main_asin`` wins. Leave unset if you already pass ``main_asin``.",
+        "title": "Asin"
+      },
+      "marketplace": {
+        "default": "US",
+        "description": "Optional marketplace short code where the ASIN is listed. Supported: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AE, BR, AU. Defaults to US when omitted. Case-insensitive; whitespace is trimmed.",
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "competitor_asins": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional list of up to 10 competitor ASINs (each 10 characters). Omit (or pass an empty list) to let upstream auto-discover competitors and return their group average only (no per-competitor rows); supply explicit ASINs to instead receive per-ASIN sales blocks plus the cross-ASIN seed average.",
+        "title": "Competitor Asins"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "title": "get_competitor_overviewArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Competitor Benchmark. For an ASIN group (main + up to 10 competitors), returns competitive benchmark data across 6 metrics — sales, revenue, price, BSR, review count, rating — for every ASIN in the session alongside two group averages: searched_products_avg (your session competitors) and top_competitors_avg (top 5 market performers, auto-resolved by LA). All ASINs returned in one call; the agent pairs each ASIN's values with the group averages to answer comparison questions. Omit competitor_asins to rely on top_competitors_avg only. Use for competitive health checks, pre-launch positioning, and finding the biggest performance gaps. Not for: full attribute comparison (use compare_listings); keyword-level analysis (use get_top_keywords)."
+},
+{
+  "id": "mcp:helium10__get_google_trends_history",
+  "title": "Helium 10 · 查看关键词搜索趋势",
+  "text": "查询关键词在 Google Trends 中的历史热度变化。\n工具名称：get_google_trends_history\n必填参数：keywords\n可选参数：context、marketplace、search_type、session_id、time_range",
+  "inputSchema": {
+    "properties": {
+      "keywords": {
+        "description": "Required. 1-5 keywords, each 2-500 characters. Multiple keywords are normalized on one shared 0-100 scale and directly comparable (Google Trends comparison limit is 5); separate calls are NOT on the same scale.",
+        "items": {
+          "maxLength": 500,
+          "minLength": 2,
+          "type": "string"
+        },
+        "maxItems": 5,
+        "minItems": 1,
+        "title": "Keywords",
+        "type": "array"
+      },
+      "marketplace": {
+        "default": "US",
+        "description": "Amazon marketplace code, default US; the Google Trends region is this marketplace's country. Allowed values: US, CA, MX, BR, DE, ES, FR, IT, UK, NL, TR, IN, AE, EG, SA, SE, PL, JP, AU, SG, CN, BE, ZA, IE.",
+        "enum": [
+          "AE",
+          "AU",
+          "BE",
+          "BR",
+          "CA",
+          "CN",
+          "DE",
+          "EG",
+          "ES",
+          "FR",
+          "IE",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "PL",
+          "SA",
+          "SE",
+          "SG",
+          "TR",
+          "UK",
+          "US",
+          "ZA"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "search_type": {
+        "default": "web",
+        "description": "Google search property: web (default), shopping, images, news or youtube. shopping reflects purchase intent, web informational interest.",
+        "enum": [
+          "images",
+          "news",
+          "shopping",
+          "web",
+          "youtube"
+        ],
+        "title": "Search Type",
+        "type": "string"
+      },
+      "time_range": {
+        "default": "past_year",
+        "description": "Time window, default past_year. Data-point granularity follows the range: past_year → weekly, past_month → daily, past_week → hourly, past_day → ~8-minute.",
+        "enum": [
+          "past_day",
+          "past_month",
+          "past_week",
+          "past_year"
+        ],
+        "title": "Time Range",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "keywords"
+    ],
+    "title": "get_google_trends_historyArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Google Trends search-interest history for keywords. Returns the relative search-interest time series from Google Trends (0–100 normalized index, not absolute search counts) for up to 5 keywords in a given marketplace’s country, for Google web / shopping / images / news / youtube search, plus a link to the corresponding Google Trends page. When multiple keywords are passed, values are normalized on a shared scale so the series are directly comparable. Data-point granularity follows the time range (past_day → ~8-minute, past_week → hourly, past_month → daily, past_year → weekly). Use when the user asks about Google Trends, Google search interest, off-Amazon / general-market demand, Google / off-Amazon seasonality, or comparing keyword popularity on Google. Not for: Amazon search volume (use get_keywords_search_volume_history); Amazon keyword rank (use get_keywords_rank_history)."
+},
+{
+  "id": "mcp:helium10__get_keyword_performance_with_competitors",
+  "title": "Helium 10 · 比较页面关键词覆盖",
+  "text": "指定 ASIN、关键词及最多 10 个竞品，比较关键词写入页面文案的表现。\n工具名称：get_keyword_performance_with_competitors\n必填参数：keyword_list、main_asin、marketplace\n可选参数：competitor_asins、context、main_listing_draft、session_id",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "REQUIRED. Marketplace short code (case-sensitive). No default — matching is language-specific. Confirm the marketplace with the user once, before the first Listing Builder call of the session; every later Listing Builder tool reuses that same value — do NOT ask the user for it again once it is set. Supported values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, BE, BR.",
+        "enum": [
+          "AU",
+          "BE",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "main_asin": {
+        "description": "REQUIRED. Your product's ASIN (10-character alphanumeric). Always first in `asins` with is_mine=true.",
+        "pattern": "(?i)^[A-Z0-9]{10}$",
+        "title": "Main Asin",
+        "type": "string"
+      },
+      "keyword_list": {
+        "description": "1-300 keywords to evaluate. The cap matches find_keywords_with_multi_source's return cap, so its rows can be passed through whole. If you have more, pass the highest-priority_score subset.",
+        "items": {
+          "$ref": "#/$defs/LbKeywordItemInput"
+        },
+        "maxItems": 300,
+        "minItems": 1,
+        "title": "Keyword List",
+        "type": "array"
+      },
+      "competitor_asins": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "0-10 competitor ASINs. Empty means single-listing keyword performance only (metrics.cps is then null). main_asin and duplicates are dropped silently and reported in skipped_asins.",
+        "title": "Competitor Asins"
+      },
+      "main_listing_draft": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/LbMainListingDraftInput"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Unpublished copy to score for the main ASIN instead of its published listing. Field-by-field override."
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "keyword_list",
+      "main_asin",
+      "marketplace"
+    ],
+    "$defs": {
+      "LbKeywordItemInput": {
+        "description": "One keyword to evaluate. A Keyword Bank row can be passed through whole — extra columns\nare ignored.",
+        "properties": {
+          "keyword": {
+            "description": "The keyword phrase. Normalized for matching; echoed back verbatim.",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Keyword",
+            "type": "string"
+          },
+          "keyword_sources": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "aba_converting_keywords",
+                    "historical_top_keywords",
+                    "opportunity_keywords",
+                    "sqp_sales_keywords",
+                    "top_keywords",
+                    "top_performing_organic_keywords",
+                    "top_performing_sponsored_keywords"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Helium 10 keyword sources this phrase came from; it can come from several. Omit when it came from none — e.g. a phrase you added yourself.",
+            "title": "Keyword Sources"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "title": "LbKeywordItemInput",
+        "type": "object"
+      },
+      "LbMainListingDraftInput": {
+        "additionalProperties": false,
+        "description": "Unpublished copy for the main ASIN. Field-by-field override: an omitted field falls back to\nthe published listing. Field names match generate_listing's listing output, so it can be\npassed straight in.",
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Draft title.",
+            "title": "Title"
+          },
+          "item_highlight": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Draft Item Highlight. Matched as part of the title, not as a separate location.",
+            "title": "Item Highlight"
+          },
+          "bullet_points": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 10,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Draft bullet points (at most 10).",
+            "title": "Bullet Points"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Draft description.",
+            "title": "Description"
+          }
+        },
+        "title": "LbMainListingDraftInput",
+        "type": "object"
+      }
+    },
+    "title": "get_keyword_performance_with_competitorsArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Listing Builder — scores how well a keyword set is written into listing copy for your ASIN and up to 10 competitors: a per-ASIN Keyword Performance Score (KPS) by field plus coverage counts, and per keyword the text-match types each ASIN achieves in title / bullets / description, plus demand metrics and organic rank. Competitors are always scored on their published listing; so is your ASIN unless you pass `main_listing_draft` for unpublished copy. Use to find keywords competitors wrote into their copy and you did not, and which field each belongs in. Reading `text_match`: Codes, strongest first: E = Exact Phrase; P = Plural/Singular; R = Partial Phrase; F = Field Broad (all words in that field); L = Listing Broad (words spread across fields). Not for: benchmarking listings on sales, reviews, price or quality score (use compare_listings); keyword gaps derived from organic search-result data rather than from listing copy (use compare_asin_keywords).\n"
+},
+{
+  "id": "mcp:helium10__get_keywords_by_asin",
+  "title": "Helium 10 · 商品关键词排名与广告展示位置",
+  "text": "输入 ASIN，查看自然排名词、广告展示词和亚马逊推荐投放词。推荐投放词不代表卖家已投放广告。\n工具名称：get_keywords_by_asin\n必填参数：asin、marketplace\n可选参数：context、cursor、exclude_variations、export_format、limit、response_format、session_id、time_period",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "Single Amazon ASIN, 10-char alphanumeric (e.g. B01LR5S6HK).",
+        "title": "Asin",
+        "type": "string"
+      },
+      "marketplace": {
+        "description": "Marketplace code: US, UK, DE, JP, etc. Must be in the Cerebro allowlist. ASINs are marketplace-specific: the same product can have a different ASIN on another marketplace.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "time_period": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional historical month YYYY-MM (e.g. 2025-12). Omit for current data. One month per request; must fall within the 24-month lookback ending at the current UTC month.",
+        "title": "Time Period"
+      },
+      "exclude_variations": {
+        "default": false,
+        "description": "Optional. Default false: the search aggregates the ASIN's parent and all child variations. Pass true to cover only the exact ASIN given.",
+        "title": "Exclude Variations",
+        "type": "boolean"
+      },
+      "limit": {
+        "default": 150,
+        "description": "Number of rows to return, 1-10000 (default 150); out-of-range values are rejected. Up to 1000 rows come back inline; ask for more and the window is delivered as a file instead (data.export.download_url), so size `limit` to what is actually wanted. A page can still come back shorter than `limit` when the rows are unusually large (the ~1MB inline budget); pagination.truncated says so and `cursor` continues from there. When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with a small limit to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "maximum": 10000,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "title": "Cursor"
+      },
+      "response_format": {
+        "default": "auto",
+        "description": "How results are delivered. 'auto' (default): rows are returned inline when they fit the response budget; only when they exceed it are they exported to a file and data.export.download_url returned instead — so simply request the amount of data you need via `limit`. Some tools cap their result set below that budget, so 'auto' never exports there and behaves exactly like 'inline'; each such tool says so in its own description and in its `limit` description — trust that over this generic text. 'inline': always inline, oversized pages are truncated and continue via cursor. 'download': always a downloadable file, even for small results; the file contains exactly the window selected by `limit`/`cursor`, so size `limit` to what is wanted (the tool's max for the whole dataset). Use 'download' when the user wants a file or when you need many rows for analysis (fetch the link in your execution environment instead of paging through the conversation).",
+        "enum": [
+          "auto",
+          "download",
+          "inline"
+        ],
+        "title": "Response Format",
+        "type": "string"
+      },
+      "export_format": {
+        "default": "json",
+        "description": "File format when results are delivered as a download (ignored for inline delivery). 'json' (default): gzip-compressed JSON, best for programmatic analysis. 'csv': UTF-8 CSV that opens directly in Excel/Sheets - prefer it when the user wants a spreadsheet/report file. Columns are the union of row fields; nested values stay JSON-encoded.",
+        "enum": [
+          "csv",
+          "json"
+        ],
+        "title": "Export Format",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "asin",
+      "marketplace"
+    ],
+    "title": "get_keywords_by_asin_v2Arguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Keyword Research (formerly Cerebro). Reverse keyword search for one Amazon ASIN: returns every phrase where the ASIN is visible on Amazon — organic, sponsored, sponsored brands product collection (SBH), sponsored brands video (SBV), Amazon's choice, etc. — or that Amazon recommends for advertising it, with search volume, rank and page per placement where seen, CPC, ABA top-3 click/conversion share, and H10 metrics (CPR, IQ score, title density). See the match_type schema for what each value means. organic_rank counts across pages; other ranks are within their page. To compare positions, compare page first; only on the same page compare rank. Use for keyword discovery from your own listing, competitor reverse-search, listing coverage audits, and PPC keyword selection. Not for: seed-keyword expansion with no ASIN (use get_keywords_by_keyword); scoring a finalized list (use analyze_keywords). Pass optional time_period (YYYY-MM) to look back at a single past month; omit for the last 30 days, where each rank and page is the one last detected in that window, not real-time. One month per request; query each month separately for multi-month comparisons. `limit` accepts 1-10000 rows per call (default 150); up to 1000 rows per page are returned inline and a larger ask is delivered as a downloadable file instead (data.export.download_url) — set response_format='download' when the user explicitly wants a file. If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing the query over paginating through everything — this tool can page to at most 100,000 rows for one query, past which the result is truncated (truncation_reason='traversal_bound') and only a narrower query reaches the rest. Cursors expire 30 minutes after being issued and are bound to the query that issued them.",
+  "outputType": "商品关键词排名与广告展示位置",
+  "granularity": "默认聚合父体及所有子体。只查指定 ASIN 时传 exclude_variations=true。",
+  "limitations": [
+    "推荐词不证明实际投放。排名、搜索量和 ABA 点击份额无法替代指定子体的流量占比。"
+  ]
+},
+{
+  "id": "mcp:helium10__get_keywords_by_item_id",
+  "title": "Helium 10 · 反查 Walmart 商品关键词",
+  "text": "输入 Walmart 商品编号，查看自然或广告排名对应的关键词。\n工具名称：get_keywords_by_item_id\n必填参数：item_id\n可选参数：context、cursor、exclude_variations、export_format、limit、response_format、session_id",
+  "inputSchema": {
+    "properties": {
+      "item_id": {
+        "description": "Single Walmart item ID, all digits (e.g. 10450114). It is the numeric segment at the end of a walmart.com product URL. Amazon ASINs are not accepted here - use get_keywords_by_asin for Amazon.",
+        "title": "Item Id",
+        "type": "string"
+      },
+      "exclude_variations": {
+        "default": false,
+        "description": "Optional. Default false: the search aggregates the item and all its variants. Pass true to cover only the exact item ID given.",
+        "title": "Exclude Variations",
+        "type": "boolean"
+      },
+      "limit": {
+        "default": 150,
+        "description": "Number of rows to return, 1-10000 (default 150); out-of-range values are rejected. Up to 1000 rows come back inline; ask for more and the window is delivered as a file instead (data.export.download_url), so size `limit` to what is actually wanted. A page can still come back shorter than `limit` when the rows are unusually large (the ~1MB inline budget); pagination.truncated says so and `cursor` continues from there. When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with a small limit to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "maximum": 10000,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "title": "Cursor"
+      },
+      "response_format": {
+        "default": "auto",
+        "description": "How results are delivered. 'auto' (default): rows are returned inline when they fit the response budget, otherwise they are exported to a file and data.export.download_url is returned instead — so simply request the amount of data you need via `limit`. 'inline': always inline, oversized pages are truncated and continue via cursor. 'download': always a downloadable file, even for small results; the file contains exactly the window selected by `limit`/`cursor`, so size `limit` to what is wanted (the tool's max for the whole dataset). Use 'download' when the user wants a file or when you need many rows for analysis (fetch the link in your execution environment instead of paging through the conversation).",
+        "enum": [
+          "auto",
+          "download",
+          "inline"
+        ],
+        "title": "Response Format",
+        "type": "string"
+      },
+      "export_format": {
+        "default": "json",
+        "description": "File format when results are delivered as a download (ignored for inline delivery). 'json' (default): gzip-compressed JSON, best for programmatic analysis. 'csv': UTF-8 CSV that opens directly in Excel/Sheets - prefer it when the user wants a spreadsheet/report file. Columns are the union of row fields; nested values stay JSON-encoded.",
+        "enum": [
+          "csv",
+          "json"
+        ],
+        "title": "Export Format",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "item_id"
+    ],
+    "title": "get_keywords_by_item_idArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Keyword Research for Walmart (Walmart Cerebro). Reverse keyword search for one Walmart item: returns every phrase the item ranks on at walmart.com, organic or sponsored, with the item's position on each phrase, how many products compete on it, how many run ads on it, and the phrase's Amazon search volume for cross-platform comparison. Use for: keyword discovery from a Walmart listing, competitor reverse-search on Walmart, Walmart listing coverage audits, and Walmart Sponsored Products keyword selection. Not for: Amazon products - use get_keywords_by_asin instead. Multi-item keyword comparison on Walmart - use compare_item_keywords. The two demand columns mean different things and are not comparable. search_trend_score is Walmart demand on a 0-100 relative scale (the \"Search Trend Score\" column in the Helium 10 UI) - NOT a number of searches, never report it as one. amazon_search_volume is the same phrase's estimated monthly searches on Amazon, an absolute number, provided for cross-platform comparison. Walmart also has no CPR, IQ Score, CPC, ABA click/conversion share, or title density - those exist on Amazon only. `limit` accepts 1-10000 rows per call (default 150); up to 1000 rows per page are returned inline and a larger ask is delivered as a downloadable file instead (data.export.download_url) — set response_format='download' when the user explicitly wants a file. If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing the query over paginating through everything — this tool can page to at most 100,000 rows for one query, past which the result is truncated (truncation_reason='traversal_bound') and only a narrower query reaches the rest. Cursors expire 30 minutes after being issued and are bound to the query that issued them."
+},
+{
+  "id": "mcp:helium10__get_keywords_by_keyword",
+  "title": "Helium 10 · 拓展长尾关键词",
+  "text": "输入种子词，查看相关词、搜索量和关联类型。亚马逊推荐投放词与实际广告展示词分开标注。\n工具名称：get_keywords_by_keyword\n必填参数：marketplace、seed_keyword\n可选参数：context、cursor、export_format、limit、response_format、session_id、time_period",
+  "inputSchema": {
+    "properties": {
+      "seed_keyword": {
+        "description": "Single seed keyword, e.g. 'apple watch bands for women'.",
+        "title": "Seed Keyword",
+        "type": "string"
+      },
+      "marketplace": {
+        "description": "Marketplace code: US, UK, DE, JP, etc. Must be in the Magnet allowlist.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "time_period": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional historical month YYYY-MM (e.g. 2025-11). Omit for current data. One month per request; must fall within the 24-month lookback ending at the current UTC month.",
+        "title": "Time Period"
+      },
+      "limit": {
+        "default": 150,
+        "description": "Number of rows to return, 1-10000 (default 150); out-of-range values are rejected. Up to 1000 rows come back inline; ask for more and the window is delivered as a file instead (data.export.download_url), so size `limit` to what is actually wanted. A page can still come back shorter than `limit` when the rows are unusually large (the ~1MB inline budget); pagination.truncated says so and `cursor` continues from there. When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with a small limit to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "maximum": 10000,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "title": "Cursor"
+      },
+      "response_format": {
+        "default": "auto",
+        "description": "How results are delivered. 'auto' (default): rows are returned inline when they fit the response budget; only when they exceed it are they exported to a file and data.export.download_url returned instead — so simply request the amount of data you need via `limit`. Some tools cap their result set below that budget, so 'auto' never exports there and behaves exactly like 'inline'; each such tool says so in its own description and in its `limit` description — trust that over this generic text. 'inline': always inline, oversized pages are truncated and continue via cursor. 'download': always a downloadable file, even for small results; the file contains exactly the window selected by `limit`/`cursor`, so size `limit` to what is wanted (the tool's max for the whole dataset). Use 'download' when the user wants a file or when you need many rows for analysis (fetch the link in your execution environment instead of paging through the conversation).",
+        "enum": [
+          "auto",
+          "download",
+          "inline"
+        ],
+        "title": "Response Format",
+        "type": "string"
+      },
+      "export_format": {
+        "default": "json",
+        "description": "File format when results are delivered as a download (ignored for inline delivery). 'json' (default): gzip-compressed JSON, best for programmatic analysis. 'csv': UTF-8 CSV that opens directly in Excel/Sheets - prefer it when the user wants a spreadsheet/report file. Columns are the union of row fields; nested values stay JSON-encoded.",
+        "enum": [
+          "csv",
+          "json"
+        ],
+        "title": "Export Format",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "marketplace",
+      "seed_keyword"
+    ],
+    "title": "get_keywords_by_keyword_v2Arguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Keyword Research (formerly Magnet). Seed-keyword expansion for one keyword: returns related long-tail and derivative phrases with search volume, relationship type (match_type; see its schema for what each value means), CPC, ABA top-3 click/conversion share, and H10 metrics (CPR, IQ score, title density). Use for keyword planning from a single concept, PPC keyword selection, listing keyword coverage, and hero-keyword discovery. Not for: reverse search on an ASIN (use get_keywords_by_asin); scoring a finalized list (use analyze_keywords). Pass optional time_period (YYYY-MM) to look back at a single past month (e.g. last November's related keywords); omit for current data. One month per request; query each month separately for multi-month comparisons. `limit` accepts 1-10000 rows per call (default 150); up to 1000 rows per page are returned inline and a larger ask is delivered as a downloadable file instead (data.export.download_url) — set response_format='download' when the user explicitly wants a file. If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing the query over paginating through everything — this tool can page to at most 100,000 rows for one query, past which the result is truncated (truncation_reason='traversal_bound') and only a narrower query reaches the rest. Cursors expire 30 minutes after being issued and are bound to the query that issued them."
+},
+{
+  "id": "mcp:helium10__get_keywords_cpc_history",
+  "title": "Helium 10 · 查看关键词建议出价趋势",
+  "text": "输入关键词，查看周度建议广告出价及高低区间。\n工具名称：get_keywords_cpc_history\n必填参数：keyword、marketplace\n可选参数：context、end_date、session_id、start_date",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "Required. Amazon marketplace code. Allowed values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, AE, BR, SA.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "keyword": {
+        "description": "Required. Keyword to fetch CPC history for: phrase text (e.g. 'wireless earbuds') or a numeric Helium 10 phrase id (digit-only input is treated as a phrase id). 1-500 characters.",
+        "maxLength": 500,
+        "minLength": 1,
+        "title": "Keyword",
+        "type": "string"
+      },
+      "start_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window start (inclusive), format yyyy-MM-dd (UTC day). A date earlier than the last 3 years is moved up to the earliest available day. If only end_date is given, start_date defaults to 30 days before it. Omit both dates for the default last 30 days.",
+        "title": "Start Date"
+      },
+      "end_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window end (inclusive), format yyyy-MM-dd (UTC day). A date later than today (UTC) is moved back to today. If only start_date is given, end_date defaults to today. Omit both dates for the default last 30 days.",
+        "title": "End Date"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "keyword",
+      "marketplace"
+    ],
+    "title": "get_keywords_cpc_historyArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 keyword CPC / suggested PPC bid history (not a Black Box Web module). Returns weekly suggested-PPC-bid points for one keyword (keyword): cpc, low_cpc, high_cpc as of each event date, plus currency_code (the marketplace's local currency; values are not a single fixed currency across marketplaces). cpc, low_cpc, and high_cpc are integers in the minor unit of currency_code (e.g. 79 = USD 0.79); Japan (JPY) has no minor unit, so its values are whole yen. Default last 30 days when both dates omitted. Dates outside the last 3 years or after today (UTC) are adjusted, not rejected; data.date_range is the window queried and data.warnings explains any adjustment. Use when the user asks for CPC or PPC bid history/trend for a keyword. Not for search volume history (use get_keywords_search_volume_history), ASIN price/BSR/reviews history, keyword ranking history, current/snapshot CPC already present in search results, or batch multi-keyword calls."
+},
+{
+  "id": "mcp:helium10__get_keywords_sales_history",
+  "title": "Helium 10 · 查看关键词带来的销量",
+  "text": "输入关键词，查看归因到该词的周度销量历史。\n工具名称：get_keywords_sales_history\n必填参数：keyword、marketplace\n可选参数：context、end_date、session_id、start_date",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "Required. Amazon marketplace code. Allowed values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, AE, BR, SA.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "keyword": {
+        "description": "Required. Keyword to fetch sales history for: phrase text (e.g. 'wireless earbuds') or a numeric Helium 10 phrase id (digit-only input is treated as a phrase id).",
+        "title": "Keyword",
+        "type": "string"
+      },
+      "start_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window start (inclusive), format yyyy-MM-dd (UTC day). A date earlier than the last 3 years is moved up to the earliest available day. If only end_date is given, start_date defaults to 30 days before it. Omit both dates for the default last 30 days.",
+        "title": "Start Date"
+      },
+      "end_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window end (inclusive), format yyyy-MM-dd (UTC day). A date later than today (UTC) is moved back to today. If only start_date is given, end_date defaults to today. Omit both dates for the default last 30 days.",
+        "title": "End Date"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "keyword",
+      "marketplace"
+    ],
+    "title": "get_keywords_sales_historyArguments",
+    "type": "object"
+  },
+  "toolDescription": "Keywords sales history. Returns weekly sales-units points for one keyword (keyword); each point is the sales units attributed to that keyword for the week starting on that event date. Each point has period_start/period_end (period_start plus 6 days) alongside sales. Default last 30 days when both dates omitted. Dates outside the last 3 years or after today (UTC) are adjusted, not rejected; data.date_range is the window queried and data.warnings explains any adjustment. Use when the user asks for sales history or sales trend for a keyword. Not for ASIN price/BSR/reviews, keyword search volume, keyword ranking, or batch multi-keyword."
+},
+{
+  "id": "mcp:helium10__get_keywords_search_volume_history",
+  "title": "Helium 10 · 查看关键词搜索量历史",
+  "text": "输入关键词，查看周度记录的近 30 天搜索量。\n工具名称：get_keywords_search_volume_history\n必填参数：keyword、marketplace\n可选参数：context、end_date、session_id、start_date",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "description": "Required. Amazon marketplace code. Allowed values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, AE, BR, SA.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "keyword": {
+        "description": "Required. Keyword to fetch search volume history for: phrase text (e.g. 'wireless earbuds') or a numeric Helium 10 phrase id (digit-only input is treated as a phrase id).",
+        "title": "Keyword",
+        "type": "string"
+      },
+      "start_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window start (inclusive), format yyyy-MM-dd (UTC day). A date earlier than the last 3 years is moved up to the earliest available day. If only end_date is given, start_date defaults to 30 days before it. Omit both dates for the default last 30 days.",
+        "title": "Start Date"
+      },
+      "end_date": {
+        "anyOf": [
+          {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional window end (inclusive), format yyyy-MM-dd (UTC day). A date later than today (UTC) is moved back to today. If only start_date is given, end_date defaults to today. Omit both dates for the default last 30 days.",
+        "title": "End Date"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "keyword",
+      "marketplace"
+    ],
+    "title": "get_keywords_search_volume_historyArguments",
+    "type": "object"
+  },
+  "toolDescription": "Keywords search volume history (not a Black Box Web module). Returns weekly search-volume points for one keyword (keyword); each point is the trailing 30-day search volume for that week, and data updates about weekly. Default last 30 days when both dates omitted. Dates outside the last 3 years or after today (UTC) are adjusted, not rejected; data.date_range is the window queried and data.warnings explains any adjustment. Use when the user asks for search volume history or demand trend. Not for ASIN price/BSR/reviews, keyword ranking, batch multi-keyword, or keyword discovery rows (use search_amazon_keywords)."
+},
+{
+  "id": "mcp:helium10__get_listing_details",
+  "title": "Helium 10 · 查看商品页面质量",
+  "text": "输入 ASIN，查看页面资料、质量评分、图片、变体和类目等信息。\n工具名称：get_listing_details\n必填参数：无\n可选参数：asin、context、main_asin、marketplace、session_id",
+  "inputSchema": {
+    "properties": {
+      "main_asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Main Amazon ASIN to analyze (10 characters). This is the seed listing whose full profile is returned along with the three chart bundles. Required — the parameter is named ``main_asin`` (not ``asin``); you may also pass it via the ``asin`` alias.",
+        "title": "Main Asin"
+      },
+      "asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Alias for ``main_asin`` (accepted because callers often send ``asin``). Prefer ``main_asin``; when both are supplied ``main_asin`` wins. Leave unset if you already pass ``main_asin``.",
+        "title": "Asin"
+      },
+      "marketplace": {
+        "default": "US",
+        "description": "Optional marketplace short code where the ASIN is listed. Supported: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AE, BR, AU. Defaults to US when omitted. Case-insensitive; whitespace is trimmed.",
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "title": "get_listing_detailsArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Listing Analyzer. For one Amazon ASIN, returns the complete listing profile: title, Listing Quality Score (LQS), age, image count, variation count, category & subcategory BSR, seller name & region, price, the Deal / Discount / Coupon / Subscribe & Save currently shown on the page (promotion_info), parent- and ASIN-level sales with revenue estimates, review count, sales-to-review, shipping details, weight, storage fee, top-10 keywords with search volumes, and variation relationships with parent/child info (a child ASIN input also works). Use as the primary single-ASIN lookup for listing audits, pre-launch benchmarking, variation-family discovery, and competitive research on a specific product. Not for: comparing multiple ASINs (use compare_listings); the LQS pass/fail checklist (use get_listing_score); keyword strategy (use get_top_keywords); writing / generating / optimizing / rewriting listing copy — title, bullets, or description (that is the Listing Builder flow, not this tool). promotion_info: the Deal / Discount / Coupon / Subscribe & Save shown on the live product page when the analysis runs (parsed in real time, not the hourly Black Box crawl, so it can differ from search_products), for every supported marketplace. Amounts are in major currency units (19.99 = $19.99). deal: price, type, base_price (struck-through reference price) with base_price_type (LIST_PRICE, TYPICAL_PRICE or LOWEST_PRICE_30_DAYS), discount percent; base_price and discount are null when the page shows only a deal badge without a reference price (the badge percent is in search_products). discount: price, type (Prime Exclusive Discount = Prime members only; Price Discount = price shown with a struck-through List Price / Typical price, which includes ordinary price drops), base_price, base_price_label, discount_off and discount_off_format, same as the Black Box discount without updated_at. coupon: price after the coupon, type (One-time / Subscribe & Save), base_price with base_price_type (DEAL_PRICE, CAPTURE_PRICE = page price, SUBSCRIBE_AND_SAVE_PRICE), discount_base_price, discount and discount_format; a Percent coupon's price = base_price - discount_base_price x discount / 100 (a Subscribe & Save coupon percent is taken on the one-time price). subscribe_and_save: price, discount_percent. A null member means the page did not show that promotion; a variation parent page with no child selected has no price or promotions."
+},
+{
+  "id": "mcp:helium10__get_listing_score",
+  "title": "Helium 10 · 评估商品页面质量",
+  "text": "指定主 ASIN 与最多 10 个竞品，查看质量评分及检查项结果。\n工具名称：get_listing_score\n必填参数：无\n可选参数：asin、competitor_asins、context、main_asin、marketplace、session_id",
+  "inputSchema": {
+    "properties": {
+      "main_asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Main Amazon ASIN to score (10 characters). When it can be scored, its own score block (``lqs`` + per-metric pass/fail) is returned under ``score_data.<asin>``; when its listing page could not be retrieved it is listed in ``failed_asins`` instead (no score — not a 0 LQS). Required — the parameter is named ``main_asin`` (not ``asin``); you may also pass it via the ``asin`` alias.",
+        "title": "Main Asin"
+      },
+      "asin": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Alias for ``main_asin`` (accepted because callers often send ``asin``). Prefer ``main_asin``; when both are supplied ``main_asin`` wins. Leave unset if you already pass ``main_asin``.",
+        "title": "Asin"
+      },
+      "marketplace": {
+        "default": "US",
+        "description": "Optional marketplace short code where the ASIN is listed. Supported: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AE, BR, AU. Defaults to US when omitted. Case-insensitive; whitespace is trimmed.",
+        "title": "Marketplace",
+        "type": "string"
+      },
+      "competitor_asins": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional list of up to 10 competitor ASINs (each 10 characters). When provided, ``score_data`` gains one block per competitor that could be scored (competitors whose listing page could not be retrieved go to ``failed_asins``) and ``summary_data`` reports the cross-ASIN ``average_lqs`` plus per-metric ``asins_passed`` / ``asins_failed`` lists over the scored ASINs.",
+        "title": "Competitor Asins"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "title": "get_listing_scoreArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Listing Quality Audit. For an ASIN group (main + up to 10 competitors), returns the session-average LQS (0–10) with aggregate pass/fail counts per criterion, plus individual LQS scores and pass/fail results for all 13 criteria per ASIN — across Copy, Media, and Review (title symbols/length, ≥5 bullets, bullet length, image resolution & count, white-background main image, video presence, description ≥1000 chars or A+, ≥20 reviews, ≥4-star rating). All ASINs returned in one call; the agent surfaces whichever ASIN the user asks about. Use to understand content-compliance scores, pinpoint which elements drag LQS down, and compare listing quality across competitors. ASINs that could not be scored are returned in failed_asins with a reason and no score — never treat them as a 0 LQS. Retry LISTING_PAGE_UNAVAILABLE ones later; ASIN_NOT_FOUND means the ASIN is not on this marketplace, so do not retry it. Not for: full attribute lookup (use get_listing_details); a quick LQS number alongside other metrics (use compare_listings)."
+}
+]

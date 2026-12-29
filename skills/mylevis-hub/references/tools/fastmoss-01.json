@@ -1,0 +1,4168 @@
+[
+{
+  "id": "mcp:fastmoss__ad_data_overview",
+  "title": "FastMoss · 查看视频广告表现",
+  "text": "指定视频和时段，查看广告花费、投产比、播放、互动和带货表现。\n工具名称：ad_data_overview\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "end_date": {
+            "description": "End date, YYYY-MM-DD.",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Start date, YYYY-MM-DD.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "enum": [
+              14,
+              180,
+              28,
+              60,
+              7,
+              90
+            ],
+            "type": "integer"
+          },
+          "video_id": {
+            "description": "Video ID; use video_search first if only a title/creator is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "video_id"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user has a video_id and wants ad spend, ROAS, play, engagement, follower, and commerce performance over a date range."
+},
+{
+  "id": "mcp:fastmoss__ad_search",
+  "title": "FastMoss · 寻找广告素材",
+  "text": "按市场、类目、落地页、花费、投产比等条件筛选广告。\n工具名称：ad_search\n必填参数：无\n可选参数：filter、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "ad_type": {
+            "description": "Ad type: 1 TikTok Shop commerce ad, 2 non-commerce/planting ad.",
+            "type": "integer"
+          },
+          "category_l1_id": {
+            "description": "Level-1 product category ID.",
+            "type": "integer"
+          },
+          "category_l2_id": {
+            "description": "Level-2 product category ID.",
+            "type": "integer"
+          },
+          "category_l3_id": {
+            "description": "Level-3 product category ID.",
+            "type": "integer"
+          },
+          "estimated_ad_spend_range": {
+            "description": "Estimated ad spend range in the form {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "keywords": {
+            "description": "Search keywords for ad caption, product, creator, or shop clues.",
+            "type": "string"
+          },
+          "last_seen_ad_date_range": {
+            "description": "Last-seen ad date range in the form {\"start_date\": \"YYYY-MM-DD\", \"end_date\": \"YYYY-MM-DD\"}.",
+            "properties": {
+              "end_date": {
+                "description": "End date, YYYY-MM-DD.",
+                "type": "string"
+              },
+              "start_date": {
+                "description": "Start date, YYYY-MM-DD.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "observed_active_days_range": {
+            "description": "Range for the number of days the ad was observed as active, in the form {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "play_count_range": {
+            "description": "Video play-count range in the form {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "region": {
+            "description": "Country or region code where the ad is detected, e.g. US, ID, VN.",
+            "type": "string"
+          },
+          "roas_range": {
+            "description": "ROAS range as a multiplier, not a percent. Example: {\"min\":2,\"max\":5} means ROAS 2x-5x.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "video_create_date_range": {
+            "description": "Video publish-date range in the form {\"start_date\": \"YYYY-MM-DD\", \"end_date\": \"YYYY-MM-DD\"}.",
+            "properties": {
+              "end_date": {
+                "description": "End date, YYYY-MM-DD.",
+                "type": "string"
+              },
+              "start_date": {
+                "description": "Start date, YYYY-MM-DD.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "description": "Sort field: last_seen_ad_date, first_seen_ad_date, play_count, estimated_ad_spend, roas, units_sold, gmv, or observed_active_days.",
+              "enum": [
+                "estimated_ad_spend",
+                "first_seen_ad_date",
+                "gmv",
+                "last_seen_ad_date",
+                "observed_active_days",
+                "play_count",
+                "roas",
+                "units_sold"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "description": "Sort direction: asc or desc. Default desc.",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants active ad creatives or needs to filter ads by country, category, landing page, spend, ROAS, plays, or run days. Returns ad, creator, shop, products, and performance sections."
+},
+{
+  "id": "mcp:fastmoss__agency_creator_analysis",
+  "title": "FastMoss · 分析机构达人结构",
+  "text": "查看机构的达人分布、粉丝量级和合作达人明细。\n工具名称：agency_creator_analysis\n必填参数：filter\n可选参数：orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "agency_id": {
+            "description": "Unique MCN agency ID; use agency_search first when only the agency name is known.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "default": 28,
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "enum": [
+              28,
+              7,
+              90
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "agency_id"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "description": "Field parameter.",
+              "enum": [
+                "agency_collaboration_gmv",
+                "agency_collaboration_units_sold",
+                "follower_count"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "description": "Order parameter.",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants agency creator structure, follower tiers, and individual collaborators. Returns distributions and a paginated creator list."
+},
+{
+  "id": "mcp:fastmoss__agency_product_analysis",
+  "title": "FastMoss · 分析机构带货结构",
+  "text": "查看机构推广商品的类目与价格带分布。\n工具名称：agency_product_analysis\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "agency_id": {
+            "description": "Unique MCN agency ID; use agency_search first when only the agency name is known.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "default": 28,
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "enum": [
+              28,
+              7,
+              90
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "agency_id"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use for agency product-category and price-band structure. Use agency_product_list for individual products."
+},
+{
+  "id": "mcp:fastmoss__agency_product_list",
+  "title": "FastMoss · 查看机构带货商品",
+  "text": "指定机构，按类目、价格、时段等条件查看商品明细。\n工具名称：agency_product_list\n必填参数：filter\n可选参数：orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "agency_id": {
+            "description": "Unique MCN agency ID; use agency_search first when only the agency name is known.",
+            "type": "string"
+          },
+          "maximum_price": {
+            "description": "Inclusive product-price upper bound; currency follows the agency market.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "minimum_price": {
+            "description": "Inclusive product-price lower bound; currency follows the agency market.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "product_category_id": {
+            "description": "Product category ID.",
+            "type": "integer"
+          },
+          "time_range_days": {
+            "default": 28,
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "enum": [
+              28,
+              7,
+              90
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "agency_id"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "description": "Field parameter.",
+              "enum": [
+                "agency_collaboration_gmv",
+                "agency_collaboration_units_sold"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "description": "Order parameter.",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants individual products promoted through an agency. Supports category, price, period, sorting, and pagination."
+},
+{
+  "id": "mcp:fastmoss__agency_profile_overview",
+  "title": "FastMoss · 查看机构经营概况",
+  "text": "指定机构，查看资料、历史表现及近 7、28、90 天数据。\n工具名称：agency_profile_overview\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "agency_id": {
+            "description": "Unique MCN agency ID; use agency_search first when only the agency name is known.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "default": 28,
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "enum": [
+              28,
+              7,
+              90
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "agency_id"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants an agency profile, historical performance, and recent 7/28/90-day data overview."
+},
+{
+  "id": "mcp:fastmoss__agency_rank_top",
+  "title": "FastMoss · 浏览头部机构榜",
+  "text": "选择市场，查看周度或月度机构排名。\n工具名称：agency_rank_top\n必填参数：filter\n可选参数：orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "date_type": {
+            "default": "week",
+            "description": "Ranking period: day, week, or month; MCN agency rankings support only week/month.",
+            "enum": [
+              "month",
+              "week"
+            ],
+            "type": "string"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "description": "Field parameter.",
+              "enum": [
+                "collaborating_creator_count",
+                "collaborating_product_count",
+                "estimated_commission_amount",
+                "gmv"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "description": "Order parameter.",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants leading MCN agencies in a market. Returns weekly or monthly agency rankings and period performance."
+},
+{
+  "id": "mcp:fastmoss__agency_search",
+  "title": "FastMoss · 寻找 MCN 机构",
+  "text": "按机构名称或市场线索查找机构，查看近期表现。\n工具名称：agency_search\n必填参数：filter\n可选参数：orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          },
+          "search_keyword": {
+            "description": "Agency-name keyword, maximum 120 characters.",
+            "maxLength": 120,
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "description": "Field parameter.",
+              "enum": [
+                "recent_7d_gmv"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "description": "Order parameter.",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user has an agency name or market clue but no agency_id. Returns matching agencies and recent 7-day performance."
+},
+{
+  "id": "mcp:fastmoss__agency_shop_analysis",
+  "title": "FastMoss · 查看机构合作店铺",
+  "text": "查看合作店铺数量及各店铺表现。\n工具名称：agency_shop_analysis\n必填参数：filter\n可选参数：orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "agency_id": {
+            "description": "Unique MCN agency ID; use agency_search first when only the agency name is known.",
+            "type": "string"
+          },
+          "product_category_id": {
+            "description": "Product category ID.",
+            "type": "integer"
+          },
+          "time_range_days": {
+            "default": 28,
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "enum": [
+              28,
+              7,
+              90
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "agency_id"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "description": "Field parameter.",
+              "enum": [
+                "agency_collaboration_gmv",
+                "agency_collaboration_units_sold",
+                "collaborating_product_count"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "description": "Order parameter.",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants agency collaborating-shop totals and individual shop performance."
+},
+{
+  "id": "mcp:fastmoss__creator_advanced_search",
+  "title": "FastMoss · 达人高级搜索",
+  "text": "按达人等级、受众、视频播放量和履约率等条件组合筛选 TikTok 达人，默认查询近 28 天。\n工具名称：creator_advanced_search\n必填参数：region\n可选参数：category、date_type、end_date、filter、orderby、page、pagesize、start_date",
+  "inputSchema": {
+    "properties": {
+      "category": {
+        "description": "Level-3 product category IDs",
+        "items": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "type": "string"
+        },
+        "maxItems": 200,
+        "minItems": 1,
+        "type": "array"
+      },
+      "date_type": {
+        "description": "1 yesterday, 7/28 recent days (default 28). Shops may fall back to earlier dates. Use the returned window.",
+        "enum": [
+          1,
+          28,
+          7
+        ],
+        "type": "integer"
+      },
+      "end_date": {
+        "description": "YYYY-MM-DD. Send both dates, inclusive, up to 30 days; omit date_type.",
+        "format": "date",
+        "type": "string"
+      },
+      "filter": {
+        "additionalProperties": false,
+        "description": "Combine filters with AND. Provide min (inclusive) and/or max (exclusive). Use 20 for 20%.",
+        "properties": {
+          "avg_video_views_range": {
+            "additionalProperties": false,
+            "description": "Average video views",
+            "minProperties": 1,
+            "properties": {
+              "max": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "min": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "contact_method": {
+            "description": "Has any selected method: 3 email, 4 WhatsApp",
+            "items": {
+              "enum": [
+                3,
+                4
+              ],
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "creator_debut_time": {
+            "description": "First video published (not first sale): 1 last 7 days, 2 last 28, 3 last 90, 4 over 90 days ago",
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "type": "integer"
+          },
+          "creator_level": {
+            "description": "Level based on 28-day GMV regardless of selected dates",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "type": "integer"
+            },
+            "maxItems": 7,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "engagement_rate_range": {
+            "additionalProperties": false,
+            "description": "Engagement (%)",
+            "minProperties": 1,
+            "properties": {
+              "max": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "min": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "follower_gender_type": {
+            "description": "Audience: 0 mostly female, 1 mostly male",
+            "enum": [
+              0,
+              1
+            ],
+            "type": "integer"
+          },
+          "fulfillment_rate_range": {
+            "additionalProperties": false,
+            "description": "Fulfillment (%); max 100 includes 100, excludes unavailable data",
+            "minProperties": 1,
+            "properties": {
+              "max": {
+                "maximum": 100,
+                "minimum": 0,
+                "type": "number"
+              },
+              "min": {
+                "maximum": 100,
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "gmv_range": {
+            "additionalProperties": false,
+            "description": "Period GMV in market currency",
+            "minProperties": 1,
+            "properties": {
+              "max": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "min": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "gmv_trending_up": {
+            "description": "1 positive growth, 0 any",
+            "enum": [
+              0,
+              1
+            ],
+            "type": "integer"
+          },
+          "is_mcn_creator": {
+            "description": "MCN signed: 1 yes, 2 no",
+            "enum": [
+              1,
+              2
+            ],
+            "type": "integer"
+          },
+          "sales_format": {
+            "description": "1 video, 2 LIVE",
+            "enum": [
+              1,
+              2
+            ],
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "orderby": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "default": "gmv",
+            "enum": [
+              "avg_video_views",
+              "creator_debut_time",
+              "creator_level",
+              "engagement_rate",
+              "fulfillment_rate",
+              "gmv",
+              "gmv_growth_rate"
+            ],
+            "type": "string"
+          },
+          "order": {
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "field"
+        ],
+        "type": "object"
+      },
+      "page": {
+        "default": 1,
+        "maximum": 10,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "maximum": 10,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "region": {
+        "description": "Single market, e.g. US",
+        "pattern": "^[A-Za-z]{2}$",
+        "type": "string"
+      },
+      "start_date": {
+        "description": "YYYY-MM-DD. Send both dates, inclusive, up to 30 days; omit date_type.",
+        "format": "date",
+        "type": "string"
+      }
+    },
+    "required": [
+      "region"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "Pro/Max, 2 credits per nonempty page. Use creator_search for simple lookups. Combine sales, audience, level and contact availability (no contact details). Defaults to 28 days. High conversion means levels 3–7 and fulfillment 60–100%, not a conversion metric. TikTok lifetime fulfillment updates about every two weeks, ~11% US coverage; null means unavailable, not zero."
+},
+{
+  "id": "mcp:fastmoss__creator_cargo_summary",
+  "title": "FastMoss · 分析达人带货方式",
+  "text": "查看达人的视频、直播带货构成及主要商品类目。\n工具名称：creator_cargo_summary\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "uid": {
+            "description": "Creator UID; use creator_search first if only a handle/nickname is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants a creator video-vs-live selling split and main promoted categories."
+},
+{
+  "id": "mcp:fastmoss__creator_data_trends",
+  "title": "FastMoss · 跟踪达人成长趋势",
+  "text": "指定达人和指标，查看粉丝、互动或带货数据的每日变化。\n工具名称：creator_data_trends\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "end_date": {
+            "description": "End date, YYYY-MM-DD; must be supplied together with start_date.",
+            "type": "string"
+          },
+          "field_type": {
+            "description": "Metric: follower_change/play/like/comment/collect_count/share/units_sold/gmv; video_*=video commerce, live_*=live commerce, showcase_*=showcase commerce.",
+            "enum": [
+              "collect_count",
+              "comment_count",
+              "follower_change",
+              "gmv",
+              "like_count",
+              "live_gmv",
+              "live_units_sold",
+              "play_count",
+              "share_count",
+              "showcase_gmv",
+              "showcase_units_sold",
+              "units_sold",
+              "video_gmv",
+              "video_units_sold"
+            ],
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Start date, YYYY-MM-DD; must be supplied together with end_date.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "default": 28,
+            "description": "Time range in days. Allowed values: 7, 14, 28, 90; when start_date and end_date are both provided, they take precedence; default 28 applies only without that date pair.",
+            "enum": [
+              14,
+              28,
+              7,
+              90
+            ],
+            "type": "integer"
+          },
+          "uid": {
+            "description": "Creator UID; use creator_search first if only a handle/nickname is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field_type",
+          "uid"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user asks about creator follower, engagement, or commerce trends. Select field_type; returns daily series and period totals."
+},
+{
+  "id": "mcp:fastmoss__creator_fans_distribution",
+  "title": "FastMoss · 分析达人粉丝画像",
+  "text": "指定达人，查看粉丝年龄、性别和地区等分布。\n工具名称：creator_fans_distribution\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "uid": {
+            "description": "Creator UID; use creator_search first if only a handle/nickname is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants to check whether a creator audience matches a target market. Returns age, gender, location, and top segments."
+},
+{
+  "id": "mcp:fastmoss__creator_live_list",
+  "title": "FastMoss · 查看达人直播列表",
+  "text": "指定达人，分页查看其相关直播。\n工具名称：creator_live_list\n必填参数：filter\n可选参数：page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "uid": {
+            "description": "Creator UID; use creator_search first if only a handle/nickname is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ],
+        "type": "object"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Get a paginated TikTok creator list with supported filters."
+},
+{
+  "id": "mcp:fastmoss__creator_product_list",
+  "title": "FastMoss · 查看达人橱窗商品",
+  "text": "指定达人，查看商品成交额、销量、类目、价格和佣金等数据。\n工具名称：creator_product_list\n必填参数：filter\n可选参数：orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_id": {
+            "description": "First-level product category ID only; second-level or third-level category IDs are not supported.",
+            "type": "integer"
+          },
+          "time_range_days": {
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "type": "string"
+          },
+          "uid": {
+            "description": "Creator UID; use creator_search first if only a handle/nickname is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options. Only the first sort rule takes effect. Fields: units_sold, gmv, commission_rate_percent.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "commission_rate_percent",
+                "gmv",
+                "units_sold"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants a creator showcase product list. Returns product GMV, units sold, category, price, commission, shop info, and time_range_days."
+},
+{
+  "id": "mcp:fastmoss__creator_profile_overview",
+  "title": "FastMoss · 查看达人经营概况",
+  "text": "指定达人，获取账号资料和表现概览；成交额、排名等按返回口径理解。\n工具名称：creator_profile_overview\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "lang": {
+            "description": "Language. Default EN_US, optional ZH_CN.",
+            "type": "string"
+          },
+          "uid": {
+            "description": "Creator UID; use creator_search first if only a handle/nickname is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants a creator snapshot or partnership check. Returns profile and performance_overview; GMV/rankings are mostly historical cumulative, so use creator_search day28_gmv for current activity."
+},
+{
+  "id": "mcp:fastmoss__creator_rank_top_ecommerce",
+  "title": "FastMoss · 浏览带货达人榜",
+  "text": "查看带货达人排名及相应指标。\n工具名称：creator_rank_top_ecommerce\n必填参数：无\n可选参数：filter、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "account_type": {
+            "description": "Account type parameter.",
+            "type": "integer"
+          },
+          "creator_category_id": {
+            "description": "Creator category ID.",
+            "type": "integer"
+          },
+          "date_type": {
+            "description": "Ranking period: day, week, or month; MCN agency rankings support only week/month.",
+            "enum": [
+              "day",
+              "month",
+              "week"
+            ],
+            "type": "string"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "ecommerce_type": {
+            "description": "Ecommerce type parameter.",
+            "type": "integer"
+          },
+          "product_category_id": {
+            "description": "Product category ID.",
+            "type": "integer"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date_type",
+          "date_value"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "creator_usd_gmv",
+                "live_usd_gmv",
+                "video_usd_gmv"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants top ecommerce creators. Returns creator and ranking_metrics; date_value is returned as YYYY-Www for weekly rankings."
+},
+{
+  "id": "mcp:fastmoss__creator_rank_top_followers",
+  "title": "FastMoss · 查看达人粉丝榜",
+  "text": "按粉丝规模查看达人排名和粉丝指标。\n工具名称：creator_rank_top_followers\n必填参数：无\n可选参数：filter、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_id": {
+            "description": "Category ID; confirm category first if only a category name is known.",
+            "type": "integer"
+          },
+          "date_type": {
+            "description": "Ranking period: day, week, or month; MCN agency rankings support only week/month.",
+            "enum": [
+              "day",
+              "month",
+              "week"
+            ],
+            "type": "string"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date_type",
+          "date_value"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "follower_count"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants the largest creators by follower count. Returns creator and follower_metrics. Requires Pro or Max and costs 3 credits."
+},
+{
+  "id": "mcp:fastmoss__creator_rank_top_growth",
+  "title": "FastMoss · 寻找快速成长达人",
+  "text": "查看达人成长榜及增长指标。\n工具名称：creator_rank_top_growth\n必填参数：无\n可选参数：filter、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_id": {
+            "description": "Category ID; confirm category first if only a category name is known.",
+            "type": "integer"
+          },
+          "date_type": {
+            "description": "Ranking period: day, week, or month; MCN agency rankings support only week/month.",
+            "enum": [
+              "day",
+              "month",
+              "week"
+            ],
+            "type": "string"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          },
+          "verify_type": {
+            "description": "Verification type: 1 regular creators, 2 Blue V creators.",
+            "enum": [
+              1,
+              2
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "date_type",
+          "date_value"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "follower_inc_count"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants fast-growing creators. Returns creator and growth_metrics; date_value is returned as YYYY-Www for weekly rankings."
+},
+{
+  "id": "mcp:fastmoss__creator_rank_top_potential",
+  "title": "FastMoss · 寻找潜力带货达人",
+  "text": "查看潜力达人榜、相关表现与受众概况。\n工具名称：creator_rank_top_potential\n必填参数：无\n可选参数：filter、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_path": {
+            "description": "Category path from level 1 to level 3, e.g. [100, 200, 300].",
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "creator_category_id": {
+            "description": "Creator category ID.",
+            "type": "integer"
+          },
+          "date_type": {
+            "description": "Ranking period: day, week, or month; MCN agency rankings support only week/month.",
+            "enum": [
+              "day",
+              "month",
+              "week"
+            ],
+            "type": "string"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "ecommerce_type": {
+            "description": "Ecommerce type parameter.",
+            "type": "integer"
+          },
+          "follower_age_type": {
+            "description": "Follower age: 1=18-24, 2=25-34, 3=35+.",
+            "type": "object"
+          },
+          "follower_count_range": {
+            "description": "Follower count range: {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "follower_gender_type": {
+            "description": "Follower gender type parameter.",
+            "type": "integer"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date_type",
+          "date_value"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "potential_index"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants creators with ecommerce potential. Returns creator, potential_metrics, and audience_summary; date_value is returned as YYYY-Www for weekly rankings."
+},
+{
+  "id": "mcp:fastmoss__creator_search",
+  "title": "FastMoss · 寻找合作达人",
+  "text": "按昵称、关键词、达人类型、商品类目或地区查找达人。\n工具名称：creator_search\n必填参数：无\n可选参数：filter、keywords、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "creator_category_id": {
+            "description": "Creator category ID; do not confuse it with promoted-product category IDs.",
+            "type": "integer"
+          },
+          "creator_type": {
+            "description": "Creator type: 1 personal, 2 shop.",
+            "type": "integer"
+          },
+          "follower_age_type": {
+            "description": "Follower age: 1=18-24, 2=25-34, 3=35+.",
+            "type": "integer"
+          },
+          "follower_gender_type": {
+            "description": "Follower gender type parameter.",
+            "type": "integer"
+          },
+          "follower_range": {
+            "description": "Follower count range: {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "is_ecommerce_creator": {
+            "description": "Is ecommerce creator parameter.",
+            "type": "boolean"
+          },
+          "is_mcn_creator": {
+            "description": "Is mcn creator parameter.",
+            "type": "boolean"
+          },
+          "product_category_l1_id": {
+            "description": "Level-1 promoted-product category ID.",
+            "type": "integer"
+          },
+          "product_category_l2_id": {
+            "description": "Level-2 promoted-product category ID.",
+            "type": "integer"
+          },
+          "product_category_l3_id": {
+            "description": "Level-3 promoted-product category ID.",
+            "type": "integer"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          },
+          "uid": {
+            "description": "Creator UID; use creator_search first if only a handle/nickname is known.",
+            "type": "string"
+          },
+          "unique_id": {
+            "description": "Unique id.",
+            "type": "string"
+          },
+          "verify_type": {
+            "description": "Verification type: 1 regular creators, 2 Blue V creators.",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "keywords": {
+        "description": "Search keywords: product, shop, creator, video, live, or category terms.",
+        "type": "string"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "day28_follower_count",
+                "day28_gmv",
+                "day28_units_sold",
+                "follower_count",
+                "video_avg_digg_count",
+                "video_avg_play_count",
+                "video_count"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user has no UID and provides a nickname, keyword, creator category, promoted-product category, or region. Returns creator, commerce_summary, and audience_summary; day28_gmv is the key current-activity metric for tiering; has_email as a boolean, not the email address itself."
+},
+{
+  "id": "mcp:fastmoss__creator_shop_list",
+  "title": "FastMoss · 查看达人合作店铺",
+  "text": "指定达人，分页查看其关联的店铺。\n工具名称：creator_shop_list\n必填参数：filter\n可选参数：orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "uid": {
+            "description": "Creator UID; use creator_search first if only a handle/nickname is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "product_count",
+                "sale_amount",
+                "sold_count"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Get a paginated TikTok creator list with supported filters."
+},
+{
+  "id": "mcp:fastmoss__creator_similar",
+  "title": "FastMoss · 查找相似达人",
+  "text": "指定达人，查看相似达人列表。\n工具名称：creator_similar\n必填参数：filter\n可选参数：page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "uid": {
+            "description": "Creator UID; use creator_search first if only a handle/nickname is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ],
+        "type": "object"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Get TikTok creator data."
+},
+{
+  "id": "mcp:fastmoss__creator_video_analysis",
+  "title": "FastMoss · 分析达人内容方向",
+  "text": "指定达人，查看内容标签和带货视频列表。\n工具名称：creator_video_analysis\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "end_date": {
+            "description": "End date, YYYY-MM-DD.",
+            "type": "string"
+          },
+          "orderby": {
+            "description": "Sort options.",
+            "items": {
+              "properties": {
+                "field": {
+                  "enum": [
+                    "comment_count",
+                    "create_time",
+                    "digg_count",
+                    "play_count",
+                    "sale_amount",
+                    "share_count",
+                    "sold_count"
+                  ],
+                  "type": "string"
+                },
+                "order": {
+                  "default": "desc",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ],
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "page": {
+            "default": 1,
+            "description": "Page number. Default 1, max 500.",
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "pagesize": {
+            "description": "Page size. Default 10, max 10.",
+            "maximum": 10,
+            "type": "integer"
+          },
+          "start_date": {
+            "description": "Start date, YYYY-MM-DD.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "enum": [
+              14,
+              28,
+              7,
+              90
+            ],
+            "type": "integer"
+          },
+          "type": {
+            "description": "Type parameter.",
+            "type": "string"
+          },
+          "uid": {
+            "description": "Creator UID; use creator_search first if only a handle/nickname is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants creator content direction, tags, and selling videos. Returns video_tag_summary and video_list with interaction_rate_percent and linked_products so the model does not confuse video performance with product performance."
+},
+{
+  "id": "mcp:fastmoss__fastmoss_detail_url_examples",
+  "title": "FastMoss · 获取详情页链接示例",
+  "text": "获取商品、达人、店铺、视频和直播详情页的链接示例。\n工具名称：fastmoss_detail_url_examples\n必填参数：无\n可选参数：无",
+  "inputSchema": {
+    "properties": {},
+    "type": "object"
+  },
+  "toolDescription": "Use when the AI needs FastMoss detail-page links. Takes no arguments and returns product, creator, shop, video, and live URL templates."
+},
+{
+  "id": "mcp:fastmoss__live_detail_analysis",
+  "title": "FastMoss · 分析单场直播",
+  "text": "指定直播场次，查看主播、关键表现与商品类目构成。\n工具名称：live_detail_analysis\n必填参数：filter\n可选参数：lang",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "room_id": {
+            "description": "Live room ID; use live_search first if only a title/host/shop is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "room_id"
+        ],
+        "type": "object"
+      },
+      "lang": {
+        "description": "Language. Default EN_US, optional ZH_CN.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants one live session info, creator, key performance, and category breakdown."
+},
+{
+  "id": "mcp:fastmoss__live_products_list",
+  "title": "FastMoss · 查看直播带货商品",
+  "text": "指定直播场次，查看商品及直播销量、成交额。\n工具名称：live_products_list\n必填参数：filter\n可选参数：lang、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_id": {
+            "description": "Product category ID; omit it to include all categories. Passing 1 also means all.",
+            "type": "integer"
+          },
+          "room_id": {
+            "description": "Live room ID; use live_search first if only a title/host/shop is known.",
+            "type": "string"
+          },
+          "seller_id": {
+            "description": "Shop seller_id; omit it to include all shops. Passing 1 also means all.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "room_id"
+        ],
+        "type": "object"
+      },
+      "lang": {
+        "description": "Language. Default EN_US, optional ZH_CN.",
+        "type": "string"
+      },
+      "orderby": {
+        "description": "Sort options; only the first sort rule takes effect. Fields: units_sold, gmv.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "gmv",
+                "units_sold"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10; timeline snapshots are returned only when pagesize <= 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants products sold in a live session or high GMV/units within this live session. Returns live_units_sold, live_gmv, commission_rate_percent, sales_timeline only when pagesize <= 10, and shop_cumulative_units_sold."
+},
+{
+  "id": "mcp:fastmoss__live_rank_top_creator",
+  "title": "FastMoss · 查看直播带货达人榜",
+  "text": "选择已结束的统计周期，查看直播带货达人排名，默认按直播销量排序。\n工具名称：live_rank_top_creator\n必填参数：无\n可选参数：filter、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "creator_category_id": {
+            "description": "Creator category ID.",
+            "type": "integer"
+          },
+          "date_type": {
+            "description": "Ranking period: day, week, or month; MCN agency rankings support only week/month.",
+            "enum": [
+              "day",
+              "month",
+              "week"
+            ],
+            "type": "string"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "product_category_id": {
+            "description": "Product category ID.",
+            "type": "integer"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date_type",
+          "date_value"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "gmv",
+                "units_sold"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants creators with the strongest livestream sales. Defaults to livestream units sold. Requires Pro or Max and costs 3 credits."
+},
+{
+  "id": "mcp:fastmoss__live_rank_top_product",
+  "title": "FastMoss · 查看直播热销商品榜",
+  "text": "选择已结束的统计周期，查看直播商品排名，默认按直播销量排序。\n工具名称：live_rank_top_product\n必填参数：无\n可选参数：filter、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_id": {
+            "description": "Category ID; confirm category first if only a category name is known.",
+            "type": "integer"
+          },
+          "date_type": {
+            "description": "Ranking period: day, week, or month; MCN agency rankings support only week/month.",
+            "enum": [
+              "day",
+              "month",
+              "week"
+            ],
+            "type": "string"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date_type",
+          "date_value"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "gmv",
+                "live_count",
+                "units_sold"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants products that sold best in livestreams. Defaults to livestream units sold. Requires Pro or Max and costs 1 credit."
+},
+{
+  "id": "mcp:fastmoss__live_search",
+  "title": "FastMoss · 寻找直播场次",
+  "text": "按标题、主播或店铺查找直播。\n工具名称：live_search\n必填参数：无\n可选参数：filter、keywords、lang、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "creator_category": {
+            "description": "Creator category ID.",
+            "type": "integer"
+          },
+          "follower_range": {
+            "description": "Follower count range: {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "live_type": {
+            "description": "Live type: 1 shop live, 2 creator live.",
+            "type": "integer"
+          },
+          "product_category": {
+            "description": "Product category ID.",
+            "type": "integer"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          },
+          "room_id": {
+            "description": "Live room ID; use live_search first if only a title/host/shop is known.",
+            "type": "string"
+          },
+          "sold_range": {
+            "description": "Sold range range in the form {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "start_time": {
+            "description": "Live start-time range object with Unix timestamps, e.g. {\"min\":1742976585,\"max\":1742976585}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "integer"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "viewer_range": {
+            "description": "Viewer range range in the form {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "start_time"
+        ],
+        "type": "object"
+      },
+      "keywords": {
+        "description": "Search keywords: product, shop, creator, video, live, or category terms.",
+        "type": "string"
+      },
+      "lang": {
+        "description": "Language. Default EN_US, optional ZH_CN.",
+        "type": "string"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "start_time",
+                "total_gmv",
+                "total_units_sold",
+                "total_viewer_count"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user has no room_id and provides a live title, host, or shop. Returns live, creator, and performance_summary."
+},
+{
+  "id": "mcp:fastmoss__market_category_analysis",
+  "title": "FastMoss · 分析类目机会",
+  "text": "指定类目与分析类型，查看市场规模、增长和竞争等指标。\n工具名称：market_category_analysis\n必填参数：analysis_type、filter\n可选参数：lang",
+  "inputSchema": {
+    "properties": {
+      "analysis_type": {
+        "description": "Analysis type parameter.",
+        "enum": [
+          "basic_metrics",
+          "price_distribution",
+          "sales_trends"
+        ],
+        "type": "string"
+      },
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_id": {
+            "description": "Product category ID. Only level-1 category IDs are supported; level-2 or level-3 category IDs are not supported. Default -100 means all categories.",
+            "type": "integer"
+          },
+          "date_type": {
+            "description": "Ranking period: day, week, or month; MCN agency rankings support only week/month.",
+            "type": "string"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "lang": {
+        "description": "Language. Default EN_US, optional ZH_CN.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "analysis_type",
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants category size, growth, competition, or opportunity. analysis_type basic_metrics returns category, scale_metrics, growth_metrics, concentration_metrics; sales_trends returns currency_code, trend_series with category_gmv and summary_metrics.category_gmv_total summed over returned rows (monthly trends include whole weeks that may cross months); price_distribution returns sales_price_distribution with left-open right-closed price bands and sub_category_units_sold_total."
+},
+{
+  "id": "mcp:fastmoss__market_category_author_sales_matrix",
+  "title": "FastMoss · 分析类目达人贡献",
+  "text": "指定类目，按达人粉丝量级查看人数、成交额和贡献占比。\n工具名称：market_category_author_sales_matrix\n必填参数：无\n可选参数：filter、lang",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_id": {
+            "description": "Category ID; confirm category first if only a category name is known.",
+            "type": "integer"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          },
+          "sold_type": {
+            "description": "Sold type parameter.",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "lang": {
+        "description": "Language. Default EN_US, optional ZH_CN.",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants category sales contribution by creator follower_tier. Returns creator_count, category_gmv, gmv_share_percent, units_sold, and avg_creator_gmv."
+},
+{
+  "id": "mcp:fastmoss__market_category_ranking",
+  "title": "FastMoss · 浏览类目榜单",
+  "text": "选择已结束的统计周期，查看一级类目或指定一级类目的子类目排名、增长和集中度。\n工具名称：market_category_ranking\n必填参数：无\n可选参数：filter、lang、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_id": {
+            "description": "Parent category ID. Only level-1 category IDs are supported; level-2 or level-3 category IDs are not supported. Omit it or set -100 for level-1 ranking, or pass a level-1 category for its level-2 ranking.",
+            "type": "integer"
+          },
+          "date_type": {
+            "description": "Ranking period: day, week, or month; MCN agency rankings support only week/month.",
+            "type": "string"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "lang": {
+        "description": "Language. Default EN_US, optional ZH_CN.",
+        "type": "string"
+      },
+      "orderby": {
+        "description": "Sort options. Only the first sort rule takes effect. Use ranking fields such as category_units_sold.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "category_gmv_yoy_percent",
+                "category_units_sold",
+                "category_units_sold_yoy_percent",
+                "top_10_shops_units_sold_share_percent",
+                "top_50_products_units_sold_share_percent"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants category ranking, growth, or concentration. Returns ranking_scope, currency_code and ranked_categories with period category_gmv and category_gmv_yoy_percent; no category_id means level-1 category ranking, and a level-1 category_id means level-2 subcategory ranking."
+},
+{
+  "id": "mcp:fastmoss__product_advanced_search",
+  "title": "FastMoss · 商品高级搜索",
+  "text": "按销售额增速、评分、销售渠道和配送方式等条件组合筛选 TikTok 商品，默认查询近 28 天。\n工具名称：product_advanced_search\n必填参数：region\n可选参数：category、date_type、end_date、filter、orderby、page、pagesize、start_date",
+  "inputSchema": {
+    "properties": {
+      "category": {
+        "description": "Level-3 product category IDs",
+        "items": {
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "type": "string"
+        },
+        "maxItems": 200,
+        "minItems": 1,
+        "type": "array"
+      },
+      "date_type": {
+        "description": "1 yesterday, 7/28 recent days (default 28). Shops may fall back to earlier dates. Use the returned window.",
+        "enum": [
+          1,
+          28,
+          7
+        ],
+        "type": "integer"
+      },
+      "end_date": {
+        "description": "YYYY-MM-DD. Send both dates, inclusive, up to 32 days; omit date_type.",
+        "format": "date",
+        "type": "string"
+      },
+      "filter": {
+        "additionalProperties": false,
+        "description": "Combine filters with AND. Provide min (inclusive) and/or max (exclusive). Use 20 for 20%.",
+        "properties": {
+          "creator_count_range": {
+            "additionalProperties": false,
+            "description": "Lifetime creator count",
+            "minProperties": 1,
+            "properties": {
+              "max": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "min": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "delivery_option": {
+            "description": "1 local, 2 global",
+            "enum": [
+              1,
+              2
+            ],
+            "type": "integer"
+          },
+          "gmv_range": {
+            "additionalProperties": false,
+            "description": "Period GMV in market currency",
+            "minProperties": 1,
+            "properties": {
+              "max": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "min": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "growth_rate_range": {
+            "additionalProperties": false,
+            "description": "GMV growth vs previous period (%)",
+            "minProperties": 1,
+            "properties": {
+              "max": {
+                "type": "number"
+              },
+              "min": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "product_rating_range": {
+            "additionalProperties": false,
+            "description": "Product rating",
+            "minProperties": 1,
+            "properties": {
+              "max": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "number"
+              },
+              "min": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "sale_channel": {
+            "description": "1 self-operated, 2 creator",
+            "enum": [
+              1,
+              2
+            ],
+            "type": "integer"
+          },
+          "sales_format": {
+            "description": "1 video, 2 LIVE, 3 product card (omit sale_channel)",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "seller_type": {
+            "description": "1 local, 2 cross-border, 3 fully managed",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "video_count_range": {
+            "additionalProperties": false,
+            "description": "Video count during period",
+            "minProperties": 1,
+            "properties": {
+              "max": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "min": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "orderby": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "default": "gmv",
+            "enum": [
+              "creator_count",
+              "gmv",
+              "gmv_growth_rate",
+              "video_count"
+            ],
+            "type": "string"
+          },
+          "order": {
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "field"
+        ],
+        "type": "object"
+      },
+      "page": {
+        "default": 1,
+        "maximum": 10,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "maximum": 10,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "region": {
+        "description": "Single market, e.g. US",
+        "pattern": "^[A-Za-z]{2}$",
+        "type": "string"
+      },
+      "start_date": {
+        "description": "YYYY-MM-DD. Send both dates, inclusive, up to 32 days; omit date_type.",
+        "format": "date",
+        "type": "string"
+      }
+    },
+    "required": [
+      "region"
+    ],
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "toolDescription": "Pro/Max, 2 credits per nonempty page. Use product_search for simple lookups. Combine GMV growth, sales format, channel, rating, lifetime creator count, period videos, seller and delivery filters. Defaults to 28 days."
+},
+{
+  "id": "mcp:fastmoss__product_category_info",
+  "title": "FastMoss · 查看商品类目结构",
+  "text": "获取类目树和层级，辅助选择查询范围。\n工具名称：product_category_info\n必填参数：无\n可选参数：无",
+  "inputSchema": {
+    "properties": {},
+    "type": "object"
+  },
+  "toolDescription": "Use when the user needs the product category tree or category levels. Prefer search_category_by_words for natural-language category terms."
+},
+{
+  "id": "mcp:fastmoss__product_creator_analysis",
+  "title": "FastMoss · 寻找商品合作达人",
+  "text": "指定商品，查看带货达人及其粉丝量级分布。\n工具名称：product_creator_analysis\n必填参数：filter\n可选参数：orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "product_id": {
+            "description": "Product ID; use product_search first if only a product name is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "creator_total_like_count",
+                "follower_count",
+                "product_gmv",
+                "product_units_sold"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants who sells a product or the creator structure. Returns creator_summary with follower_tier_distribution and creator_category_distribution, plus linked_creators with creator, product_contribution, creator_cumulative_performance, and audience_summary."
+},
+{
+  "id": "mcp:fastmoss__product_detail_info",
+  "title": "FastMoss · 查看商品基本资料",
+  "text": "指定商品，查看店铺、价格、评分、物流、图片和广告状态等资料。\n工具名称：product_detail_info\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "product_id": {
+            "description": "Product ID; use product_search first if only a product name is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants product basics, shop, price, rating, logistics, images, or ad status. Returns product and shop; detail_url points to TikTok."
+},
+{
+  "id": "mcp:fastmoss__product_investment",
+  "title": "FastMoss · 分析商品广告投放",
+  "text": "指定商品，查看广告花费、投产比及每日付费流量变化。\n工具名称：product_investment\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "product_id": {
+            "description": "Product ID; use product_search first if only a product name is known.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user asks about product ads, spend, ROAS, or daily paid-traffic changes. Returns ad_performance_summary and daily_ad_performance_trend; ad_gmv is ad-attributed."
+},
+{
+  "id": "mcp:fastmoss__product_live_list",
+  "title": "FastMoss · 查看商品关联直播",
+  "text": "指定商品，分页查看相关带货直播。\n工具名称：product_live_list\n必填参数：filter\n可选参数：orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "product_id": {
+            "description": "Product ID; use product_search first if only a product name is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "inc_sale_amount",
+                "inc_sold_count"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Get a paginated TikTok product list with supported filters."
+},
+{
+  "id": "mcp:fastmoss__product_overview",
+  "title": "FastMoss · 分析商品销售结构",
+  "text": "指定商品，查看渠道归因、生命周期及广告与自然流量结构。\n工具名称：product_overview\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "end_date": {
+            "description": "End date, YYYY-MM-DD.",
+            "type": "string"
+          },
+          "product_id": {
+            "description": "Product ID; use product_search first if only a product name is known.",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Start date, YYYY-MM-DD.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants product channel attribution, lifecycle/momentum, or ad-vs-organic structure. Returns period_summary, daily_trend, ads_distribution, channel_distribution, and content_distribution."
+},
+{
+  "id": "mcp:fastmoss__product_price_history",
+  "title": "FastMoss · 查看商品价格历史",
+  "text": "指定商品，查看历史价格变化。\n工具名称：product_price_history\n必填参数：filter\n可选参数：page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "product_id": {
+            "description": "Product ID; use product_search first if only a product name is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Get TikTok product data."
+},
+{
+  "id": "mcp:fastmoss__product_rank_fully_managed",
+  "title": "FastMoss · 查看全托管商品榜",
+  "text": "选择已结束的统计周期，查看全托管商品排名，默认按销量排序。\n工具名称：product_rank_fully_managed\n必填参数：无\n可选参数：filter、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_id": {
+            "description": "Category ID; confirm category first if only a category name is known.",
+            "type": "integer"
+          },
+          "date_type": {
+            "description": "Ranking period: day, week, or month; MCN agency rankings support only week/month.",
+            "enum": [
+              "day",
+              "month",
+              "week"
+            ],
+            "type": "string"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date_type",
+          "date_value"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "gmv",
+                "units_sold",
+                "units_sold_growth_rate"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants the fully managed product leaderboard. Defaults to units sold. Requires Pro or Max and costs 1 credit."
+},
+{
+  "id": "mcp:fastmoss__product_rank_most_promoted",
+  "title": "FastMoss · 查看达人推广商品榜",
+  "text": "按统计周期内推广达人数，查看商品排名。\n工具名称：product_rank_most_promoted\n必填参数：无\n可选参数：filter、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_id": {
+            "description": "Category ID; confirm category first if only a category name is known.",
+            "type": "integer"
+          },
+          "date_type": {
+            "description": "Ranking period: day, week, or month; MCN agency rankings support only week/month.",
+            "enum": [
+              "day",
+              "month",
+              "week"
+            ],
+            "type": "string"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "is_cross_border": {
+            "description": "Whether it is cross-border.",
+            "type": "boolean"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date_type",
+          "date_value"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "affiliate_count",
+                "total_affiliate_count"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants products promoted by the most creators. Defaults to this period's creator count. Requires Pro or Max and costs 1 credit."
+},
+{
+  "id": "mcp:fastmoss__product_rank_new_listed",
+  "title": "FastMoss · 寻找热销新品",
+  "text": "查看新品榜单及上架前 3 天成交额、销量等指标。\n工具名称：product_rank_new_listed\n必填参数：无\n可选参数：filter、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_id": {
+            "description": "Category ID; confirm category first if only a category name is known.",
+            "type": "integer"
+          },
+          "category_l1_id": {
+            "description": "Level-1 product category ID.",
+            "type": "integer"
+          },
+          "category_l2_id": {
+            "description": "Level-2 product category ID.",
+            "type": "integer"
+          },
+          "category_l3_id": {
+            "description": "Level-3 product category ID.",
+            "type": "integer"
+          },
+          "is_cross_border": {
+            "description": "Whether it is cross-border.",
+            "type": "boolean"
+          },
+          "is_fully_managed": {
+            "description": "Whether it is fully managed.",
+            "type": "boolean"
+          },
+          "listing_end_date": {
+            "description": "Product listing end date, YYYY-MM-DD. The latest allowed date is 4 days ago; do not use today or the most recent 1-3 days.",
+            "type": "string"
+          },
+          "listing_start_date": {
+            "description": "Product listing start date, YYYY-MM-DD. The latest allowed date is 4 days ago; do not use today or the most recent 1-3 days.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "listing_end_date",
+          "listing_start_date"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "day3_gmv",
+                "day3_units_sold",
+                "lifetime_gmv",
+                "total_units_sold"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants recently listed hot products. Returns FastMoss new-product ranking, first_3d_gmv/units_sold, and lifetime_gmv/total_units_sold; new means listed within 30 days."
+},
+{
+  "id": "mcp:fastmoss__product_rank_top_selling",
+  "title": "FastMoss · 商品周期销量与成交额排行榜",
+  "text": "查看商品排名以及周期、累计成交额和销量。\n工具名称：product_rank_top_selling\n必填参数：无\n可选参数：filter、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_id": {
+            "description": "Category ID; confirm category first if only a category name is known.",
+            "type": "integer"
+          },
+          "date_type": {
+            "description": "Ranking period: day, week, or month; MCN agency rankings support only week/month.",
+            "enum": [
+              "day",
+              "month",
+              "week"
+            ],
+            "type": "string"
+          },
+          "date_value": {
+            "description": "Completed period only: yesterday YYYY-MM-DD, last week YYYY-ww or YYYY-Www, last month YYYY-MM; do not use the current period.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date_type",
+          "date_value"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "period_gmv",
+                "period_units_sold",
+                "total_gmv",
+                "total_units_sold",
+                "units_sold_growth_rate_percent"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants bestsellers or top products. Returns period_gmv/units_sold, total_gmv/units_sold, and units_sold_growth_rate_percent.",
+  "outputType": "商品周期销量与成交额排行榜",
+  "granularity": "市场、周期和商品",
+  "limitations": [
+    "销量榜按周期售出件数排序。确认商品 ID 后才查日趋势，累计销量和成交额不能替代本期销量。"
+  ],
+  "outputFields": [
+    "product_id",
+    "period_units_sold",
+    "period_gmv"
+  ]
+},
+{
+  "id": "mcp:fastmoss__product_review_list",
+  "title": "FastMoss · 查看买家评价",
+  "text": "指定商品，按时间或评分筛选评论，了解买家反馈。\n工具名称：product_review_list\n必填参数：无\n可选参数：filter、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "product_id": {
+            "description": "Product ID; use product_search first if only a product name is known.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "create_time",
+                "rating",
+                "review_id"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants product reviews or buyer feedback. Returns review list and count; supports time_range_days and rating/create_time/review_id sorting."
+},
+{
+  "id": "mcp:fastmoss__product_sales_trend",
+  "title": "FastMoss · 商品逐日销量与成交额",
+  "text": "指定商品和时段，查看成交额、销量汇总与每日变化。\n工具名称：product_sales_trend\n必填参数：无\n可选参数：filter",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "product_id": {
+            "description": "Product ID; use product_search first if only a product name is known.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product_id",
+          "time_range_days"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants a product GMV/units trend or traction check. Returns period_summary and daily_trend with period_gmv, period_units_sold, daily_gmv, and daily_units_sold.",
+  "outputType": "商品逐日销量与成交额",
+  "granularity": "按商品 ID 取周期汇总与逐日明细",
+  "limitations": [
+    "日销量看 daily_units_sold，不能以周期总量代替逐日数据。若确定失败，可换能查同一商品和日期的逐日销量来源。"
+  ],
+  "outputFields": [
+    "period_summary",
+    "daily_trend",
+    "daily_units_sold",
+    "daily_gmv"
+  ],
+  "timeScope": "filter.time_range_days 支持 7、14、28、90 和累计 -1，以实际返回日期核对窗口。"
+},
+{
+  "id": "mcp:fastmoss__product_search",
+  "title": "FastMoss · 寻找 TikTok 商品",
+  "text": "按名称、关键词、价格、类目等条件查找商品。\n工具名称：product_search\n必填参数：无\n可选参数：filter、keywords、orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "category_path": {
+            "description": "Category path from level 1 to level 3, e.g. [100, 200, 300].",
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "commission_rate_range": {
+            "description": "Commission-rate range as percent-number values. Example: {\"min\":10,\"max\":20} means 10%-20%; pass 10 for 10%.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "creator_count_range": {
+            "description": "Creator count range range in the form {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "day28_gmv_range": {
+            "description": "Last-28-day GMV range; maps to day28_sale_amount.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "day28_units_sold_range": {
+            "description": "Last-28-day units-sold range; maps to day28_sold_count.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "day7_gmv_range": {
+            "description": "Last-7-day GMV range; maps to day7_sale_amount.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "day7_units_sold_range": {
+            "description": "Last-7-day units-sold range; maps to day7_sold_count.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "floor_price_range": {
+            "description": "Product price range: {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "is_cross_border": {
+            "description": "Whether it is cross-border.",
+            "type": "boolean"
+          },
+          "is_free_shipping": {
+            "description": "Is free shipping parameter.",
+            "type": "boolean"
+          },
+          "is_fully_managed": {
+            "description": "Whether it is fully managed.",
+            "type": "boolean"
+          },
+          "is_local_warehouse": {
+            "description": "Is local warehouse parameter.",
+            "type": "boolean"
+          },
+          "is_new_listed": {
+            "description": "Is new listed parameter.",
+            "type": "boolean"
+          },
+          "is_sshop": {
+            "description": "Whether it is fully managed.",
+            "type": "boolean"
+          },
+          "is_top_selling": {
+            "description": "Is top selling parameter.",
+            "type": "boolean"
+          },
+          "listing_date_range": {
+            "description": "Listing date range in the form {\"start_date\": \"YYYY-MM-DD\", \"end_date\": \"YYYY-MM-DD\"}. Filters by listing date in Asia/Shanghai time and includes both boundary days; cannot be combined with product_id.",
+            "properties": {
+              "end_date": {
+                "description": "Listing end date in YYYY-MM-DD (Asia/Shanghai); must not be earlier than the start date.",
+                "type": "string"
+              },
+              "start_date": {
+                "description": "Listing start date in YYYY-MM-DD (Asia/Shanghai).",
+                "type": "string"
+              }
+            },
+            "required": [
+              "end_date",
+              "start_date"
+            ],
+            "type": "object"
+          },
+          "listing_status": {
+            "description": "Listing status. Allowed values: on_sale, off_shelf. Omit it to avoid filtering by listing status.",
+            "enum": [
+              "off_shelf",
+              "on_sale"
+            ],
+            "type": "string"
+          },
+          "product_id": {
+            "description": "Product ID; use product_search first if only a product name is known.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Country or region code, e.g. US, UK, ID.",
+            "type": "string"
+          },
+          "shop_type": {
+            "description": "Shop type: 1 local, 2 cross-border; deprecated.",
+            "type": "integer"
+          },
+          "total_gmv_range": {
+            "description": "Total GMV range; maps to sale_amount.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "units_sold_range": {
+            "description": "Units sold range range in the form {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "keywords": {
+        "description": "Search keywords: product, shop, creator, video, live, or category terms.",
+        "type": "string"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "commission_rate",
+                "creator_count",
+                "day28_gmv",
+                "day28_units_sold",
+                "day7_gmv",
+                "day7_units_sold",
+                "total_gmv",
+                "total_units_sold"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "toolDescription": "Use when the user has no product_id and provides a name, keyword, price band, category, bestseller clue, or new-product clue. Returns product, sales_summary, distribution_summary, and shop."
+},
+{
+  "id": "mcp:fastmoss__product_similar",
+  "title": "FastMoss · 查找相似商品",
+  "text": "指定商品，查看相似商品列表，辅助竞品比较。\n工具名称：product_similar\n必填参数：filter\n可选参数：page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "product_id": {
+            "description": "Product ID; use product_search first if only a product name is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Get TikTok product data."
+},
+{
+  "id": "mcp:fastmoss__product_sku",
+  "title": "FastMoss · 比较商品规格表现",
+  "text": "指定商品，查看不同 SKU 的销量占比、库存占比与状态。\n工具名称：product_sku\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "product_id": {
+            "description": "Product ID; use product_search first if only a product name is known.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "default": 7,
+            "description": "Time range in days. Allowed values: 7 or 28. Default: 7.",
+            "enum": [
+              28,
+              7
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants SKU sales share, inventory share, or SKU health. Returns SKU-level sales and inventory shares."
+},
+{
+  "id": "mcp:fastmoss__product_video_list",
+  "title": "FastMoss · 查看商品带货视频",
+  "text": "指定商品，查看相关视频，并区分广告与自然流量内容。\n工具名称：product_video_list\n必填参数：filter\n可选参数：orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "create_time_range": {
+            "description": "Creation/publish time range: {\"min\": unix_timestamp, \"max\": unix_timestamp}.",
+            "properties": {
+              "max": {
+                "type": "number"
+              },
+              "min": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "is_ad": {
+            "description": "Whether it uses ad traffic.",
+            "type": "boolean"
+          },
+          "product_id": {
+            "description": "Product ID; use product_search first if only a product name is known.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "digg_count",
+                "gmv",
+                "play_count",
+                "share_count",
+                "units_sold"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants videos selling a product, high-play videos, or paid-vs-organic video traffic. Filter with is_ad; returns GMV, plays, video_desc, and fastmoss_url."
+},
+{
+  "id": "mcp:fastmoss__search_category_by_words",
+  "title": "FastMoss · 按商品词寻找类目",
+  "text": "输入商品或类目名称，查找匹配的 TikTok 类目。\n工具名称：search_category_by_words\n必填参数：query\n可选参数：max_total_results、top_k",
+  "inputSchema": {
+    "properties": {
+      "max_total_results": {
+        "default": 15,
+        "description": "Max deduplicated candidates. Default 15.",
+        "type": "integer"
+      },
+      "query": {
+        "description": "Product or category terms, string or array; map natural-language category clues into category_id.",
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "string"
+        ]
+      },
+      "top_k": {
+        "default": 5,
+        "description": "Candidate categories per keyword. Default 5.",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user knows a product/category term but does not have the category_id yet. Returns matched TikTok product category IDs and Chinese category paths."
+},
+{
+  "id": "mcp:fastmoss__search_fastmoss_documents",
+  "title": "FastMoss · 查阅 FastMoss 使用资料",
+  "text": "按问题查找功能、术语、规则与操作说明。\n工具名称：search_fastmoss_documents\n必填参数：query\n可选参数：source_file、top_k",
+  "inputSchema": {
+    "properties": {
+      "query": {
+        "description": "Feature terms, terminology, rule questions, or operation questions; string or array.",
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "string"
+        ]
+      },
+      "source_file": {
+        "description": "Optional source file; use it to narrow the search scope and reduce noise.",
+        "type": "string"
+      },
+      "top_k": {
+        "default": 5,
+        "description": "Knowledge snippets per query. Default 5.",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user asks about FastMoss rules, features, terms, or operations rather than real-time business data. Returns knowledge snippets and documents."
+},
+{
+  "id": "mcp:fastmoss__shop_base_info",
+  "title": "FastMoss · 查看店铺经营概况",
+  "text": "指定店铺，查看类型、评分、成交额、销量和排名等信息。\n工具名称：shop_base_info\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "seller_id": {
+            "description": "Shop seller_id; use shop_search first if only a shop name is known.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seller_id"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants a shop snapshot, store type, rating, or profile. Returns cumulative GMV/units, ranks, age, product count, and creator/video/live counts."
+},
+{
+  "id": "mcp:fastmoss__shop_creator_analysis",
+  "title": "FastMoss · 分析店铺合作达人",
+  "text": "查看店铺合作达人、粉丝量级及视频与直播带货结构。\n工具名称：shop_creator_analysis\n必填参数：filter\n可选参数：orderby、page、pagesize",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "author_product_type": {
+            "description": "Selling mode: 1 video, 2 live.",
+            "enum": [
+              1,
+              2
+            ],
+            "type": "integer"
+          },
+          "follower_count_range": {
+            "description": "Follower count range: {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "seller_id": {
+            "description": "Shop seller_id; use shop_search first if only a shop name is known.",
+            "type": "string"
+          },
+          "sold_count_range": {
+            "description": "Units sold range: {\"min\": number, \"max\": number}.",
+            "properties": {
+              "max": {
+                "description": "Maximum value.",
+                "type": "number"
+              },
+              "min": {
+                "description": "Minimum value.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "time_range_days": {
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "enum": [
+              -1,
+              28,
+              7,
+              90
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seller_id"
+        ],
+        "type": "object"
+      },
+      "orderby": {
+        "description": "Sort options.",
+        "items": {
+          "properties": {
+            "field": {
+              "enum": [
+                "follower_count",
+                "sale_amount",
+                "sold_count"
+              ],
+              "type": "string"
+            },
+            "order": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "page": {
+        "default": 1,
+        "description": "Page number. Default 1, max 500.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pagesize": {
+        "default": 10,
+        "description": "Page size. Default 10, max 10.",
+        "maximum": 10,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants shop collaborators, creator tiers, or video-vs-live selling structure. Returns creator list and distributions."
+},
+{
+  "id": "mcp:fastmoss__shop_data_trends",
+  "title": "FastMoss · 跟踪店铺表现趋势",
+  "text": "指定店铺，查看成交额、销量、达人、直播和视频等每日变化。\n工具名称：shop_data_trends\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "end_date": {
+            "description": "End date, YYYY-MM-DD.",
+            "type": "string"
+          },
+          "seller_id": {
+            "description": "Shop seller_id; use shop_search first if only a shop name is known.",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Start date, YYYY-MM-DD.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "enum": [
+              28,
+              7,
+              90
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seller_id"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user wants recent shop GMV, units, creator, live, video, or active-product trends. Returns daily trends."
+},
+{
+  "id": "mcp:fastmoss__shop_investment_analysis",
+  "title": "FastMoss · 分析店铺广告投入",
+  "text": "指定店铺，查看广告估算、投产比、广告成交额及每日变化。\n工具名称：shop_investment_analysis\n必填参数：filter\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "filter": {
+        "description": "Filter parameters.",
+        "properties": {
+          "end_date": {
+            "description": "End date, YYYY-MM-DD.",
+            "type": "string"
+          },
+          "seller_id": {
+            "description": "Shop seller_id; use shop_search first if only a shop name is known.",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Start date, YYYY-MM-DD.",
+            "type": "string"
+          },
+          "time_range_days": {
+            "description": "Days: 7/14/28/90; recent=28; -1=cumulative.",
+            "enum": [
+              14,
+              180,
+              28,
+              60,
+              7,
+              90
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seller_id"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "filter"
+    ],
+    "type": "object"
+  },
+  "toolDescription": "Use when the user asks about shop ads, spend, ROAS, ad GMV, or promoted assets. Returns ad estimates and daily changes."
+}
+]

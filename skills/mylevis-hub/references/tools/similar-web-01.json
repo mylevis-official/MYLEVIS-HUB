@@ -1,0 +1,308 @@
+[
+{
+  "id": "mcp:similar-web__analytics_v1",
+  "title": "SimilarWeb 网站数据分析 · 查看网站分析数据",
+  "text": "输入网址，获取该网站的分析数据。\n工具名称：analytics_v1\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://amazon.com",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "## Endpoint: Get Analytics V1\n\n### Description\nThis endpoint retrieves analytics data for a given URL. It checks if the data is already cached; if not, it fetches the data from the analytics service and caches it for future requests.\n\n### HTTP Request\n`GET /analyticsv1`\n\n### Query Parameters\n- `url` (string, required): The URL for which the analytics data is to be retrieved. \n\n### Responses\n\n#### Success Response\n- **Status Code: 200 OK**\n- **Body:**\n  ```json\n  {\n    \"domain_analytics\": { \n      // Analytics data object\n    }\n  }"
+},
+{
+  "id": "mcp:similar-web__audience_interest",
+  "title": "SimilarWeb 网站数据分析 · audience_interest",
+  "text": "## Endpoint: Audience Interest\n\n### Description\nThis endpoint retrieves audience interest data for a given domain URL. It checks if the data is already cached; if not, it fetches the data from the audience interest service and caches it for future requests.\n\n### HTTP Request\n`GET /domain/ainterest`\n\n### Query Parameters\n- `url` (string, required): The URL for which the audience interest data is to be retrieved. \n\n### Responses\n\n#### Success Response\n- **Status Code: 200 OK**\n- **Body:**\n  ```json\n  {\n    \"data\": { \n      // Audience interest data object\n    }\n  }\n工具名称：audience_interest\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://amazon.com",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:similar-web__competitors",
+  "title": "SimilarWeb 网站数据分析 · competitors",
+  "text": "## Endpoint: Competitors\n\n### Description\nThis endpoint retrieves competitor data for a given domain URL. It checks if the data is already cached; if not, it fetches the data from the competitor service and caches it for future requests.\n\n### HTTP Request\n`GET /domain/competitors`\n\n### Query Parameters\n- `url` (string, required): The URL for which the competitor data is to be retrieved. \n\n### Responses\n\n#### Success Response\n- **Status Code: 200 OK**\n- **Body:**\n  ```json\n  {\n    \"data\": { \n      // Competitor data object\n    }\n  }\n工具名称：competitors\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://amazon.com",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:similar-web__domain_info_overview",
+  "title": "SimilarWeb 网站数据分析 · 查看网站概况",
+  "text": "输入网址，查看对应域名的信息概览。\n工具名称：domain_info_overview\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://amazon.com",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "## Endpoint: Domain Info Overview\n\n### Description\nThis endpoint provides an overview of domain information for a given URL. It checks if the data is already cached; if not, it fetches the data from the domain info service and caches it for future requests.\n\n### HTTP Request\n`GET /domain/overview`\n\n### Query Parameters\n- `url` (string, required): The URL for which the domain overview information is to be retrieved. \n\n### Responses\n\n#### Success Response\n- **Status Code: 200 OK**\n- **Body:**\n  ```json\n  {\n    \"domain_overview\": { \n      // Domain overview data object\n    }\n  }"
+},
+{
+  "id": "mcp:similar-web__domain_traffic",
+  "title": "SimilarWeb 网站数据分析 · domain_traffic",
+  "text": "## Endpoint: Get Domain Traffic\n\n### Description\nThis endpoint retrieves traffic data for a given domain URL. It checks if the data is already cached; if not, it fetches the data from the traffic data service and caches it for future requests.\n\n### HTTP Request\n`GET /domain/traffic`\n\n### Query Parameters\n- `url` (string, required): The URL for which the domain traffic data is to be retrieved. \n\n### Responses\n\n#### Success Response\n- **Status Code: 200 OK**\n- **Body:**\n  ```json\n  {\n    \"data\": { \n      // Traffic data object\n    }\n  }\n工具名称：domain_traffic\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://amazon.com",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:similar-web__engagement",
+  "title": "SimilarWeb 网站数据分析 · engagement",
+  "text": "## Endpoint: Engagement\n\n### Description\nThis endpoint retrieves engagement overview data for a given domain URL. It checks if the data is already cached; if not, it fetches the data from the engagement overview service and caches it for future requests.\n\n### HTTP Request\n`GET /domain/engagement`\n\n### Query Parameters\n- `url` (string, required): The URL for which the engagement overview data is to be retrieved. \n\n### Responses\n\n#### Success Response\n- **Status Code: 200 OK**\n- **Body:**\n  ```json\n  {\n    \"data\": { \n      // Engagement overview data object\n    }\n  }\n工具名称：engagement\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://amazon.com",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:similar-web__get_top_websites",
+  "title": "SimilarWeb 网站数据分析 · 查看热门网站榜单",
+  "text": "获取热门网站列表，寻找可进一步研究的网站。\n工具名称：get_top_websites\n必填参数：无\n可选参数：category、countryIso、subCategory",
+  "inputSchema": {
+    "properties": {
+      "category": {
+        "description": "default: null. Use endpoint /categories to get all the available categories.\n\nWhen null will return default",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "countryIso": {
+        "description": "Countries Format: ISO 3166-1. If **null **returns all",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "subCategory": {
+        "description": "default: null. Use endpoint /categories/subcategories to get all the available categories.\n\nWhen null will return default",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "This endpoint retrieves the top websites"
+},
+{
+  "id": "mcp:similar-web__social_traffic",
+  "title": "SimilarWeb 网站数据分析 · social_traffic",
+  "text": "## Endpoint: Social Traffic\n\n### Description\nThis endpoint retrieves social traffic data for a given domain URL. It checks if the data is already cached; if not, it fetches the data from the social traffic data service and caches it for future requests.\n\n### HTTP Request\n`GET /domain/straffic`\n\n### Query Parameters\n- `url` (string, required): The URL for which the social traffic data is to be retrieved. \n\n### Responses\n\n#### Success Response\n- **Status Code: 200 OK**\n- **Body:**\n  ```json\n  {\n    \"data\": { \n      // Social traffic data object\n    }\n  }\n工具名称：social_traffic\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://amazon.com",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:similar-web__top_ads_destination",
+  "title": "SimilarWeb 网站数据分析 · top_ads_destination",
+  "text": "## Endpoint: Top Ads Destination\n\n### Description\nThis endpoint retrieves the top advertisement destinations for a given domain URL. It checks if the data is already cached; if not, it fetches the data from the top ads destination service and caches it for future requests.\n\n### HTTP Request\n`GET /domain/topads-destination`\n\n### Query Parameters\n- `url` (string, required): The URL for which the top ads destination data is to be retrieved. \n\n### Responses\n\n#### Success Response\n- **Status Code: 200 OK**\n- **Body:**\n  ```json\n  {\n    \"data\": { \n      // Top ads destination data object\n    }\n  }\n工具名称：top_ads_destination\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://amazon.com",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:similar-web__top_keyword",
+  "title": "SimilarWeb 网站数据分析 · top_keyword",
+  "text": "## Endpoint: Top Keyword\n\n### Description\nThis endpoint retrieves the top keywords associated with a given domain URL. It checks if the data is already cached; if not, it fetches the data from the keyword service and caches it for future requests.\n\n### HTTP Request\n`GET /domain/topkeyword`\n\n### Query Parameters\n- `url` (string, required): The URL for which the top keyword data is to be retrieved. \n\n### Responses\n\n#### Success Response\n- **Status Code: 200 OK**\n- **Body:**\n  ```json\n  {\n    \"data\": { \n      // Top keyword data object\n    }\n  }\n工具名称：top_keyword\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://amazon.com",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:similar-web__top_link_destination",
+  "title": "SimilarWeb 网站数据分析 · top_link_destination",
+  "text": "## Endpoint: Top Link Destination\n\n### Description\nThis endpoint retrieves the top link destinations for a given domain URL. It checks if the data is already cached; if not, it fetches the data from the top link destination service and caches it for future requests.\n\n### HTTP Request\n`GET /domain/toplink-destination`\n\n### Query Parameters\n- `url` (string, required): The URL for which the top link destination data is to be retrieved. \n\n### Responses\n\n#### Success Response\n- **Status Code: 200 OK**\n- **Body:**\n  ```json\n  {\n    \"data\": { \n      // Top link destination data object\n    }\n  }\n工具名称：top_link_destination\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://amazon.com",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:similar-web__top_referrer",
+  "title": "SimilarWeb 网站数据分析 · top_referrer",
+  "text": "## Endpoint: Top Referrer\n\n### Description\nThis endpoint retrieves the top referrers for a given domain URL. It checks if the data is already cached; if not, it fetches the data from the referrer service and caches it for future requests.\n\n### HTTP Request\n`GET /domain/topref`\n\n### Query Parameters\n- `url` (string, required): The URL for which the top referrer data is to be retrieved. \n\n### Responses\n\n#### Success Response\n- **Status Code: 200 OK**\n- **Body:**\n  ```json\n  {\n    \"data\": { \n      // Top referrer data object\n    }\n  }\n工具名称：top_referrer\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://amazon.com",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:similar-web__top_referring_industry",
+  "title": "SimilarWeb 网站数据分析 · top_referring_industry",
+  "text": "## Endpoint: Top Referring Industry\n\n### Description\nThis endpoint retrieves the top referring industries for a given domain URL. It checks if the data is already cached; if not, it fetches the data from the referring industry service and caches it for future requests.\n\n### HTTP Request\n`GET /domain/topref-ind`\n\n### Query Parameters\n- `url` (string, required): The URL for which the top referring industry data is to be retrieved. \n\n### Responses\n\n#### Success Response\n- **Status Code: 200 OK**\n- **Body:**\n  ```json\n  {\n    \"data\": { \n      // Top referring industry data object\n    }\n工具名称：top_referring_industry\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://amazon.com",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+}
+]

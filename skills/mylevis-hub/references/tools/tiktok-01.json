@@ -1,0 +1,1450 @@
+[
+{
+  "id": "mcp:tiktok__check_alive",
+  "title": "TikTok 数据服务 · 检查账号是否正在直播",
+  "text": "输入 TikTok 用户标识，检查该账号的直播状态。\n工具名称：check_alive\n必填参数：uniqueId\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "uniqueId": {
+        "default": "soloz___",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "uniqueId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Check Alive"
+},
+{
+  "id": "mcp:tiktok__discover_posts_by_keyword",
+  "title": "TikTok 数据服务 · 按关键词发现内容",
+  "text": "输入关键词，发现相关帖子。\n工具名称：discover_posts_by_keyword\n必填参数：keyword\n可选参数：page",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "default": "new-year",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "page": {
+        "default": "1",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Discover Posts by Keyword"
+},
+{
+  "id": "mcp:tiktok__download_music",
+  "title": "TikTok 数据服务 · 获取音乐下载内容",
+  "text": "指定音乐，获取对应下载内容。\n工具名称：download_music\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://www.tiktok.com/@taylorswift/video/7558098574555254046",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Download Music"
+},
+{
+  "id": "mcp:tiktok__download_video",
+  "title": "TikTok 数据服务 · download_video",
+  "text": "Download Video\n工具名称：download_video\n必填参数：url\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "url": {
+        "default": "https://www.tiktok.com/@taylorswift/video/7558098574555254046",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  }
+},
+{
+  "id": "mcp:tiktok__explore_dramas",
+  "title": "TikTok 数据服务 · 发现短剧",
+  "text": "浏览短剧内容。\n工具名称：explore_dramas\n必填参数：无\n可选参数：count、cursor、region、releasePeriod、type",
+  "inputSchema": {
+    "properties": {
+      "count": {
+        "default": "10",
+        "description": "The number of results to be returned. The default and maximum value is `10`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "cursor parameter is used for pagination. In the first request, the default value of cursor is `0`. For subsequent requests, the value of cursor will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "region": {
+        "default": "US",
+        "description": "The region code used to determine the available dramas",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "releasePeriod": {
+        "default": "all",
+        "description": "The release period used to filter dramas\n\n- `all` (default): All\n- `7d`: In 7 days\n- `30d`: In 30 days",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "type": {
+        "default": "10",
+        "description": "Theme type for filtering dramas\n\n- `10` (default): All\n- `9`: Lastest\n- `8`: Ranking - New releases\n- `7`: Ranking - Trending",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Explore Dramas"
+},
+{
+  "id": "mcp:tiktok__get_ads_detail",
+  "title": "TikTok 数据服务 · 查看广告详情",
+  "text": "提供广告标识，获取广告资料。\n工具名称：get_ads_detail\n必填参数：ads_id\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "ads_id": {
+        "default": "7169172119488577537",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "ads_id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Ads Detail"
+},
+{
+  "id": "mcp:tiktok__get_challenge_posts",
+  "title": "TikTok 数据服务 · 查看挑战相关内容",
+  "text": "指定挑战，浏览相关帖子。\n工具名称：get_challenge_posts\n必填参数：challengeId\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "challengeId": {
+        "default": "763263",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "count": {
+        "default": "30",
+        "description": "`count` parameter specifies the number of results to be returned. The default and maximum value is `30`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "`cursor` parameter is used for pagination. In the first request, the default value of `cursor` is 0. For subsequent requests, the value of `cursor` will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      }
+    },
+    "required": [
+      "challengeId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Challenge Posts"
+},
+{
+  "id": "mcp:tiktok__get_collection_info",
+  "title": "TikTok 数据服务 · 查看合集资料",
+  "text": "提供合集标识，查看合集信息。\n工具名称：get_collection_info\n必填参数：collectionId\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "collectionId": {
+        "default": "7442134949027351314",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "collectionId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Collection Info"
+},
+{
+  "id": "mcp:tiktok__get_collection_posts",
+  "title": "TikTok 数据服务 · 浏览合集内容",
+  "text": "提供合集标识，获取其中的帖子。\n工具名称：get_collection_posts\n必填参数：collectionId\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "collectionId": {
+        "default": "7442134949027351314",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "count": {
+        "default": "30",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "collectionId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Collection Posts"
+},
+{
+  "id": "mcp:tiktok__get_comments_of_post",
+  "title": "TikTok 数据服务 · 查看帖子评论",
+  "text": "提供帖子标识，查看评论。\n工具名称：get_comments_of_post\n必填参数：videoId\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "count": {
+        "default": "50",
+        "description": "`count` parameter specifies the number of results to be returned. The default and maximum value is `50`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "`cursor` parameter is used for pagination. In the first request, the default value of `cursor` is 0. For subsequent requests, the value of `cursor` will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "videoId": {
+        "default": "7306132438047116586",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "videoId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Comments of Post"
+},
+{
+  "id": "mcp:tiktok__get_commercial_music_library",
+  "title": "TikTok 数据服务 · 查看商用音乐库",
+  "text": "获取商用音乐库中的内容；使用时仍需遵守对应授权。\n工具名称：get_commercial_music_library\n必填参数：无\n可选参数：duration、genres、limit、moods、music_name、page、placements、region、scenarios、singer_name、themes",
+  "inputSchema": {
+    "properties": {
+      "duration": {
+        "default": "0",
+        "description": "- `0`: All\n- `1`: 0~20s\n- `2`: 20~40s\n- `3`: 40~60s\n- `4`: Over 60s",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "genres": {
+        "default": "[]",
+        "description": "Options: `Rock`, `Pop`, `Latin`, `Metal`, `Electronic`, `Hip Hop/Rap`, `Alternative/Indie`, `Folk`, `R&B/Soul, Country`, `Classical`, `Jazz`, `Reggae`, `Childhood`, `Blues`, `Easy Listening`, `New Age`, `World Music`, `Experimental`, `Devotional`, `Chinese Tradition`\n\nYou can combine multiple options. For example: [\\\\\\\"Rock\\\\\\\", \\\\\\\"Pop\\\\\\\"]\n\nDefault is empty array to \u001dselect all",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "items": {},
+        "type": "array"
+      },
+      "limit": {
+        "default": "20",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "moods": {
+        "default": "[]",
+        "description": "Options: `Excited`, `Happy`, `Chill`, `Sorrow`, `Angry`, `Romantic`, `Cute`, `Dynamic`, `Tense`, `Weird`, `Inspirational`, `Sweet`\n\nYou can combine multiple options. For example: [\\\\\\\"Happy\\\\\\\", \\\\\\\"Sweet\\\\\\\"]\n\nDefault is empty array to select all",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "items": {},
+        "type": "array"
+      },
+      "music_name": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "page": {
+        "default": "1",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "placements": {
+        "default": "[]",
+        "description": "Options: `TikTok`, `Helo`, `TBNR `\n\nYou can combine multiple options. For example: [\\\\\\\"TikTok\\\\\\\", \\\\\\\"Helo\\\\\\\", \\\\\\\"TBNR\\\\\\\"]\n\nDefault is empty array to select all",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "items": {},
+        "type": "array"
+      },
+      "region": {
+        "default": "US",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "scenarios": {
+        "default": "0",
+        "description": "- `0`: TikTok Commercial Use\n- `1`: TikTok Series",
+        "enum": [
+          "0"
+        ],
+        "in": "query",
+        "type": "string"
+      },
+      "singer_name": {
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "themes": {
+        "default": "[]",
+        "description": "Options: `Food`, `Sound Effect`, `Spring, Autumn`, `Danceable`, `Beauty&Fashion`, `Healing`, `Sport`, `Transition`, `DJ`, `ACG`, `Campus`, `Vlog`, `Pet`, `Cool`, `Game`, `DIY`\n\nYou can combine multiple options. For example: [\\\\\\\"Food\\\\\\\", \\\\\\\"Sound Effect\\\\\\\"]\n\nDefault is empty array to select all",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "items": {},
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Commercial Music Library"
+},
+{
+  "id": "mcp:tiktok__get_commercial_music_playlist",
+  "title": "TikTok 数据服务 · 浏览商用音乐歌单",
+  "text": "获取商用音乐播放列表。\n工具名称：get_commercial_music_playlist\n必填参数：无\n可选参数：limit、region",
+  "inputSchema": {
+    "properties": {
+      "limit": {
+        "default": "20",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "region": {
+        "default": "US",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Commercial Music Playlist"
+},
+{
+  "id": "mcp:tiktok__get_commercial_music_playlist_detail",
+  "title": "TikTok 数据服务 · 查看商用音乐歌单详情",
+  "text": "提供歌单标识，查看歌单详细信息。\n工具名称：get_commercial_music_playlist_detail\n必填参数：playlist_id\n可选参数：limit、page、region",
+  "inputSchema": {
+    "properties": {
+      "limit": {
+        "default": "20",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "page": {
+        "default": "1",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "playlist_id": {
+        "default": "6929526806429469442",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "region": {
+        "default": "US",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "playlist_id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Commercial Music Playlist Detail"
+},
+{
+  "id": "mcp:tiktok__get_drama_detail",
+  "title": "TikTok 数据服务 · 查看短剧详情",
+  "text": "提供短剧标识，查看详细信息。\n工具名称：get_drama_detail\n必填参数：dramaId\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "dramaId": {
+        "default": "7674268460205364245",
+        "description": "Drama ID",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "dramaId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Drama Detail"
+},
+{
+  "id": "mcp:tiktok__get_drama_episodes",
+  "title": "TikTok 数据服务 · 查看短剧剧集",
+  "text": "指定短剧，获取剧集列表。\n工具名称：get_drama_episodes\n必填参数：dramaId\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "count": {
+        "default": "24",
+        "description": "The number of results to be returned. The default and maximum value is `24`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "cursor parameter is used for pagination. In the first request, the default value of cursor is `0`. For subsequent requests, the value of cursor will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "dramaId": {
+        "default": "7674268460205364245",
+        "description": "Drama ID",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "dramaId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Drama Episodes"
+},
+{
+  "id": "mcp:tiktok__get_effect_info",
+  "title": "TikTok 数据服务 · 查看特效资料",
+  "text": "提供特效标识，获取特效信息。\n工具名称：get_effect_info\n必填参数：effectId\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "effectId": {
+        "default": "321535",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "effectId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Effect Info"
+},
+{
+  "id": "mcp:tiktok__get_effect_posts",
+  "title": "TikTok 数据服务 · 查看特效相关内容",
+  "text": "指定特效，查找使用该特效的帖子。\n工具名称：get_effect_posts\n必填参数：effectId\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "count": {
+        "default": "30",
+        "description": "`count` parameter specifies the number of results to be returned. The default and maximum value is `30`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "`cursor` parameter is used for pagination. In the first request, the default value of `cursor` is 0. For subsequent requests, the value of `cursor` will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "effectId": {
+        "default": "321535",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "effectId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Effect Posts"
+},
+{
+  "id": "mcp:tiktok__get_live_info",
+  "title": "TikTok 数据服务 · 查看直播资料",
+  "text": "提供直播标识，获取直播信息。\n工具名称：get_live_info\n必填参数：roomId\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "roomId": {
+        "default": "7618370406579243792",
+        "description": "Room ID. You can get the roomId from the uniqueId via the [api/live/check-alive](https://rapidapi.com/Lundehund/api/tiktok-api23/playground/apiendpoint_90be3ae9-41b5-4fe1-911d-8e93bf967f14) endpoint (room_id_str)",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "roomId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Live Info"
+},
+{
+  "id": "mcp:tiktok__get_live_stream",
+  "title": "TikTok 数据服务 · 获取直播流",
+  "text": "提供直播标识，获取直播流信息。\n工具名称：get_live_stream\n必填参数：related_live_tag\n可选参数：load_more",
+  "inputSchema": {
+    "properties": {
+      "load_more": {
+        "default": "true",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "boolean"
+      },
+      "related_live_tag": {
+        "default": "Fortnite",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "related_live_tag"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Live Stream"
+},
+{
+  "id": "mcp:tiktok__get_music_info",
+  "title": "TikTok 数据服务 · 查看音乐资料",
+  "text": "提供音乐标识，获取音乐信息。\n工具名称：get_music_info\n必填参数：musicId\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "musicId": {
+        "default": "7556815852168759313",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "musicId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Music Info"
+},
+{
+  "id": "mcp:tiktok__get_music_posts",
+  "title": "TikTok 数据服务 · 查找使用某音乐的内容",
+  "text": "指定音乐，浏览使用它的帖子。\n工具名称：get_music_posts\n必填参数：musicId\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "count": {
+        "default": "30",
+        "description": "`count` parameter specifies the number of results to be returned. The default and maximum value is `30`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "`cursor` parameter is used for pagination. In the first request, the default value of `cursor` is 0. For subsequent requests, the value of `cursor` will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "musicId": {
+        "default": "7224128604890990593",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "musicId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Music Posts"
+},
+{
+  "id": "mcp:tiktok__get_place_info",
+  "title": "TikTok 数据服务 · 查看地点资料",
+  "text": "提供地点标识，获取地点信息。\n工具名称：get_place_info\n必填参数：placeId\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "placeId": {
+        "default": "22535865202704586",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "placeId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Place Info"
+},
+{
+  "id": "mcp:tiktok__get_place_posts",
+  "title": "TikTok 数据服务 · 查看地点相关内容",
+  "text": "指定地点，浏览相关帖子。\n工具名称：get_place_posts\n必填参数：placeId\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "count": {
+        "default": "30",
+        "description": "`count` parameter specifies the number of results to be returned. The default and maximum value is `30`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "`cursor` parameter is used for pagination. In the first request, the default value of `cursor` is 0. For subsequent requests, the value of `cursor` will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "placeId": {
+        "default": "22535796481538024",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "placeId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Place Posts"
+},
+{
+  "id": "mcp:tiktok__get_post_detail",
+  "title": "TikTok 数据服务 · 查看帖子详情",
+  "text": "提供帖子标识，获取详细内容。\n工具名称：get_post_detail\n必填参数：videoId\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "videoId": {
+        "default": "7306132438047116586",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "videoId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Post Detail"
+},
+{
+  "id": "mcp:tiktok__get_replies_comment_of_post",
+  "title": "TikTok 数据服务 · 查看评论回复",
+  "text": "指定帖子中的评论，查看回复内容。\n工具名称：get_replies_comment_of_post\n必填参数：commentId、videoId\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "commentId": {
+        "default": "7306133620770751250",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      },
+      "count": {
+        "default": "6",
+        "description": "`count` parameter specifies the number of results to be returned. The default and maximum value is `6`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "`cursor` parameter is used for pagination. In the first request, the default value of `cursor` is 0. For subsequent requests, the value of `cursor` will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "videoId": {
+        "default": "7306132438047116586",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "commentId",
+      "videoId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Replies Comment of Post"
+},
+{
+  "id": "mcp:tiktok__get_top_ads",
+  "title": "TikTok 数据服务 · 浏览热门广告",
+  "text": "获取热门广告列表。\n工具名称：get_top_ads\n必填参数：无\n可选参数：ad_format、ad_language、country、industry、keyword、like、limit、objective、order_by、page、period",
+  "inputSchema": {
+    "properties": {
+      "ad_format": {
+        "description": "- `1`: spark ads\n- `2`: non-spark ads",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "ad_language": {
+        "description": "Ads language. Supported language: `en` | `es` | `ar` | `vi` | `th` | `de` | `id` | `pt` | `fr` | `ms` | `nl` | `ja` | `it` | `ro` | `zh-Hant` | `ko`.\n\nYou can use one or more languages: For example: `en, es`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "country": {
+        "default": "US",
+        "description": "Country code. Head [here](https://gist.githubusercontent.com/apiboxguru/21d1cff1bef7732d9533389cb540541f/raw/6669d1e0025b67e8c7a0a1649cd8c75c5d5d2803/tiktok_trending_support_countries_with_codes.json) for a full list of supported countries",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "industry": {
+        "description": "Head to [here](https://gist.githubusercontent.com/apiboxguru/d36908ea2bbe307e81bcc09ccf59616b/raw/302b5a442df9a6efced1dc430fd64d10a8226aeb/tiktok-ads-industry-code.json) for a full list of Industry code.\n\nYou can combine multiple industries by using a comma. For example: `22102000000,22101000000`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "keyword": {
+        "description": "Search ads keyword",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "like": {
+        "description": "- `1`: Top 1~20%\n- `2`: Top 21~40%\n- `3`: Top 41~60%\n- `4`: Top 61~80%\n- `5`: Top 81~100%",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "limit": {
+        "default": "20",
+        "description": "Max = `20`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "objective": {
+        "description": "- `1`: Traffic\n- `2`: App installs\n- `3`: Conversions\n-  `4`: Video views\n- `5`: Reach\n- `6`: Lead generation\n- `7`: Product sales",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "order_by": {
+        "default": "ctr",
+        "description": "- `impression` (reach)\n- `ctr` (CTR)\n- `like` (like)\n- `cvr` (CVR)\n- `play_6s_rate` (6s view rate)\n- `play_2s_rate` (2s view rate)",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "page": {
+        "default": "1",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "period": {
+        "default": "7",
+        "description": "Enum: `7` | `30` | `180`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Top Ads"
+},
+{
+  "id": "mcp:tiktok__get_unlimited_sounds",
+  "title": "TikTok 数据服务 · 浏览声音素材",
+  "text": "获取声音素材列表。\n工具名称：get_unlimited_sounds\n必填参数：无\n可选参数：orderBy、page、pageSize",
+  "inputSchema": {
+    "properties": {
+      "orderBy": {
+        "default": "1",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "page": {
+        "default": "1",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "pageSize": {
+        "default": "10",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get Unlimited Sounds"
+},
+{
+  "id": "mcp:tiktok__get_user_dramas",
+  "title": "TikTok 数据服务 · 查看账号短剧",
+  "text": "指定账号，获取其短剧内容。\n工具名称：get_user_dramas\n必填参数：secUid\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "count": {
+        "default": "20",
+        "description": "The number of results to be returned. The default and maximum value is `20`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "cursor parameter is used for pagination. In the first request, the default value of cursor is `0`. For subsequent requests, the value of cursor will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "secUid": {
+        "default": "MS4wLjABAAAA63WLj4gsA7Ad6V3caZ9l5PhxNJk7ZQTTdgEF4SZSVKmlOudPA56zl5rzl6SGCOEv",
+        "description": "User secUid",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "secUid"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get User Dramas"
+},
+{
+  "id": "mcp:tiktok__get_user_info",
+  "title": "TikTok 数据服务 · 查看账号资料",
+  "text": "提供用户标识，获取账号信息。\n工具名称：get_user_info\n必填参数：uniqueId\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "uniqueId": {
+        "default": "taylorswift",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "uniqueId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get User Info"
+},
+{
+  "id": "mcp:tiktok__get_user_info_include_user_region",
+  "title": "TikTok 数据服务 · 查看账号及所在地区",
+  "text": "提供用户标识，获取包含地区的账号资料。\n工具名称：get_user_info_include_user_region\n必填参数：uniqueId\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "uniqueId": {
+        "default": "taylorswift",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "uniqueId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get User Info V2"
+},
+{
+  "id": "mcp:tiktok__get_user_liked_posts",
+  "title": "TikTok 数据服务 · 浏览账号点赞内容",
+  "text": "指定账号，获取可访问的点赞帖子。\n工具名称：get_user_liked_posts\n必填参数：secUid\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "count": {
+        "default": "30",
+        "description": "`count` parameter specifies the number of results to be returned. The default and maximum value is `30`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "`cursor` parameter is used for pagination. In the first request, the default value of `cursor` is 0. For subsequent requests, the value of `cursor` will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "secUid": {
+        "default": "MS4wLjABAAAA-hnFaH9aGUYLRspPmUXT3nZOha3-CEyChdtqwlyFaG1M_kAi4MD0AaZkbuIsPIzc",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "secUid"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get User Liked Posts"
+},
+{
+  "id": "mcp:tiktok__get_user_playlist",
+  "title": "TikTok 数据服务 · 查看账号播放列表",
+  "text": "指定账号，获取播放列表。\n工具名称：get_user_playlist\n必填参数：secUid\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "count": {
+        "default": "20",
+        "description": "`count` parameter specifies the number of results to be returned. The default and maximum value is `20`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "`cursor` parameter is used for pagination. In the first request, the default value of `cursor` is 0. For subsequent requests, the value of `cursor` will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "secUid": {
+        "default": "MS4wLjABAAAAOVL3gR6qKaY1C7FWW5x3dNZ-IXOYUrMA9PQ4k2kOZU9FNqvxo-xV4p_dUsQxtDUW",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "secUid"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get User Playlist"
+},
+{
+  "id": "mcp:tiktok__get_user_posts",
+  "title": "TikTok 数据服务 · 浏览账号作品",
+  "text": "指定账号，查看发布的帖子。\n工具名称：get_user_posts\n必填参数：secUid\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "count": {
+        "default": "35",
+        "description": "`count` parameter specifies the number of results to be returned. The default and maximum value is `35`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "`cursor` parameter is used for pagination. In the first request, the default value of `cursor` is 0. For subsequent requests, the value of `cursor` will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "secUid": {
+        "default": "MS4wLjABAAAAqB08cUbXaDWqbD6MCga2RbGTuhfO2EsHayBYx08NDrN7IE3jQuRDNNN6YwyfH6_6",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "secUid"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get User Posts"
+},
+{
+  "id": "mcp:tiktok__get_user_repost",
+  "title": "TikTok 数据服务 · 浏览账号转发",
+  "text": "指定账号，查看转发的内容。\n工具名称：get_user_repost\n必填参数：secUid\n可选参数：count、cursor",
+  "inputSchema": {
+    "properties": {
+      "count": {
+        "default": "30",
+        "description": "`count` parameter specifies the number of results to be returned. The default and maximum value is `30`",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "number"
+      },
+      "cursor": {
+        "default": "0",
+        "description": "`cursor` parameter is used for pagination. In the first request, the default value of `cursor` is 0. For subsequent requests, the value of `cursor` will be taken from the response of the previous request",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "secUid": {
+        "default": "MS4wLjABAAAA-hnFaH9aGUYLRspPmUXT3nZOha3-CEyChdtqwlyFaG1M_kAi4MD0AaZkbuIsPIzc",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "secUid"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get User Repost"
+},
+{
+  "id": "mcp:tiktok__get_user_story",
+  "title": "TikTok 数据服务 · 查看账号动态",
+  "text": "指定账号，获取 Story 动态。\n工具名称：get_user_story\n必填参数：userId\n可选参数：maxCursor",
+  "inputSchema": {
+    "properties": {
+      "maxCursor": {
+        "default": "0",
+        "description": "`maxCursor` parameter is used for pagination. In the first request, the default value of `maxCursor` is 0. For subsequent requests, the value of `maxCursor` will be taken from the response of the previous request.",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "userId": {
+        "default": "6803724582765200389",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "userId"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Get User Story"
+},
+{
+  "id": "mcp:tiktok__others_searched_for_suggest_search",
+  "title": "TikTok 数据服务 · 拓展搜索词",
+  "text": "获取其他用户搜索的相关词建议。\n工具名称：others_searched_for_suggest_search\n必填参数：keyword\n可选参数：无",
+  "inputSchema": {
+    "properties": {
+      "keyword": {
+        "default": "cat",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query"
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Others Searched For (Suggest Search)"
+},
+{
+  "id": "mcp:tiktok__search_photo",
+  "title": "TikTok 数据服务 · 搜索图片内容",
+  "text": "输入关键词，查找相关的图片内容。\n工具名称：search_photo\n必填参数：keyword\n可选参数：cursor、search_id",
+  "inputSchema": {
+    "properties": {
+      "cursor": {
+        "description": "cursor parameter is used for pagination. In the first request, the default value of cursor is `0`. For subsequent requests, the value of cursor will be taken from the response of the previous request. In the Search Endpoints, both `cursor` and `search_id` need to be provided when pagination is used",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "keyword": {
+        "default": "fornite",
+        "description": "Search keyword",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      },
+      "search_id": {
+        "description": "search_id parameter is used for pagination. In the first request, the default value of the search_id is `0`. For subsequent requests, the value of the cursor will be taken from the response of the previous request (from: `log_pb.impr_id`). In the Search Endpoints, both `cursor` and `search_id` need to be provided when pagination is used",
+        "externalDocs": {
+          "description": "",
+          "url": ""
+        },
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "keyword"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "toolDescription": "Search Photo"
+}
+]

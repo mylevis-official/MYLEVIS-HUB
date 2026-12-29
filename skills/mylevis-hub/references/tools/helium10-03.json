@@ -1,0 +1,3052 @@
+[
+{
+  "id": "mcp:helium10__search_competitors_by_asin",
+  "title": "Helium 10 · 寻找亚马逊竞品",
+  "text": "输入 ASIN，查找相似商品并比较价格、销量、销售额和评论。\n工具名称：search_competitors_by_asin\n必填参数：asin\n可选参数：context、filters、marketplace、session_id、sort_by",
+  "inputSchema": {
+    "properties": {
+      "asin": {
+        "description": "Required. ASIN whose competitors should be found.",
+        "type": "string"
+      },
+      "marketplace": {
+        "default": "US",
+        "description": "Required. Amazon marketplace code. Allowed values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, AE, BR, SA.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "type": "string"
+      },
+      "sort_by": {
+        "description": "Result sort field. Use default when the user does not request a specific sort. In most cases, use the bare field for ascending/smallest/lowest/oldest sort and the same field prefixed with '-' for descending/largest/highest/newest sort. Exception: use age for oldest-first and -age for newest-first. For sales_rank, ascending means better (lower) Best Sellers Rank first.",
+        "enum": [
+          "-age",
+          "-child_monthly_revenue",
+          "-child_monthly_sales",
+          "-monthly_revenue",
+          "-monthly_sales",
+          "-number_of_images",
+          "-number_of_sellers",
+          "-p_index",
+          "-price",
+          "-price_change",
+          "-review_count",
+          "-sales_change",
+          "-sales_rank",
+          "-sales_to_reviews",
+          "-sales_year_over_year",
+          "-variation_count",
+          "-weight",
+          "age",
+          "child_monthly_revenue",
+          "child_monthly_sales",
+          "default",
+          "monthly_revenue",
+          "monthly_sales",
+          "number_of_images",
+          "number_of_sellers",
+          "p_index",
+          "price",
+          "price_change",
+          "review_count",
+          "sales_change",
+          "sales_rank",
+          "sales_to_reviews",
+          "sales_year_over_year",
+          "variation_count",
+          "weight",
+          null
+        ],
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "filters": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "description": "Natural-language product category descriptions, Amazon department names, or numeric Amazon browse node ids.",
+            "items": {
+              "description": "Product category description, Amazon department name, or numeric category identifier.",
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "monthly_revenue_from": {
+            "description": "Minimum estimated parent-level monthly revenue over the past 30 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_revenue_to": {
+            "description": "Maximum estimated parent-level monthly revenue over the past 30 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_revenue_from": {
+            "description": "Minimum estimated Amazon Standard Identification Number-level monthly revenue over the past 30 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_revenue_to": {
+            "description": "Maximum estimated Amazon Standard Identification Number-level monthly revenue over the past 30 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_from": {
+            "description": "Minimum product price. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_to": {
+            "description": "Maximum product price. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_count_from": {
+            "description": "Minimum total customer review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_count_to": {
+            "description": "Maximum total customer review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_rating_from": {
+            "description": "Minimum average customer review rating, from 0 to 5.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "review_rating_to": {
+            "description": "Maximum average customer review rating, from 0 to 5.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "size_tier": {
+            "description": "Amazon shipping size tier descriptions, keys, or id strings, such as small standard, large standard, oversize, envelope, parcel, SMALL_STANDARD_SIZE, or 1/2/18. Values are resolved to marketplace-specific size tier ids.",
+            "items": {
+              "type": "string",
+              "description": "Amazon shipping size tier value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "fulfillment": {
+            "description": "Fulfillment or seller type descriptions, keys, or value strings, such as Amazon, Fulfilled by Amazon, fulfilled by amazon, merchant fulfilled, Merchant Fulfilled Network, merchant fulfilled, or 1/2/3. Values are resolved to seller type values.",
+            "items": {
+              "type": "string",
+              "description": "Fulfillment or seller type value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "sales_year_over_year_from": {
+            "description": "Minimum percentage sales change over the past 12 months.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_year_over_year_to": {
+            "description": "Maximum percentage sales change over the past 12 months.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_change_from": {
+            "description": "Minimum percentage price change over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_change_to": {
+            "description": "Maximum percentage price change over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_change_from": {
+            "description": "Minimum percentage change in monthly sales over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_change_to": {
+            "description": "Maximum percentage change in monthly sales over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "best_month": {
+            "description": "Best sales month date in yyyy-MM-dd format, for example 2026-05-01.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sales_to_reviews_from": {
+            "description": "Minimum ratio of estimated monthly sales to total review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_to_reviews_to": {
+            "description": "Maximum ratio of estimated monthly sales to total review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_sales_from": {
+            "description": "Minimum estimated parent-level sales units over the past 30 days, including child Amazon Standard Identification Numbers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_sales_to": {
+            "description": "Maximum estimated parent-level sales units over the past 30 days, including child Amazon Standard Identification Numbers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_sales_from": {
+            "description": "Minimum estimated sales units for this specific Amazon Standard Identification Number over the past 30 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_sales_to": {
+            "description": "Maximum estimated sales units for this specific Amazon Standard Identification Number over the past 30 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_rank_from": {
+            "description": "Minimum Best Sellers Rank (Best Sellers Rank). Lower Best Sellers Rank means better sales rank.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_rank_to": {
+            "description": "Maximum Best Sellers Rank (Best Sellers Rank). Lower Best Sellers Rank means better sales rank.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_sellers_from": {
+            "description": "Minimum number of sellers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_sellers_to": {
+            "description": "Maximum number of sellers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_images_from": {
+            "description": "Minimum number of images.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_images_to": {
+            "description": "Maximum number of images.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "variation_count_from": {
+            "description": "Minimum variation count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "variation_count_to": {
+            "description": "Maximum variation count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "weight_from": {
+            "description": "Minimum product and package total weight in pounds.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "weight_to": {
+            "description": "Maximum product and package total weight in pounds.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "age_from": {
+            "description": "Minimum product age in months since first available or first tracked.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "age_to": {
+            "description": "Maximum product age in months since first available or first tracked.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_velocity_from": {
+            "description": "Minimum review velocity.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_velocity_to": {
+            "description": "Maximum review velocity.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "title_include_keyword": {
+            "description": "Only include products whose title contains this keyword or phrase.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title_exclude_keyword": {
+            "description": "Exclude products whose title contains this keyword, phrase, or comma-separated terms.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "brand_include": {
+            "description": "Include exact brand names. Multiple brands can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "brand_exclude": {
+            "description": "Exclude exact brand names. Multiple brands can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_include": {
+            "description": "Include exact seller names. Multiple sellers can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_exclude": {
+            "description": "Exclude exact seller names. Multiple sellers can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "bb_seller_id": {
+            "description": "Buy Box seller id to match exactly.",
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "type": "object",
+        "description": "Structured competitors search filters object. Pass an object with the documented fields; do not pass a string."
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "asin"
+    ],
+    "type": "object",
+    "description": "Input schema for Search Competitor Products By ASIN. Pass structured JSON arguments."
+  },
+  "toolDescription": "Helium 10 Competitor Search (formerly Black Box — Competitors). Given one required seed ASIN, returns similar competing listings with price, sales, revenue, reviews, and overlap signals, plus promotion_info per ASIN: the latest Deal, Discount, Coupon and Subscribe & Save (same as the Black Box Deal / Discount / Coupon / S&S columns; US, CA, DE, FR, UK, JP, AU, IN and NL only; absent or null means no data observed, not no promotion). A coupon's base_price is the price the coupon applies to, not a list or struck-through price: base_price_type DEAL_PRICE (current deal price), CAPTURE_PRICE (price seen together with the coupon, can differ from the listing price) or SUBSCRIBE_AND_SAVE_PRICE. A Percent coupon's price = base_price - discount_base_price x discount / 100 (a Subscribe & Save coupon percent is taken on the one-time price); an Amount coupon's price = base_price - discount. promotion_info.discount is the latest discount seen on the product page outside of a deal: type Prime Exclusive Discount is a price for Prime members only; type Price Discount is any price shown with a struck-through List Price / Typical price, which includes ordinary price drops, not only seller promotions. Product pages are crawled about once a week per ASIN, so a discount is reported for up to 10 days after it was last seen and may have ended. A discount at the same price as the current deal is reported under deal only. Advanced filters run on the database server. Use for competitor benchmarks, pricing studies, and pre-launch competitive scans. Not for: broad product discovery without a seed ASIN (use search_products); keyword niche sets (use search_niche_by_keyword). If the user asks for historical Price, Deal, Discount, Coupon or Subscribe & Save, call get_asin_price_history; for BSR history, call get_asin_bsr_history; for Review Count / Rating history, call get_asin_reviews_history — once per selected ASIN."
+},
+{
+  "id": "mcp:helium10__search_competitors_by_item_id",
+  "title": "Helium 10 · 寻找 Walmart 竞品",
+  "text": "输入 Walmart 商品编号，查找在相同搜索词下获得排名的商品。\n工具名称：search_competitors_by_item_id\n必填参数：item_id\n可选参数：context、session_id",
+  "inputSchema": {
+    "properties": {
+      "item_id": {
+        "description": "Single Walmart item ID, all digits (e.g. 10450114). It is the numeric segment at the end of a walmart.com product URL. Amazon ASINs are not accepted here - use search_competitors_by_asin for Amazon.",
+        "title": "Item Id",
+        "type": "string"
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "item_id"
+    ],
+    "title": "search_competitors_by_item_idArguments",
+    "type": "object"
+  },
+  "toolDescription": "Helium 10 Competitor Search for Walmart. Given one Walmart item, returns the walmart.com items that rank on the same search phrases, ordered by how strongly they overlap, each with its item ID, title, and image. Identity fields only - no metrics. Use for: building a competitor set on Walmart when the user has an item but no competitor list, before a keyword comparison or a listing review. The item IDs it returns are meant to be fed into compare_item_keywords or get_keywords_by_item_id. Not for: Amazon products - use search_competitors_by_asin instead. Do not use it to compare competitors on price, sales, revenue, BSR, or reviews: Walmart has no such data here and this tool takes no filter or sort arguments."
+},
+{
+  "id": "mcp:helium10__search_inactive_products",
+  "title": "Helium 10 · 研究已下架商品",
+  "text": "查找曾被跟踪、目前已停售或下架的商品，研究历史机会。\n工具名称：search_inactive_products\n必填参数：无\n可选参数：context、cursor、fields、filters、limit、marketplace、session_id、sort_by",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "default": "US",
+        "description": "Required. Amazon marketplace code. Allowed values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, AE, BR, SA.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "type": "string"
+      },
+      "sort_by": {
+        "description": "Inactive products sort field. Use default when the user does not request a specific sort. In most cases, use the bare field for ascending/smallest/lowest/oldest/A-to-Z sort and the same field prefixed with '-' for descending/largest/highest/newest/Z-to-A sort. Exception: use age for oldest/higher age first and -age for newest/lower age first. Natural-language mappings: age=product age; buy_box_seller=Buy Box seller; buy_box_seller_country=Buy Box seller country; best_month=best sales month; brand=brand; review_count=review count; reviews_rating=review rating; sales_rank=Best Sellers Rank (ascending means better/lower rank first); seller_type=seller or fulfillment type; size_tier=Amazon size tier; title=product title; weight=product/package weight; variation_count=variation count; number_of_images=image count; last_active_date=last active date; latest_price=latest known price; last_360_days_sales=parent sales while active in the last 360 days; last_360_days_revenue=parent revenue while active in the last 360 days; last_360_days_child_sales=child Amazon Standard Identification Number sales while active in the last 360 days; last_360_days_child_revenue=child Amazon Standard Identification Number revenue while active in the last 360 days.",
+        "enum": [
+          "-age",
+          "-best_month",
+          "-brand",
+          "-buy_box_seller",
+          "-buy_box_seller_country",
+          "-last_360_days_child_revenue",
+          "-last_360_days_child_sales",
+          "-last_360_days_revenue",
+          "-last_360_days_sales",
+          "-last_active_date",
+          "-latest_price",
+          "-number_of_images",
+          "-review_count",
+          "-reviews_rating",
+          "-sales_rank",
+          "-seller_type",
+          "-size_tier",
+          "-title",
+          "-variation_count",
+          "-weight",
+          "age",
+          "best_month",
+          "brand",
+          "buy_box_seller",
+          "buy_box_seller_country",
+          "default",
+          "last_360_days_child_revenue",
+          "last_360_days_child_sales",
+          "last_360_days_revenue",
+          "last_360_days_sales",
+          "last_active_date",
+          "latest_price",
+          "number_of_images",
+          "review_count",
+          "reviews_rating",
+          "sales_rank",
+          "seller_type",
+          "size_tier",
+          "title",
+          "variation_count",
+          "weight",
+          null
+        ],
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "limit": {
+        "default": 25,
+        "description": "Number of rows to return. Defaults to 25, max 500; out-of-range values are clamped rather than rejected. request only what the user needs — up to 500 rows per page come back inline (slightly larger asks are truncated and continue via `cursor`). When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with limit=1 to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "type": "integer"
+      },
+      "cursor": {
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "fields": {
+        "description": "Optional projection: return only these row fields, to save tokens when you need a few columns. Unknown names are ignored and reported in results_summary; when none is known the full field set is returned. Overrides detail_level when both are set. Omit for the full field set.",
+        "items": {
+          "type": "string",
+          "enum": [
+            "active_sales_updated_at",
+            "age",
+            "age_in_months",
+            "amazon_category",
+            "amazon_standard_identification_number",
+            "best_month",
+            "best_sellers_url",
+            "brand",
+            "buy_box_seller",
+            "buy_box_seller_country",
+            "buy_box_seller_identifier",
+            "category_title",
+            "european_article_number",
+            "fulfilled_by_amazon_fee",
+            "global_trade_item_number",
+            "height",
+            "id",
+            "image_url",
+            "index_updated_at",
+            "international_standard_book_number",
+            "is_category_best_sellers_rank",
+            "last_360_days_child_revenue",
+            "last_360_days_child_sales",
+            "last_360_days_revenue",
+            "last_360_days_sales",
+            "last_active_date",
+            "latest_price",
+            "length",
+            "manufacturer",
+            "merchant_fulfilled_network_fee",
+            "number_of_images",
+            "number_of_sellers",
+            "number_of_videos",
+            "parent_amazon_standard_identification_number",
+            "review_count",
+            "review_velocity",
+            "reviews_rating",
+            "sales_rank",
+            "seller_type",
+            "size_tier",
+            "storage_fee",
+            "subcategories",
+            "subcategories_best_sellers_rank",
+            "title",
+            "universal_product_code",
+            "variation_count",
+            "weight",
+            "width"
+          ]
+        },
+        "maxItems": 64,
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "filters": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "description": "Natural-language product category descriptions, Amazon department names, or numeric Amazon browse node ids.",
+            "items": {
+              "description": "Product category description, Amazon department name, or numeric category identifier.",
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "review_count_from": {
+            "description": "Minimum total customer review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_count_to": {
+            "description": "Maximum total customer review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "reviews_rating_from": {
+            "description": "Minimum average customer review rating, from 0 to 5.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_rating_to": {
+            "description": "Maximum average customer review rating, from 0 to 5.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "age_from": {
+            "description": "Minimum product age in months since first available or first tracked.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "age_to": {
+            "description": "Maximum product age in months since first available or first tracked.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "weight_from": {
+            "description": "Minimum product and package total weight in pounds.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "weight_to": {
+            "description": "Maximum product and package total weight in pounds.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "size_tier": {
+            "description": "Amazon shipping size tier descriptions, keys, or id strings, such as small standard, large standard, oversize, envelope, parcel, SMALL_STANDARD_SIZE, or 1/2/18. Values are resolved to marketplace-specific size tier ids.",
+            "items": {
+              "type": "string",
+              "description": "Amazon shipping size tier value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "fulfillment": {
+            "description": "Fulfillment or seller type descriptions, keys, or value strings, such as Amazon, Fulfilled by Amazon, fulfilled by amazon, merchant fulfilled, Merchant Fulfilled Network, merchant fulfilled, or 1/2/3. Values are resolved to seller type values.",
+            "items": {
+              "type": "string",
+              "description": "Fulfillment or seller type value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "number_of_images_from": {
+            "description": "Minimum number of images.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_images_to": {
+            "description": "Maximum number of images.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "variation_count_from": {
+            "description": "Minimum variation count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "variation_count_to": {
+            "description": "Maximum variation count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "title_include_keyword": {
+            "description": "Only include inactive products whose title contains this keyword or phrase.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title_exclude_keyword": {
+            "description": "Exclude inactive products whose title contains this keyword, phrase, or comma-separated terms.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "identifiers": {
+            "description": "Product identifiers to search. Amazon Standard Identification Number, Universal Product Code, European Article Number, Global Trade Item Number, or International Standard Book Number values are automatically categorized.",
+            "items": {
+              "type": "string",
+              "description": "Product identifier such as Amazon Standard Identification Number, Universal Product Code, European Article Number, Global Trade Item Number, or International Standard Book Number."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "brand_exclude": {
+            "description": "Exclude exact brand names. Multiple brands can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "brand_include": {
+            "description": "Include exact brand names. Multiple brands can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_include": {
+            "description": "Include exact seller names. Multiple sellers can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_exclude": {
+            "description": "Exclude exact seller names. Multiple sellers can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_country_include": {
+            "description": "Seller country include.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_country_exclude": {
+            "description": "Seller country exclude.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "latest_price_from": {
+            "description": "Minimum latest known product price. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "latest_price_to": {
+            "description": "Maximum latest known product price. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_360_days_revenue_from": {
+            "description": "Minimum parent-level revenue while the product was active during the last 360 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_360_days_revenue_to": {
+            "description": "Maximum parent-level revenue while the product was active during the last 360 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_360_days_child_revenue_from": {
+            "description": "Minimum child Amazon Standard Identification Number revenue while the product was active during the last 360 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_360_days_child_revenue_to": {
+            "description": "Maximum child Amazon Standard Identification Number revenue while the product was active during the last 360 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_360_days_sales_from": {
+            "description": "Minimum parent-level sales units while the product was active during the last 360 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_360_days_sales_to": {
+            "description": "Maximum parent-level sales units while the product was active during the last 360 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_360_days_child_sales_from": {
+            "description": "Minimum child Amazon Standard Identification Number sales units while the product was active during the last 360 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_360_days_child_sales_to": {
+            "description": "Maximum child Amazon Standard Identification Number sales units while the product was active during the last 360 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_active_date_from": {
+            "description": "The minimum number of days since the product was last in stock and available.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "last_active_date_to": {
+            "description": "The maximum number of days since the product was last in stock and available.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "type": "object",
+        "description": "Structured inactive products search filters object. Pass an object with the documented fields; do not pass a string."
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "type": "object",
+    "description": "Input schema for Discontinued Product Search. Pass structured JSON arguments."
+  },
+  "toolDescription": "Helium 10 Product Research (formerly Black Box — Products, inactive view). Discovers Amazon listings that are now inactive/discontinued/dropped but were active and tracked within the last 360 days, by filters (category, last-active-date, historical sales/revenue, reviews, price, brand, fulfillment). Returns last known price, 360-day historical sales & revenue, review count, and rating. Use for market-gap mining, vacated-niche discovery, dropped-competitor post-mortems, and replication-candidate research. Returns up to `limit` rows per call (default 25, max 500); one page inlines at most ~500 rows / ~1MB, and oversized pages are truncated and continue via cursor. If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing filters over paginating through everything. Cursors expire 30 minutes after being issued and are bound to the query that issued them. Not for: active listings (use search_products); keyword research (use search_amazon_keywords). If the user asks for historical Price for returned inactive products, call get_asin_price_history once per selected ASIN."
+},
+{
+  "id": "mcp:helium10__search_niche_by_keyword",
+  "title": "Helium 10 · 研究细分市场",
+  "text": "输入关键词，获取细分市场汇总指标及相关商品。\n工具名称：search_niche_by_keyword\n必填参数：phrase\n可选参数：context、filters、marketplace、session_id、sort_by",
+  "inputSchema": {
+    "properties": {
+      "phrase": {
+        "description": "Required. Niche keyword phrase to analyze. Max 500 characters.",
+        "maxLength": 500,
+        "type": "string"
+      },
+      "marketplace": {
+        "default": "US",
+        "description": "Required. Amazon marketplace code. Allowed values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, AE, BR, SA.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "type": "string"
+      },
+      "sort_by": {
+        "description": "Result sort field. Use default when the user does not request a specific sort. In most cases, use the bare field for ascending/smallest/lowest/oldest sort and the same field prefixed with '-' for descending/largest/highest/newest sort. Exception: use age for oldest-first and -age for newest-first. For sales_rank, ascending means better (lower) Best Sellers Rank first. For organic_rank, ascending means better (lower) organic position in Amazon search results for the searched phrase first — the same order niche rows use by default.",
+        "enum": [
+          "-age",
+          "-child_monthly_revenue",
+          "-child_monthly_sales",
+          "-monthly_revenue",
+          "-monthly_sales",
+          "-number_of_images",
+          "-number_of_sellers",
+          "-organic_rank",
+          "-price",
+          "-price_change",
+          "-review_count",
+          "-sales_change",
+          "-sales_rank",
+          "-sales_to_reviews",
+          "-sales_year_over_year",
+          "-variation_count",
+          "-weight",
+          "age",
+          "child_monthly_revenue",
+          "child_monthly_sales",
+          "default",
+          "monthly_revenue",
+          "monthly_sales",
+          "number_of_images",
+          "number_of_sellers",
+          "organic_rank",
+          "price",
+          "price_change",
+          "review_count",
+          "sales_change",
+          "sales_rank",
+          "sales_to_reviews",
+          "sales_year_over_year",
+          "variation_count",
+          "weight",
+          null
+        ],
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "filters": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "description": "Natural-language product category descriptions, Amazon department names, or numeric Amazon browse node ids.",
+            "items": {
+              "description": "Product category description, Amazon department name, or numeric category identifier.",
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "monthly_revenue_from": {
+            "description": "Minimum estimated parent-level monthly revenue over the past 30 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_revenue_to": {
+            "description": "Maximum estimated parent-level monthly revenue over the past 30 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_revenue_from": {
+            "description": "Minimum estimated Amazon Standard Identification Number-level monthly revenue over the past 30 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_revenue_to": {
+            "description": "Maximum estimated Amazon Standard Identification Number-level monthly revenue over the past 30 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_from": {
+            "description": "Minimum product price. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_to": {
+            "description": "Maximum product price. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_count_from": {
+            "description": "Minimum total customer review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_count_to": {
+            "description": "Maximum total customer review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_rating_from": {
+            "description": "Minimum average customer review rating, from 0 to 5.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "review_rating_to": {
+            "description": "Maximum average customer review rating, from 0 to 5.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "size_tier": {
+            "description": "Amazon shipping size tier descriptions, keys, or id strings, such as small standard, large standard, oversize, envelope, parcel, SMALL_STANDARD_SIZE, or 1/2/18. Values are resolved to marketplace-specific size tier ids.",
+            "items": {
+              "type": "string",
+              "description": "Amazon shipping size tier value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "fulfillment": {
+            "description": "Fulfillment or seller type descriptions, keys, or value strings, such as Amazon, Fulfilled by Amazon, fulfilled by amazon, merchant fulfilled, Merchant Fulfilled Network, merchant fulfilled, or 1/2/3. Values are resolved to seller type values.",
+            "items": {
+              "type": "string",
+              "description": "Fulfillment or seller type value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "sales_year_over_year_from": {
+            "description": "Minimum percentage sales change over the past 12 months.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_year_over_year_to": {
+            "description": "Maximum percentage sales change over the past 12 months.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_change_from": {
+            "description": "Minimum percentage price change over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_change_to": {
+            "description": "Maximum percentage price change over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_change_from": {
+            "description": "Minimum percentage change in monthly sales over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_change_to": {
+            "description": "Maximum percentage change in monthly sales over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "best_month": {
+            "description": "Best sales month date in yyyy-MM-dd format, for example 2026-05-01.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sales_to_reviews_from": {
+            "description": "Minimum ratio of estimated monthly sales to total review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_to_reviews_to": {
+            "description": "Maximum ratio of estimated monthly sales to total review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_sales_from": {
+            "description": "Minimum estimated parent-level sales units over the past 30 days, including child Amazon Standard Identification Numbers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_sales_to": {
+            "description": "Maximum estimated parent-level sales units over the past 30 days, including child Amazon Standard Identification Numbers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_sales_from": {
+            "description": "Minimum estimated sales units for this specific Amazon Standard Identification Number over the past 30 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_sales_to": {
+            "description": "Maximum estimated sales units for this specific Amazon Standard Identification Number over the past 30 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_rank_from": {
+            "description": "Minimum Best Sellers Rank (Best Sellers Rank). Lower Best Sellers Rank means better sales rank.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_rank_to": {
+            "description": "Maximum Best Sellers Rank (Best Sellers Rank). Lower Best Sellers Rank means better sales rank.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_sellers_from": {
+            "description": "Minimum number of sellers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_sellers_to": {
+            "description": "Maximum number of sellers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_images_from": {
+            "description": "Minimum number of images.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_images_to": {
+            "description": "Maximum number of images.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "variation_count_from": {
+            "description": "Minimum variation count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "variation_count_to": {
+            "description": "Maximum variation count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "weight_from": {
+            "description": "Minimum product and package total weight in pounds.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "weight_to": {
+            "description": "Maximum product and package total weight in pounds.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "age_from": {
+            "description": "Minimum product age in months since first available or first tracked.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "age_to": {
+            "description": "Maximum product age in months since first available or first tracked.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_velocity_from": {
+            "description": "Minimum review velocity.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_velocity_to": {
+            "description": "Maximum review velocity.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "title_include_keyword": {
+            "description": "Only include products whose title contains this keyword or phrase.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title_exclude_keyword": {
+            "description": "Exclude products whose title contains this keyword, phrase, or comma-separated terms.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "brand_include": {
+            "description": "Include exact brand names. Multiple brands can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "brand_exclude": {
+            "description": "Exclude exact brand names. Multiple brands can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_include": {
+            "description": "Include exact seller names. Multiple sellers can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_exclude": {
+            "description": "Exclude exact seller names. Multiple sellers can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "bb_seller_id": {
+            "description": "Buy Box seller id to match exactly.",
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "type": "object",
+        "description": "Structured niche search filters object. Pass an object with the documented fields; do not pass a string."
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "phrase"
+    ],
+    "type": "object",
+    "description": "Input schema for Niche Search by Keyword. Pass structured JSON arguments."
+  },
+  "toolDescription": "Helium 10 Niche Search (formerly Black Box — Niche). Given one required search keyword, returns a niche-level summary (totals/averages) plus related products with Parent/ASIN sales, revenue, price, BSR, and reviews; Advanced filters run on the database server. Use for niche sizing and opportunity scans after the user has a search term. Not for: product discovery without a keyword (use search_products); keyword-row mining (use search_amazon_keywords); ASIN competitor sets (use search_competitors_by_asin). If the user asks for historical Price, call get_asin_price_history; for BSR history, call get_asin_bsr_history; for Review Count / Rating history, call get_asin_reviews_history — once per selected ASIN."
+},
+{
+  "id": "mcp:helium10__search_product_targets_by_asin",
+  "title": "Helium 10 · 寻找商品投放目标",
+  "text": "输入 1—10 个 ASIN，从经常一起购买等关联中寻找目标商品。\n工具名称：search_product_targets_by_asin\n必填参数：asin_list\n可选参数：context、filters、marketplace、session_id、sort_by、source、weeks",
+  "inputSchema": {
+    "properties": {
+      "asin_list": {
+        "description": "Required. 1 to 10 seed ASINs to find product targets for, each 10 uppercase letters or digits. More than 10, or an entry that is not a valid ASIN, is rejected.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "marketplace": {
+        "default": "US",
+        "description": "Required. Amazon marketplace code. Allowed values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, AE, BR, SA.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "type": "string"
+      },
+      "sort_by": {
+        "description": "Result sort field. Use default when the user does not request a specific sort. In most cases, use the bare field for ascending/smallest/lowest/oldest sort and the same field prefixed with '-' for descending/largest/highest/newest sort. Exception: use age for oldest-first and -age for newest-first. For sales_rank, ascending means better (lower) Best Sellers Rank first.",
+        "enum": [
+          "-age",
+          "-child_monthly_revenue",
+          "-child_monthly_sales",
+          "-monthly_revenue",
+          "-monthly_sales",
+          "-number_of_images",
+          "-number_of_sellers",
+          "-price",
+          "-price_change",
+          "-review_count",
+          "-sales_change",
+          "-sales_rank",
+          "-sales_to_reviews",
+          "-sales_year_over_year",
+          "-variation_count",
+          "-weight",
+          "age",
+          "child_monthly_revenue",
+          "child_monthly_sales",
+          "default",
+          "monthly_revenue",
+          "monthly_sales",
+          "number_of_images",
+          "number_of_sellers",
+          "price",
+          "price_change",
+          "review_count",
+          "sales_change",
+          "sales_rank",
+          "sales_to_reviews",
+          "sales_year_over_year",
+          "variation_count",
+          "weight",
+          null
+        ],
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "filters": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "description": "Natural-language product category descriptions, Amazon department names, or numeric Amazon browse node ids.",
+            "items": {
+              "description": "Product category description, Amazon department name, or numeric category identifier.",
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "monthly_revenue_from": {
+            "description": "Minimum estimated parent-level monthly revenue over the past 30 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_revenue_to": {
+            "description": "Maximum estimated parent-level monthly revenue over the past 30 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_revenue_from": {
+            "description": "Minimum estimated Amazon Standard Identification Number-level monthly revenue over the past 30 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_revenue_to": {
+            "description": "Maximum estimated Amazon Standard Identification Number-level monthly revenue over the past 30 days. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_from": {
+            "description": "Minimum product price. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_to": {
+            "description": "Maximum product price. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_count_from": {
+            "description": "Minimum total customer review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_count_to": {
+            "description": "Maximum total customer review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_rating_from": {
+            "description": "Minimum average customer review rating, from 0 to 5.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "review_rating_to": {
+            "description": "Maximum average customer review rating, from 0 to 5.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "size_tier": {
+            "description": "Amazon shipping size tier descriptions, keys, or id strings, such as small standard, large standard, oversize, envelope, parcel, SMALL_STANDARD_SIZE, or 1/2/18. Values are resolved to marketplace-specific size tier ids.",
+            "items": {
+              "type": "string",
+              "description": "Amazon shipping size tier value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "fulfillment": {
+            "description": "Fulfillment or seller type descriptions, keys, or value strings, such as Amazon, Fulfilled by Amazon, fulfilled by amazon, merchant fulfilled, Merchant Fulfilled Network, merchant fulfilled, or 1/2/3. Values are resolved to seller type values.",
+            "items": {
+              "type": "string",
+              "description": "Fulfillment or seller type value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "sales_year_over_year_from": {
+            "description": "Minimum percentage sales change over the past 12 months.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_year_over_year_to": {
+            "description": "Maximum percentage sales change over the past 12 months.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_change_from": {
+            "description": "Minimum percentage price change over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_change_to": {
+            "description": "Maximum percentage price change over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_change_from": {
+            "description": "Minimum percentage change in monthly sales over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_change_to": {
+            "description": "Maximum percentage change in monthly sales over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "best_month": {
+            "description": "Best sales month date in yyyy-MM-dd format, for example 2026-05-01.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sales_to_reviews_from": {
+            "description": "Minimum ratio of estimated monthly sales to total review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_to_reviews_to": {
+            "description": "Maximum ratio of estimated monthly sales to total review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_sales_from": {
+            "description": "Minimum estimated parent-level sales units over the past 30 days, including child Amazon Standard Identification Numbers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_sales_to": {
+            "description": "Maximum estimated parent-level sales units over the past 30 days, including child Amazon Standard Identification Numbers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_sales_from": {
+            "description": "Minimum estimated sales units for this specific Amazon Standard Identification Number over the past 30 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_sales_to": {
+            "description": "Maximum estimated sales units for this specific Amazon Standard Identification Number over the past 30 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_rank_from": {
+            "description": "Minimum Best Sellers Rank (Best Sellers Rank). Lower Best Sellers Rank means better sales rank.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_rank_to": {
+            "description": "Maximum Best Sellers Rank (Best Sellers Rank). Lower Best Sellers Rank means better sales rank.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_sellers_from": {
+            "description": "Minimum number of sellers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_sellers_to": {
+            "description": "Maximum number of sellers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_images_from": {
+            "description": "Minimum number of images.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_images_to": {
+            "description": "Maximum number of images.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "variation_count_from": {
+            "description": "Minimum variation count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "variation_count_to": {
+            "description": "Maximum variation count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "weight_from": {
+            "description": "Minimum product and package total weight in pounds.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "weight_to": {
+            "description": "Maximum product and package total weight in pounds.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "age_from": {
+            "description": "Minimum product age in months since first available or first tracked.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "age_to": {
+            "description": "Maximum product age in months since first available or first tracked.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_velocity_from": {
+            "description": "Minimum review velocity.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_velocity_to": {
+            "description": "Maximum review velocity.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "title_include_keyword": {
+            "description": "Only include products whose title contains this keyword or phrase.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title_exclude_keyword": {
+            "description": "Exclude products whose title contains this keyword, phrase, or comma-separated terms.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "brand_include": {
+            "description": "Include exact brand names. Multiple brands can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "brand_exclude": {
+            "description": "Exclude exact brand names. Multiple brands can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_include": {
+            "description": "Include exact seller names. Multiple sellers can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_exclude": {
+            "description": "Exclude exact seller names. Multiple sellers can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "bb_seller_id": {
+            "description": "Buy Box seller id to match exactly.",
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "type": "object",
+        "description": "Structured product targets search filters object. Pass an object with the documented fields; do not pass a string."
+      },
+      "source": {
+        "description": "Target sources to keep: F=Frequently Bought Together, A=Amazon Suggested, C=Customers Also Bought. Omit to include every source.",
+        "items": {
+          "enum": [
+            "A",
+            "C",
+            "F"
+          ],
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "weeks": {
+        "description": "How many weeks of Customers Also Bought history to use. Defaults to 20.",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "required": [
+      "asin_list"
+    ],
+    "type": "object",
+    "description": "Input schema for Product Targeting by ASIN. Pass structured JSON arguments."
+  },
+  "toolDescription": "Helium 10 Product Targeting (formerly Black Box — Product Targeting). Given 1–10 seed ASINs (asin_list), returns target ASINs from Frequently Bought Together, Customers Also Bought, and Amazon Suggested for PPC product targeting and Sponsored Display, each with promotion_info: the latest Deal, Discount, Coupon and Subscribe & Save (same as the Black Box Deal / Discount / Coupon / S&S columns; US, CA, DE, FR, UK, JP, AU, IN and NL only; absent or null means no data observed, not no promotion). A coupon's base_price is the price the coupon applies to, not a list or struck-through price: base_price_type DEAL_PRICE (current deal price), CAPTURE_PRICE (price seen together with the coupon, can differ from the listing price) or SUBSCRIBE_AND_SAVE_PRICE. A Percent coupon's price = base_price - discount_base_price x discount / 100 (a Subscribe & Save coupon percent is taken on the one-time price); an Amount coupon's price = base_price - discount. promotion_info.discount is the latest discount seen on the product page outside of a deal: type Prime Exclusive Discount is a price for Prime members only; type Price Discount is any price shown with a struck-through List Price / Typical price, which includes ordinary price drops, not only seller promotions. Product pages are crawled about once a week per ASIN, so a discount is reported for up to 10 days after it was last seen and may have ended. A discount at the same price as the current deal is reported under deal only. At most 10 ASINs per call; more than 10 must error (do not silently truncate). Use to plan ad placements, bundles, and complementary catalog moves. Not for: direct competitor similarity (use search_competitors_by_asin). If the user asks for historical Price, Deal, Discount, Coupon or Subscribe & Save, call get_asin_price_history; for BSR history, call get_asin_bsr_history; for Review Count / Rating history, call get_asin_reviews_history — once per selected ASIN."
+},
+{
+  "id": "mcp:helium10__search_products",
+  "title": "Helium 10 · 筛选在售商品",
+  "text": "按类目、品牌、价格、销量等条件，查找当前在售的亚马逊商品。\n工具名称：search_products\n必填参数：无\n可选参数：context、cursor、fields、filters、limit、marketplace、session_id、sort_by",
+  "inputSchema": {
+    "properties": {
+      "marketplace": {
+        "default": "US",
+        "description": "Required. Amazon marketplace code. Allowed values: US, CA, MX, DE, ES, IT, FR, UK, IN, NL, AU, JP, AE, BR, SA.",
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NL",
+          "SA",
+          "UK",
+          "US"
+        ],
+        "type": "string"
+      },
+      "sort_by": {
+        "description": "Products sort field. Use the bare field for ascending/smallest/lowest/oldest/A-to-Z sort, and the same field prefixed with '-' for descending/largest/highest/newest/Z-to-A sort. Use default when the user does not request a specific sort. For sales_rank, ascending means better (lower) Best Sellers Rank first.",
+        "enum": [
+          "-age",
+          "-authors",
+          "-book_type",
+          "-buy_box_seller",
+          "-buy_box_seller_country",
+          "-child_monthly_revenue",
+          "-child_monthly_sales",
+          "-child_sales_change",
+          "-child_sales_year_over_year",
+          "-child_year_sales",
+          "-language",
+          "-monthly_revenue",
+          "-monthly_sales",
+          "-number_of_images",
+          "-number_of_sellers",
+          "-number_of_videos",
+          "-price",
+          "-price_change",
+          "-published_at",
+          "-published_month",
+          "-publisher",
+          "-review_count",
+          "-sales_change",
+          "-sales_rank",
+          "-sales_to_reviews",
+          "-sales_year_over_year",
+          "-variation_count",
+          "-weight",
+          "-year_sales",
+          "age",
+          "authors",
+          "book_type",
+          "buy_box_seller",
+          "buy_box_seller_country",
+          "child_monthly_revenue",
+          "child_monthly_sales",
+          "child_sales_change",
+          "child_sales_year_over_year",
+          "child_year_sales",
+          "default",
+          "language",
+          "monthly_revenue",
+          "monthly_sales",
+          "number_of_images",
+          "number_of_sellers",
+          "number_of_videos",
+          "price",
+          "price_change",
+          "published_at",
+          "published_month",
+          "publisher",
+          "review_count",
+          "sales_change",
+          "sales_rank",
+          "sales_to_reviews",
+          "sales_year_over_year",
+          "variation_count",
+          "weight",
+          "year_sales",
+          null
+        ],
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "limit": {
+        "default": 25,
+        "description": "Number of rows to return. Defaults to 25, max 500; out-of-range values are clamped rather than rejected. request only what the user needs — up to 500 rows per page come back inline (slightly larger asks are truncated and continue via `cursor`). When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with limit=1 to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "type": "integer"
+      },
+      "cursor": {
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "fields": {
+        "description": "Optional projection: return only these row fields, to save tokens when you need a few columns. Unknown names are ignored and reported in results_summary; when none is known the full field set is returned. Overrides detail_level when both are set. Omit for the full field set.",
+        "items": {
+          "type": "string",
+          "enum": [
+            "age",
+            "age_in_months",
+            "amazon_category",
+            "amazon_standard_identification_number",
+            "authors",
+            "best_month",
+            "best_sellers_url",
+            "book_type",
+            "brand",
+            "buy_box_seller",
+            "buy_box_seller_country",
+            "buy_box_seller_identifier",
+            "category_title",
+            "child_monthly_revenue",
+            "child_monthly_sales",
+            "child_sales_change",
+            "child_sales_year_over_year",
+            "child_year_sales",
+            "european_article_number",
+            "fulfilled_by_amazon_fee",
+            "global_trade_item_number",
+            "has_returned_tag",
+            "height",
+            "id",
+            "image_url",
+            "index_updated_at",
+            "influencer_videos",
+            "international_standard_book_number",
+            "is_category_best_sellers_rank",
+            "is_in_my_list",
+            "language",
+            "length",
+            "length_unit",
+            "length_value",
+            "manufacturer",
+            "merchant_fulfilled_network_fee",
+            "monthly_revenue",
+            "monthly_sales",
+            "monthly_sales_updated_at",
+            "net_price",
+            "net_profit",
+            "number_of_images",
+            "number_of_lower_influencers_videos",
+            "number_of_sellers",
+            "number_of_upper_influencers_videos",
+            "number_of_videos",
+            "offsite_commission",
+            "offsite_commission_rate",
+            "onsite_commission",
+            "onsite_commission_rate",
+            "opportunity_score",
+            "parent_amazon_standard_identification_number",
+            "price",
+            "price_change",
+            "promotion_info",
+            "publication_date",
+            "publisher",
+            "return_reason",
+            "review_count",
+            "review_velocity",
+            "reviews_rating",
+            "sales_change",
+            "sales_pattern",
+            "sales_rank",
+            "sales_to_reviews",
+            "sales_year_over_year",
+            "seller_type",
+            "series",
+            "size_tier",
+            "storage_fee",
+            "subcategories",
+            "subcategories_best_sellers_rank",
+            "title",
+            "universal_product_code",
+            "variation_count",
+            "weight",
+            "width",
+            "year_sales",
+            "year_sales_updated_at"
+          ]
+        },
+        "maxItems": 64,
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "filters": {
+        "additionalProperties": false,
+        "properties": {
+          "title_include_keyword": {
+            "description": "Only include products whose title contains this keyword or phrase.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title_exclude_keyword": {
+            "description": "Exclude products whose title contains this keyword, phrase, or comma-separated terms.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "brand_exclude": {
+            "description": "Exclude exact brand names. Multiple brands can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "brand_include": {
+            "description": "Include exact brand names. Multiple brands can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "best_month": {
+            "description": "Best sales month date in yyyy-MM-dd format, for example 2026-05-01.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sales_to_reviews_from": {
+            "description": "Minimum ratio of estimated monthly sales to total review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_to_reviews_to": {
+            "description": "Maximum ratio of estimated monthly sales to total review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "seller_include": {
+            "description": "Include exact seller names. Multiple sellers can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_exclude": {
+            "description": "Exclude exact seller names. Multiple sellers can be comma-separated; quote names that contain commas.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "category": {
+            "description": "Natural-language product category descriptions, Amazon department names, or numeric Amazon browse node ids.",
+            "items": {
+              "description": "Product category description, Amazon department name, or numeric category identifier.",
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "sales_rank_from": {
+            "description": "Minimum Best Sellers Rank (Best Sellers Rank). Lower Best Sellers Rank means better sales rank.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_rank_to": {
+            "description": "Maximum Best Sellers Rank (Best Sellers Rank). Lower Best Sellers Rank means better sales rank.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_change_from": {
+            "description": "Minimum percentage change in monthly sales over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_change_to": {
+            "description": "Maximum percentage change in monthly sales over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_change_from": {
+            "description": "Minimum percentage price change over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_change_to": {
+            "description": "Maximum percentage price change over the past 90 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_from": {
+            "description": "Minimum product price. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "price_to": {
+            "description": "Maximum product price. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "weight_from": {
+            "description": "Minimum product and package total weight in pounds.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "weight_to": {
+            "description": "Maximum product and package total weight in pounds.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "size_tier": {
+            "description": "Amazon shipping size tier descriptions, keys, or id strings, such as small standard, large standard, oversize, envelope, parcel, SMALL_STANDARD_SIZE, or 1/2/18. Values are resolved to marketplace-specific size tier ids.",
+            "items": {
+              "type": "string",
+              "description": "Amazon shipping size tier value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "fulfillment": {
+            "description": "Fulfillment or seller type descriptions, keys, or value strings, such as Amazon, Fulfilled by Amazon, fulfilled by amazon, merchant fulfilled, Merchant Fulfilled Network, merchant fulfilled, or 1/2/3. Values are resolved to seller type values.",
+            "items": {
+              "type": "string",
+              "description": "Fulfillment or seller type value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "sales_year_over_year_from": {
+            "description": "Minimum sales year over year.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sales_year_over_year_to": {
+            "description": "Maximum sales year over year.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_sales_from": {
+            "description": "Minimum estimated parent-level sales units over the past 30 days, including child Amazon Standard Identification Numbers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_sales_to": {
+            "description": "Maximum estimated parent-level sales units over the past 30 days, including child Amazon Standard Identification Numbers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_sales_from": {
+            "description": "Minimum estimated sales units for this specific Amazon Standard Identification Number over the past 30 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_sales_to": {
+            "description": "Maximum estimated sales units for this specific Amazon Standard Identification Number over the past 30 days.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_sellers_from": {
+            "description": "Minimum number of sellers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_sellers_to": {
+            "description": "Maximum number of sellers.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_images_from": {
+            "description": "Minimum number of images.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_images_to": {
+            "description": "Maximum number of images.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "variation_count_from": {
+            "description": "Minimum variation count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "variation_count_to": {
+            "description": "Maximum variation count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_count_from": {
+            "description": "Minimum review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_count_to": {
+            "description": "Maximum review count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "reviews_rating_from": {
+            "description": "Minimum review rating.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reviews_rating_to": {
+            "description": "Maximum review rating.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "review_velocity_from": {
+            "description": "Minimum review velocity.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review_velocity_to": {
+            "description": "Maximum review velocity.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "year_sales_from": {
+            "description": "Minimum year sales.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "year_sales_to": {
+            "description": "Maximum year sales.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_sales_year_over_year_from": {
+            "description": "Minimum child sales year over year.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_sales_year_over_year_to": {
+            "description": "Maximum child sales year over year.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_sales_change_from": {
+            "description": "Minimum child sales change.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_sales_change_to": {
+            "description": "Maximum child sales change.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_year_sales_from": {
+            "description": "Minimum child year sales.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_year_sales_to": {
+            "description": "Maximum child year sales.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_revenue_from": {
+            "description": "Minimum monthly revenue. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "monthly_revenue_to": {
+            "description": "Maximum monthly revenue. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_revenue_from": {
+            "description": "Minimum child monthly revenue. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "child_monthly_revenue_to": {
+            "description": "Maximum child monthly revenue. Currency amounts in the marketplace's smallest unit (cents); Japan uses whole yen.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "age_from": {
+            "description": "Minimum age.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "age_to": {
+            "description": "Maximum age.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "seller_country_include": {
+            "description": "Seller country include.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seller_country_exclude": {
+            "description": "Seller country exclude.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "identifiers": {
+            "description": "Product identifiers to search. Amazon Standard Identification Number, Universal Product Code, European Article Number, Global Trade Item Number, International Standard Book Number, JAN, or MINSAN values are automatically categorized.",
+            "items": {
+              "type": "string",
+              "description": "Product identifier such as Amazon Standard Identification Number, Universal Product Code, European Article Number, Global Trade Item Number, or International Standard Book Number."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "opportunity_score_from": {
+            "description": "Minimum opportunity score.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "opportunity_score_to": {
+            "description": "Maximum opportunity score.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "number_of_upper_influencers_videos_from": {
+            "description": "Minimum upper influencer videos.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_upper_influencers_videos_to": {
+            "description": "Maximum upper influencer videos.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_lower_influencers_videos_from": {
+            "description": "Minimum lower influencer videos.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_lower_influencers_videos_to": {
+            "description": "Maximum lower influencer videos.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "influencer_videos_from": {
+            "description": "Minimum influencer videos.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "influencer_videos_to": {
+            "description": "Maximum influencer videos.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_videos_from": {
+            "description": "Minimum video count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number_of_videos_to": {
+            "description": "Maximum video count.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "onsite_commission_rate_from": {
+            "description": "Minimum onsite commission rate.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "onsite_commission_rate_to": {
+            "description": "Maximum onsite commission rate.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "onsite_commission_from": {
+            "description": "Minimum onsite commission.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "onsite_commission_to": {
+            "description": "Maximum onsite commission.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "offsite_commission_rate_from": {
+            "description": "Minimum offsite commission rate.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "offsite_commission_rate_to": {
+            "description": "Maximum offsite commission rate.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "offsite_commission_from": {
+            "description": "Minimum offsite commission.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "offsite_commission_to": {
+            "description": "Maximum offsite commission.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "authors_include": {
+            "description": "Authors include.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "authors_exclude": {
+            "description": "Authors exclude.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "length_value_from": {
+            "description": "Minimum length value.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "length_value_to": {
+            "description": "Maximum length value.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "length_unit": {
+            "description": "Length unit.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "language": {
+            "description": "Languages.",
+            "items": {
+              "type": "string",
+              "description": "Book language value."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "has_series": {
+            "description": "Whether the book has series.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "publication_date_from": {
+            "description": "Minimum publication year.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "publication_date_to": {
+            "description": "Maximum publication year.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "publisher_include": {
+            "description": "Publisher include.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "publisher_exclude": {
+            "description": "Publisher exclude.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "book_type": {
+            "description": "Book type.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "has_returned_tag": {
+            "description": "Filter by the Amazon frequently-returned badge: true returns only products with the badge, false returns only products without it, omit to skip this filter.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "description": "Structured products search filters object. Pass an object with the documented fields; do not pass a string."
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "type": "object",
+    "description": "Input schema for Product Research. Pass structured JSON arguments."
+  },
+  "toolDescription": "Helium 10 Product Research (formerly Black Box — Products, active view). Discovers currently-active Amazon listings by product filters (category, brand/seller, price, sales, revenue, BSR, reviews, rating, sellers, fulfillment, size tier, opportunity score, identifiers, and more). Returns a ranked list with revenue estimates, sales velocity, review metrics, and opportunity scores, plus promotion_info per ASIN: the latest Deal, Discount, Coupon and Subscribe & Save (same as the Black Box Deal / Discount / Coupon / S&S columns; US, CA, DE, FR, UK, JP, AU, IN and NL only; null fields mean no data observed, not no promotion). A coupon's base_price is the price the coupon applies to, not a list or struck-through price: base_price_type DEAL_PRICE (current deal price), CAPTURE_PRICE (price seen together with the coupon, can differ from the listing price) or SUBSCRIBE_AND_SAVE_PRICE. A Percent coupon's price = base_price - discount_base_price x discount / 100 (a Subscribe & Save coupon percent is taken on the one-time price); an Amount coupon's price = base_price - discount. promotion_info.discount is the latest discount seen on the product page outside of a deal: type Prime Exclusive Discount is a price for Prime members only; type Price Discount is any price shown with a struck-through List Price / Typical price, which includes ordinary price drops, not only seller promotions. Product pages are crawled about once a week per ASIN, so a discount is reported for up to 10 days after it was last seen and may have ended. A discount at the same price as the current deal is reported under deal only. Use for product opportunity discovery, niche sizing, competitor/brand/seller analysis, category supply research, and sourcing qualification. Returns up to `limit` rows per call (default 25, max 500); one page inlines at most ~500 rows / ~1MB, and oversized pages are truncated and continue via cursor. If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing filters over paginating through everything. Cursors expire 30 minutes after being issued and are bound to the query that issued them. Not for: discontinued listings (use search_inactive_products); keyword-first research (use search_amazon_keywords); ABA Top Search Terms (use search_amazon_brand_analytics). If the user asks for historical Price, Deal, Discount, Coupon or Subscribe & Save, call get_asin_price_history; for BSR history, call get_asin_bsr_history; for Review Count / Rating history, call get_asin_reviews_history — once per selected ASIN."
+},
+{
+  "id": "mcp:helium10__search_tiktok_hot_videos",
+  "title": "Helium 10 · 发现 TikTok 热门带货视频",
+  "text": "按关键词、类目和时间查找热门视频，查看关联商品与达人。\n工具名称：search_tiktok_hot_videos\n必填参数：无\n可选参数：context、cursor、filters、limit、session_id",
+  "inputSchema": {
+    "properties": {
+      "filters": {
+        "additionalProperties": false,
+        "properties": {
+          "search": {
+            "description": "Free-text search matching the video caption, hashtags, or featured product title.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "category": {
+            "description": "Product category as natural-language text (for example \"beauty\") or a known category id. Resolved internally against TikTok's category tree; no separate lookup call is needed. Text that cannot be matched (directly, via LLM, or via fuzzy match) raises an INVALID_INPUT.RESOURCE_NOT_FOUND error instead of silently dropping the filter — retry with different wording or omit the field. Filters on the featured product's category. One or more categories may be given; a video matching any of them is included (OR).",
+            "items": {
+              "type": "string",
+              "description": "Product category description, Amazon department name, or numeric category identifier."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "last_few_days": {
+            "default": 7,
+            "description": "Time window in days used to select and rank trending videos.",
+            "enum": [
+              14,
+              30,
+              7
+            ],
+            "type": "integer"
+          },
+          "sort_by": {
+            "description": "Field to sort the results by.",
+            "enum": [
+              "engagementRate",
+              "gmv",
+              "itemsSold",
+              "likes",
+              "publishTime",
+              "shares",
+              "views",
+              null
+            ],
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sort_asc": {
+            "default": false,
+            "description": "Sort ascending instead of the default descending order.",
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "description": "Structured trending TikTok Shop video search filters object. Pass an object with the documented fields; do not pass a string."
+      },
+      "limit": {
+        "default": 10,
+        "description": "Number of rows to return, 10-100 (default 10); out-of-range values are rejected. At most 500 rows are reachable in total for one query. When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with a small limit to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "maximum": 100,
+        "minimum": 10,
+        "type": "integer"
+      },
+      "cursor": {
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "type": "object",
+    "description": "Input schema for TikTok Hot Videos. Pass structured JSON arguments."
+  },
+  "toolDescription": "Helium 10 TikTok Hot Videos. Searches trending TikTok Shop videos by keyword, category, and time window, returning each video plus the product it promotes, the creator who posted it, and engagement/sales metrics. This is a TikTok Shop tool; not for Amazon research (use the Amazon MCP tools) and not for product/influencer search directly (use search_tiktok_products / search_tiktok_influencers). `limit` accepts 10-100 rows per call (default 10). At most 500 rows are reachable in total for one query; beyond that the result is truncated (truncation_reason='traversal_bound'). If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing filters over paginating through everything. Cursors expire 30 minutes after being issued and are bound to the query that issued them."
+},
+{
+  "id": "mcp:helium10__search_tiktok_influencers",
+  "title": "Helium 10 · 寻找 TikTok 达人",
+  "text": "按关键词、粉丝画像、互动率和带货表现等条件筛选达人。\n工具名称：search_tiktok_influencers\n必填参数：无\n可选参数：context、cursor、filters、limit、session_id",
+  "inputSchema": {
+    "properties": {
+      "filters": {
+        "additionalProperties": false,
+        "properties": {
+          "keywords": {
+            "description": "Free-text search matching the creator's username, nickname, or bio.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "category": {
+            "description": "Product category as natural-language text (for example \"beauty\") or a known category id. Resolved internally against TikTok's category tree; no separate lookup call is needed. Text that cannot be matched (directly, via LLM, or via fuzzy match) raises an INVALID_INPUT.RESOURCE_NOT_FOUND error instead of silently dropping the filter — retry with different wording or omit the field.",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "follower_count_min": {
+            "description": "Minimum follower count.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "follower_count_max": {
+            "description": "Maximum follower count.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "age_ranges": {
+            "description": "Filter creators by their followers' age range(s).",
+            "items": {
+              "enum": [
+                "18-24",
+                "25-34",
+                "35-44",
+                "45-54",
+                "55+"
+              ],
+              "type": "string",
+              "description": "Array item."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "gender": {
+            "description": "Filter creators by gender. Omit for no gender filter.",
+            "enum": [
+              "FEMALE",
+              "MALE",
+              null
+            ],
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "avg_ec_video_play_count_min": {
+            "description": "Minimum average number of times the creator's shoppable videos were played in the last 30 days.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "avg_ec_video_play_count_max": {
+            "description": "Maximum average number of times the creator's shoppable videos were played in the last 30 days.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ec_video_engagement_rate_min": {
+            "description": "Minimum average engagement (shares, likes, and comments) per view for the creator's shoppable videos over the last 30 days, as a percentage (e.g. 5 means 5%).",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "ec_video_engagement_rate_max": {
+            "description": "Maximum average engagement (shares, likes, and comments) per view for the creator's shoppable videos over the last 30 days, as a percentage (e.g. 5 means 5%).",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "avg_ec_live_view_count_min": {
+            "description": "Minimum average number of times the creator's LIVEs were viewed in the last 30 days.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "avg_ec_live_view_count_max": {
+            "description": "Maximum average number of times the creator's LIVEs were viewed in the last 30 days.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ec_live_engagement_rate_min": {
+            "description": "Minimum average engagement (shares, likes, and comments) per view for the creator's LIVEs over the last 30 days, as a percentage (e.g. 5 means 5%) - same unit as ec_video_engagement_rate_min.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "ec_live_engagement_rate_max": {
+            "description": "Maximum average engagement (shares, likes, and comments) per view for the creator's LIVEs over the last 30 days, as a percentage (e.g. 5 means 5%) - same unit as ec_video_engagement_rate_max.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "gmv_amount_ranges": {
+            "description": "Revenue bands, in US dollars, generated by the creator from LIVE, shoppable video or showcase in the last 30 days. Multi-select.",
+            "items": {
+              "enum": [
+                "0-100",
+                "100-1K",
+                "10K+",
+                "1K-10K"
+              ],
+              "type": "string",
+              "description": "Array item."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "promoted_product_num_min": {
+            "description": "Minimum number of products the creator has promoted.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "promoted_product_num_max": {
+            "description": "Maximum number of products the creator has promoted.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "units_sold_ranges": {
+            "description": "Units-sold bands generated by the creator from shoppable video, LIVE or showcase in the last 30 days. Multi-select.",
+            "items": {
+              "enum": [
+                "0-10",
+                "10-100",
+                "100-1K",
+                "1K+"
+              ],
+              "type": "string",
+              "description": "Array item."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "avg_commission_rate_range": {
+            "description": "The creator's average commission rate band, based on showcase products, sales and promoted products in the last 30 days. Single-select.",
+            "enum": [
+              "<10%",
+              "<15%",
+              "<20%",
+              "<5%",
+              null
+            ],
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "avg_gmv_per_buyer_amount_min": {
+            "description": "Minimum average amount spent by buyers attributed to the creator in the last 30 days.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "avg_gmv_per_buyer_amount_max": {
+            "description": "Maximum average amount spent by buyers attributed to the creator in the last 30 days.",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "sort_by": {
+            "description": "Field to sort the results by.",
+            "enum": [
+              "avgCommissionRate",
+              "avgEcLiveViewCount",
+              "avgEcVideoPlayCount",
+              "avgEcVideoViewCount",
+              "avgGmvPerBuyerAmount",
+              "ecLiveEngagementRate",
+              "ecVideoEngagementRate",
+              "followerCount",
+              "gmvAmount",
+              "promotedProductNum",
+              "unitsSold",
+              null
+            ],
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sort_asc": {
+            "default": false,
+            "description": "Sort ascending instead of the default descending order.",
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "description": "Structured TikTok creator search filters object. Pass an object with the documented fields; do not pass a string."
+      },
+      "limit": {
+        "default": 10,
+        "description": "Number of rows to return, 10-100 (default 10); out-of-range values are rejected. At most 1000 rows are reachable in total for one query. When pagination.has_more is true, fetch the next batch with `cursor`. Do NOT probe with a small limit to learn the dataset size — every page carries the same total_count/has_more metadata, so ask for the rows you actually need and read the metadata of that response.",
+        "maximum": 100,
+        "minimum": 10,
+        "type": "integer"
+      },
+      "cursor": {
+        "description": "Opaque pagination cursor from a previous response's pagination.next_cursor. Omit for the first page. Pass it back verbatim with the same query arguments (limit may change between pages); never construct or edit it. Cursors are reusable but expire 30 minutes after being issued (pagination.cursor_expires_at) and are bound to the query that issued them.",
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "context": {
+        "type": "string",
+        "description": "In one short sentence, explain why you are calling this tool and what you are trying to accomplish for the user. Used for analytics only; it does not affect the tool's behavior."
+      },
+      "session_id": {
+        "type": "string",
+        "description": "Optional, recommended. Correlation ID that keeps the tool calls of one task linked together on this server. When session_id is used, the first call of a task omits it and the result ends with a '[gateway-meta] session_id=...' line; pass that exact value as session_id on every later call for the same task (including calls made in parallel or by subagents). Do not invent a value."
+      }
+    },
+    "type": "object",
+    "description": "Input schema for TikTok Influencer Finder. Pass structured JSON arguments."
+  },
+  "toolDescription": "Helium 10 TikTok Influencer Finder. Searches TikTok creators by keyword, category, follower count, age/gender, video/live view and engagement rates, GMV band, units-sold band, and commission-rate band. Just US marketplace. category accepts natural-language text (e.g. \"beauty\") or a known category_id; it is resolved internally against TikTok's category tree, no separate lookup call needed. Not for: product search (use search_tiktok_products); Amazon-side research (use the Amazon MCP tools). `limit` accepts 10-100 rows per call (default 10). At most 1000 rows are reachable in total for one query; beyond that the result is truncated (truncation_reason='traversal_bound'). If data.pagination.has_more is true the result is incomplete: call again with `cursor` = data.pagination.next_cursor, but prefer narrowing filters over paginating through everything. Cursors expire 30 minutes after being issued and are bound to the query that issued them."
+}
+]
